@@ -5,9 +5,12 @@
 package net.hhdsj.changed_creatures.init;
 
 import net.hhdsj.changed_creatures.block.CryoSubjectChamberRenderer;
+import net.hhdsj.changed_creatures.client.models.ModelAbyssNightmareCrystal;
+import net.hhdsj.changed_creatures.client.renderer.AbyssNightmareCrystalRenderer;
 import net.hhdsj.changed_creatures.client.renderer.ProtogenNyxarixRenderer;
 import net.hhdsj.changed_creatures.client.renderer.animals.bot.LatexAgmisnBotRenderer;
 import net.hhdsj.changed_creatures.client.renderer.block.LatexDeepCrystalDragonDollRenderer;
+import net.hhdsj.changed_creatures.client.renderer.boss.AbyssNightmareDragonBeastBossRenderer;
 import net.hhdsj.changed_creatures.client.renderer.boss.LatexIceFieldWolfDragonBossRenderer;
 import net.hhdsj.changed_creatures.client.renderer.boss.LatexNightOwlBossRenderer;
 import net.hhdsj.changed_creatures.client.renderer.boss.LatexNightOwlRenderer;
@@ -28,10 +31,10 @@ import net.hhdsj.changed_creatures.client.renderer.projectile.BlueCrystalProject
 import net.hhdsj.changed_creatures.client.renderer.projectile.CrystalArrowRenderer;
 import net.hhdsj.changed_creatures.client.renderer.projectile.LatexArrowRenderer;
 import net.hhdsj.changed_creatures.client.renderer.projectile.ThrownCrystalJavelinTridentRenderer;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.client.event.EntityRenderersEvent;
 import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.EntityRenderersEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
 
 @Mod.EventBusSubscriber(bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public class ChangedCreatureModEntityRenderers {
@@ -98,6 +101,8 @@ public class ChangedCreatureModEntityRenderers {
 		event.registerEntityRenderer(ChangedCreatureModEntities.LATEX_INGERTE_FOX.get(), LatexIngerteFoxRenderer::new);
 		event.registerEntityRenderer(ChangedCreatureModEntities.LATEX_MOCHA_WOLF.get(), LatexMoChaRenderer::new);
 		event.registerEntityRenderer(ChangedCreatureModEntities.LATEX_AGMISN_BOT.get(), LatexAgmisnBotRenderer::new);
+		event.registerEntityRenderer(ChangedCreatureModEntities.ABYSS_NIGHT_MARE_DRAGON_BEAST_BOSS.get(), AbyssNightmareDragonBeastBossRenderer::new);
+		event.registerEntityRenderer(ChangedCreatureModEntities.ABYSS_NIGHTMARE_CRYSTAL.get(), ctx -> new AbyssNightmareCrystalRenderer(ctx, new ModelAbyssNightmareCrystal<>(ctx.bakeLayer(ModelAbyssNightmareCrystal.LAYER_LOCATION)), 0.5F));
 	}
 	@SubscribeEvent
 	public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {

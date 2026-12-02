@@ -4,16 +4,12 @@ import net.hhdsj.changed_creatures.ChangedCreature;
 import net.hhdsj.changed_creatures.network.data.ClientHypnotizeData;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.network.NetworkEvent;
 import net.minecraftforge.network.PacketDistributor;
 
 import java.util.UUID;
 import java.util.function.Supplier;
 
-@Mod.EventBusSubscriber(bus = Mod.EventBusSubscriber.Bus.MOD)
 public class HypnotizeMarkPacket {
 
     private final UUID attackerUUID;
@@ -44,8 +40,7 @@ public class HypnotizeMarkPacket {
         ctx.setPacketHandled(true);
     }
 
-    @SubscribeEvent
-    public static void register(FMLCommonSetupEvent event) {
+    public static void register() {
         ChangedCreature.addNetworkMessage(
                 HypnotizeMarkPacket.class,
                 HypnotizeMarkPacket::encode,

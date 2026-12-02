@@ -4,37 +4,38 @@
  */
 package net.hhdsj.changed_creatures.init;
 
+import net.hhdsj.changed_creatures.client.models.ModelAbyssNightmareCrystal;
 import net.hhdsj.changed_creatures.client.models.ModelProtogenNyxarix;
 import net.hhdsj.changed_creatures.client.models.animals.bot.ModelLatexAgmisnBot;
 import net.hhdsj.changed_creatures.client.models.armors.changed.ArmorLatexMaleWolfWingedDragonModel;
 import net.hhdsj.changed_creatures.client.models.armors.changed.ArmorProtogenNyxarixWaterSquidDogModel;
-import net.hhdsj.changed_creatures.client.models.armors.fursuit.ModelFursuitProtogen;
-import net.hhdsj.changed_creatures.client.models.armors.fursuit.ModelFursuitFox;
+import net.hhdsj.changed_creatures.client.models.armors.changed.GoodBlockModelMaleWingedDragonArmor;
 import net.hhdsj.changed_creatures.client.models.armors.fursuit.ModelFursuitEyroIceDragon;
+import net.hhdsj.changed_creatures.client.models.armors.fursuit.ModelFursuitFox;
+import net.hhdsj.changed_creatures.client.models.armors.fursuit.ModelFursuitProtogen;
 import net.hhdsj.changed_creatures.client.models.boss.ModelLatexIceFieldWolfDragonBoss;
-import net.hhdsj.changed_creatures.client.models.latex_taur.ModelLatexFrostScaleDragonTaur;
-import net.hhdsj.changed_creatures.client.models.latex_wolf_dragon.ModelLatexXuanJinWolfDragon;
-import net.hhdsj.changed_creatures.client.models.other.ModelLatexWing;
-import net.hhdsj.changed_creatures.client.models.other.TailModel;
 import net.hhdsj.changed_creatures.client.models.boss.ModelLatexNightOwl;
 import net.hhdsj.changed_creatures.client.models.boss.ModelLatexNightOwlBoss;
 import net.hhdsj.changed_creatures.client.models.cat.ModelLatexBlueveCat;
 import net.hhdsj.changed_creatures.client.models.latex_dragon.*;
 import net.hhdsj.changed_creatures.client.models.latex_fox.*;
-import net.hhdsj.changed_creatures.client.models.latex_pup.ModelInksuger;
 import net.hhdsj.changed_creatures.client.models.latex_pup.ModelBlackPupMale;
+import net.hhdsj.changed_creatures.client.models.latex_pup.ModelInksuger;
 import net.hhdsj.changed_creatures.client.models.latex_pup.ModelWhiteBluePup;
 import net.hhdsj.changed_creatures.client.models.latex_shark.ModelLatexEnkangDragonShark;
 import net.hhdsj.changed_creatures.client.models.latex_shark.ModelLatexKcahraShark;
 import net.hhdsj.changed_creatures.client.models.latex_shark.ModelLatexQianGuiShark;
 import net.hhdsj.changed_creatures.client.models.latex_taur.ModelLatexDarkPurpleDragonTaur;
+import net.hhdsj.changed_creatures.client.models.latex_taur.ModelLatexFrostScaleDragonTaur;
 import net.hhdsj.changed_creatures.client.models.latex_wolf.*;
+import net.hhdsj.changed_creatures.client.models.latex_wolf_dragon.ModelLatexXuanJinWolfDragon;
 import net.hhdsj.changed_creatures.client.models.other.CrystalJavelinModel;
-import net.hhdsj.changed_creatures.client.models.armors.changed.GoodBlockModelMaleWingedDragonArmor;
-import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.client.event.EntityRenderersEvent;
+import net.hhdsj.changed_creatures.client.models.other.ModelLatexWing;
+import net.hhdsj.changed_creatures.client.models.other.TailModel;
 import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.EntityRenderersEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
 
 @Mod.EventBusSubscriber(bus = Mod.EventBusSubscriber.Bus.MOD, value = {Dist.CLIENT})
 public class ChangedCreatureModModels {
@@ -97,6 +98,7 @@ public class ChangedCreatureModModels {
 		event.registerLayerDefinition(GoodBlockModelMaleWingedDragonArmor.LAYER_LOCATION, GoodBlockModelMaleWingedDragonArmor::createBodyLayer);
 		ArmorLatexMaleWolfWingedDragonModel.MODEL_SET.registerDefinitions(event::registerLayerDefinition);
 		ArmorProtogenNyxarixWaterSquidDogModel.MODEL_SET.registerDefinitions(event::registerLayerDefinition);
+		event.registerLayerDefinition(ModelAbyssNightmareCrystal.LAYER_LOCATION, ModelAbyssNightmareCrystal::createBodyLayer);
 
 		event.registerLayerDefinition(ChangedCreatureModModelLayers.TAIL_LAYER, TailModel::createBodyLayer);
 
@@ -105,6 +107,7 @@ public class ChangedCreatureModModels {
 		event.registerLayerDefinition(ModelLatexAgmisnBot.LAYER_LOCATION, ModelLatexAgmisnBot::createBodyLayer);
 		event.registerLayerDefinition(ModelFursuitProtogen.LAYER_LOCATION,ModelFursuitProtogen::createBodyLayer);
 		event.registerLayerDefinition(ModelFursuitFox.LAYER_LOCATION, ModelFursuitFox::createBodyLayer);
+		event.registerLayerDefinition(ModelAbyssNightmareDragonBeastBoss.LAYER_LOCATION, ModelAbyssNightmareDragonBeastBoss::createBodyLayer);
 		event.registerLayerDefinition(ModelFursuitEyroIceDragon.LAYER_LOCATION,
 				ModelFursuitEyroIceDragon::createBodyLayer);
 

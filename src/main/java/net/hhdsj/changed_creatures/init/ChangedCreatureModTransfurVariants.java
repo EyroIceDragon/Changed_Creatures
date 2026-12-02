@@ -4,6 +4,7 @@
 package net.hhdsj.changed_creatures.init;
 //原版我的世界导入
 import net.foxyas.changedaddon.init.ChangedAddonAbilities;
+import net.hhdsj.changed_creatures.entity.boss.AbyssNightmareDragonBeastBossEntity;
 import net.hhdsj.changed_creatures.entity.boss.LatexNightOwlEntity;
 import net.hhdsj.changed_creatures.entity.simple.*;
 import net.minecraft.world.entity.animal.Chicken;
@@ -29,7 +30,14 @@ import java.util.stream.Stream;
 @SuppressWarnings("unused")
 public class ChangedCreatureModTransfurVariants {
     public static final DeferredRegister<TransfurVariant<?>> REGISTRY = ChangedRegistry.TRANSFUR_VARIANT.createDeferred("changed_creatures");
-    //LATEX_INGERTE_FOX
+	public static final RegistryObject<TransfurVariant<AbyssNightmareDragonBeastBossEntity>> ABYSS_NIGHT_MARE_DRAGON_BEAST =
+			REGISTRY.register("form_abyss_night_mare_dragon_beast", () -> TransfurVariant.Builder.of(ChangedCreatureModEntities.ABYSS_NIGHT_MARE_DRAGON_BEAST_BOSS)
+					.addAbility(ChangedAbilities.TOGGLE_NIGHT_VISION)
+					.addAbility(ChangedAbilities.GRAB_ENTITY_ABILITY)
+					.glide()
+					.scares(List.of(Creeper.class, Villager.class, Chicken.class))
+					.build());
+	//LATEX_INGERTE_FOX
     public static final RegistryObject<TransfurVariant<LatexIngerteFoxEntity>> LATEX_INGERTE_FOX =
             REGISTRY.register("form_latex_ingerte_wolf", () -> TransfurVariant.Builder.of(ChangedCreatureModEntities.LATEX_INGERTE_FOX)
                     .addAbility(ChangedAbilities.TOGGLE_NIGHT_VISION)

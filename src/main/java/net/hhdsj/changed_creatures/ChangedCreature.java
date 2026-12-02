@@ -7,7 +7,6 @@ import net.hhdsj.changed_creatures.network.packets.SyncCrystalRingPacket;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.common.capabilities.RegisterCapabilitiesEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -65,7 +64,6 @@ public class ChangedCreature {
 		CrystalRingHandler.registerCapabilities(bus);
 		SyncCrystalRingPacket.register();
 		ChangedCreaturesModAbiliiesVariants.bindAll();
-		MinecraftForge.EVENT_BUS.register(new CrystalRingHandler());
 	}
 
 	public static <T> void addNetworkMessage(Class<T> messageType, BiConsumer<T, FriendlyByteBuf> encoder, Function<FriendlyByteBuf, T> decoder, BiConsumer<T, Supplier<NetworkEvent.Context>> messageConsumer) {

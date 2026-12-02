@@ -4,6 +4,7 @@
 package net.hhdsj.changed_creatures.init;
 
 import net.hhdsj.changed_creatures.ChangedCreature;
+import net.hhdsj.changed_creatures.entity.AbyssNightmareCrystal;
 import net.hhdsj.changed_creatures.entity.animals.bot.LatexAgmisnBotEntity;
 import net.hhdsj.changed_creatures.entity.boss.*;
 import net.hhdsj.changed_creatures.entity.simple.*;
@@ -143,14 +144,15 @@ public class ChangedCreatureModEntities {
 
     //其它
     public static final RegistryObject<EntityType<LatexAgmisnBotEntity>> LATEX_AGMISN_BOT;
+    public static final RegistryObject<EntityType<AbyssNightmareCrystal>> ABYSS_NIGHTMARE_CRYSTAL;
     static {
-        ABYSS_NIGHT_MARE_DRAGON_BEAST_BOSS = registerSpawning("abyss_night_mare_dragon_beast_boss",0x141414,0x00ffff,
+        ABYSS_NIGHT_MARE_DRAGON_BEAST_BOSS = registerSpawning("abyss_night_mare_dragon_beast_boss", 0x141414, 0x00ffff,
                 EntityType.Builder.of(AbyssNightmareDragonBeastBossEntity::new, MobCategory.MONSTER)
                         .setShouldReceiveVelocityUpdates(true)
-                        .setTrackingRange(64)
+                        .setTrackingRange(160)
                         .setUpdateInterval(3)
                         .sized(0.6f, 1.92f),
-                AbyssNightmareDragonBeastBossEntity::createLatexAttributes);
+                () -> ChangedEntity.createLatexAttributes().add(Attributes.FLYING_SPEED, 8.0D));
 
         LATEX_AGMISN_BOT = registerUnSpawning("latex_agmisn_bot",
                 EntityType.Builder.of(LatexAgmisnBotEntity::new, MobCategory.MONSTER)
@@ -659,6 +661,13 @@ public class ChangedCreatureModEntities {
                         .setUpdateInterval(1)
                         .sized(0.5f, 0.5f));
 
+        ABYSS_NIGHTMARE_CRYSTAL = registerProjectile("abyss_nightmare_crystal",
+                EntityType.Builder.of(AbyssNightmareCrystal::new, MobCategory.MISC)
+                        .setShouldReceiveVelocityUpdates(true)
+                        .setTrackingRange(64)
+                        .setUpdateInterval(1)
+                        .sized(0.5f*1.5F, 0.6f*1.5F));
+
     }
 
     /**
@@ -846,5 +855,12 @@ public class ChangedCreatureModEntities {
             return entityPath.replace("/", "_spawn_egg_");
         }
         return entityPath + "_spawn_egg";
+    }
+
+    @SubscribeEvent
+    public static void onEntityAttributeCreation(EntityAttributeCreationEvent event) {
+        event.put(
+                ChangedCreatureModEntities.ABYSS_NIGHTMARE_CRYSTAL.get(), AbyssNightmareCrystal.createLivingAttributes().build()
+        );
     }
 }

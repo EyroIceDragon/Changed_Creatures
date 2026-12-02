@@ -1,0 +1,12 @@
+{
+  "music.boss_exp_alpha_0": {
+    "category": "record",
+    "subtitle": "subtitles.changed_creatures.music.boss_exp_alpha_0",
+    "sounds": [
+      {
+        "name": "changed_creatures:boss_exp_alpha_0",
+        "stream": true
+      }
+    ]
+  }
+}
