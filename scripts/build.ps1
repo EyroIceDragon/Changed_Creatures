@@ -8,7 +8,10 @@ Write-Host -ForegroundColor Cyan "
                                                   |___/"
 
 $env:GRADLE_OPTS = "-Xmx2G"
-$resDir = "./src/generated/resources"
+$rootDir = Resolve-Path (Join-Path $PSScriptRoot "..")
+Set-Location $rootDir
+$resDir = Join-Path $rootDir "src/generated/resources"
+$gradlew = Join-Path $rootDir "gradlew.bat"
 
 Write-Host "[1/3] Cleaning generated resources..." -ForegroundColor Yellow
 
@@ -19,14 +22,14 @@ if (Test-Path $resDir) {
 }
 
 Write-Host "[2/3] Running data generation..." -ForegroundColor Yellow
-& ./gradlew.bat runData
+& $gradlew runData
 if ($LASTEXITCODE -ne 0) {
     Write-Host "Data generation failed with exit code $LASTEXITCODE" -ForegroundColor Red
     exit $LASTEXITCODE
 }
 
 Write-Host "[3/3] Building..." -ForegroundColor Yellow
-& ./gradlew.bat build
+& $gradlew build
 if ($LASTEXITCODE -ne 0) {
     Write-Host "Build failed with exit code $LASTEXITCODE" -ForegroundColor Red
     exit $LASTEXITCODE
