@@ -1,0 +1,5 @@
+{
+  "variants": {
+    "": { "model": "changed_creatures:block/abyss_crystal_block" }
+  }
+}

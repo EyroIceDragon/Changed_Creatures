@@ -1,0 +1,99 @@
+
+package net.hhdsj.changed_creatures.entity.shark;
+
+import net.hhdsj.changed_creatures.init.ChangedCreatureModEntities;
+import net.ltxprogrammer.changed.entity.*;
+import net.ltxprogrammer.changed.util.Color3;
+
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.world.damagesource.DamageTypes;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.network.PlayMessages;
+import net.minecraftforge.network.NetworkHooks;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.common.ForgeMod;
+
+
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.SpawnPlacements;
+import net.minecraft.world.entity.MobType;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.network.protocol.Packet;
+
+
+import net.minecraft.world.entity.ai.attributes.AttributeMap;
+
+import java.util.Objects;
+
+@Mod.EventBusSubscriber
+public class LatexKcahraSharkEntity extends ChangedEntity {
+	@Override
+    protected void setAttributes(AttributeMap attributes) {
+        super.setAttributes(attributes);
+        Objects.requireNonNull(attributes.getInstance(Attributes.MOVEMENT_SPEED)).setBaseValue(0.99);
+        Objects.requireNonNull(attributes.getInstance(ForgeMod.SWIM_SPEED.get())).setBaseValue(1.24);
+        Objects.requireNonNull(attributes.getInstance(Attributes.MAX_HEALTH)).setBaseValue(28.0);
+    }
+
+    @Override
+    public TransfurMode getTransfurMode() {
+        return TransfurMode.REPLICATION;
+    }
+
+	@Override
+    public HairStyle getDefaultHairStyle() {
+        return HairStyle.SHORT_MESSY.get();
+    }
+
+    public Color3 getTransfurColor(TransfurCause cause) {
+        return Color3.getColor("#222222");
+    }
+
+	public LatexKcahraSharkEntity(PlayMessages.SpawnEntity packet, Level world) {
+		this(ChangedCreatureModEntities.LATEX_KCAHRA_SHARK.get(), world);
+	}
+
+	public LatexKcahraSharkEntity(EntityType<LatexKcahraSharkEntity> type, Level world) {
+		super(type, world);
+		xpReward = 5;
+		setNoAi(false);
+	}
+
+	@Override
+	public Packet<ClientGamePacketListener> getAddEntityPacket() {
+		return NetworkHooks.getEntitySpawningPacket(this);
+	}
+
+	@Override
+	protected void registerGoals() {
+		super.registerGoals();
+
+	}
+
+	@Override
+	public MobType getMobType() {
+		return MobType.UNDEFINED;
+	}
+
+	
+
+	
+
+	@Override
+	public boolean hurt(DamageSource source, float amount) {
+		if (source.is(DamageTypes.DROWN))
+			return false;
+		return super.hurt(source, amount);
+	}
+
+	public static void init() {
+		SpawnPlacements.register(ChangedCreatureModEntities.LATEX_KCAHRA_SHARK.get(), SpawnPlacements.Type.IN_WATER, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+				(entityType, world, reason, pos, random) -> (world.getBlockState(pos).is(Blocks.WATER) && world.getBlockState(pos.above()).is(Blocks.WATER)));
+	}
+}

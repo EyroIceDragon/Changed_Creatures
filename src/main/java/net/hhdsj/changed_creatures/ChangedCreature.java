@@ -3,43 +3,29 @@ package net.hhdsj.changed_creatures;
 import net.hhdsj.changed_creatures.capability.IAbilityData;
 import net.hhdsj.changed_creatures.event.CrystalRingHandler;
 import net.hhdsj.changed_creatures.init.*;
-import net.hhdsj.changed_creatures.network.packets.SyncCrystalRingPacket;
+import net.hhdsj.changed_creatures.network.packets.ChangedCreaturePackets;
 import net.minecraft.client.model.geom.ModelLayerLocation;
-import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraftforge.common.capabilities.RegisterCapabilitiesEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
-import net.minecraftforge.network.NetworkEvent;
-import net.minecraftforge.network.NetworkRegistry;
-import net.minecraftforge.network.simple.SimpleChannel;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-
-import java.util.function.BiConsumer;
-import java.util.function.Function;
-import java.util.function.Supplier;
-
-//java add
-
-// Enchant imports
-
 
 @Mod("changed_creatures")
 public class ChangedCreature {
 	public static final Logger LOGGER = LogManager.getLogger(ChangedCreature.class);
 	public static final String MODID = "changed_creatures";
-	private static final String PROTOCOL_VERSION = "1";
-	public static final SimpleChannel PACKET_HANDLER = NetworkRegistry.newSimpleChannel(CCRL(MODID, MODID), () -> PROTOCOL_VERSION, PROTOCOL_VERSION::equals, PROTOCOL_VERSION::equals);
-	private static int messageID = 0;
-
+	public static final ChangedCreaturePackets PACKETS = new ChangedCreaturePackets();
 
 	public ChangedCreature(FMLJavaModLoadingContext context) {
-		registerPackets();
 		IEventBus bus = context.getModEventBus();
 		bus.register(ChangedCreatureRegistry.class);
+
+		PACKETS.registerPackets();
+
 		ChangedCreatureModSounds.REGISTRY.register(bus);
 		ChangedCreatureModFluidTypes.REGISTRY.register(bus);
 		ChangedCreaturesModNewAbiliies.register(bus);
@@ -62,14 +48,9 @@ public class ChangedCreature {
 		ChangedCreatureModEnchantmentInit.ENCHANTMENTS.register(bus);
 
 		CrystalRingHandler.registerCapabilities(bus);
-		SyncCrystalRingPacket.register();
 		ChangedCreaturesModAbiliiesVariants.bindAll();
 	}
 
-	public static <T> void addNetworkMessage(Class<T> messageType, BiConsumer<T, FriendlyByteBuf> encoder, Function<FriendlyByteBuf, T> decoder, BiConsumer<T, Supplier<NetworkEvent.Context>> messageConsumer) {
-		PACKET_HANDLER.registerMessage(messageID, messageType, encoder, decoder, messageConsumer);
-		messageID++;
-	}
 	@SubscribeEvent
 	public static void registerCapabilities(RegisterCapabilitiesEvent event) {
 		event.register(IAbilityData.class);
@@ -136,8 +117,4 @@ public class ChangedCreature {
 		return new ModelLayerLocation(ResourceLocation.fromNamespaceAndPath(MODID, path),"main");
 	}
 
-	private void registerPackets() {
-
-		// 你也可以在这里注册其他网络包...
-	}
 }

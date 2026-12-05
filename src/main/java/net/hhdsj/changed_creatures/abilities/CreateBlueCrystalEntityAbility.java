@@ -1,6 +1,6 @@
 package net.hhdsj.changed_creatures.abilities;
 
-import net.hhdsj.changed_creatures.entity.simple.BlueCrystalProjectile;
+import net.hhdsj.changed_creatures.entity.projectile.BlueCrystalProjectile;
 import net.ltxprogrammer.changed.ability.IAbstractChangedEntity;
 import net.ltxprogrammer.changed.ability.SimpleAbility;
 import net.minecraft.server.level.ServerLevel;

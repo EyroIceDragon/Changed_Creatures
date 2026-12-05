@@ -103,6 +103,7 @@ public class ChangedCreaturesBlockLootProvider extends BlockLootSubProvider {
                 )
         );
         simpleDrop(ChangedCreatureModBlocks.LATEX_DEEP_CRYSTAL_DRAGON_DOLL.get());
+        simpleDrop(ChangedCreatureModBlocks.ABYSS_CRYSTAL_BLOCK.get());
 
         // ==== 普通方块：自掉落 ====
         simpleDrop(ChangedCreatureModBlocks.PALE_WOOD_PLANKS.get());

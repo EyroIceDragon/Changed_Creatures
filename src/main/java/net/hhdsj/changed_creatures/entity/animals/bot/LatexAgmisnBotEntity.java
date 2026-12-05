@@ -1,6 +1,6 @@
 package net.hhdsj.changed_creatures.entity.animals.bot;
 
-import net.hhdsj.changed_creatures.entity.simple.LatexDarkPurpleDragonTaurEntity;
+import net.hhdsj.changed_creatures.entity.taur.LatexDarkPurpleDragonTaurEntity;
 import net.ltxprogrammer.changed.entity.ChangedEntity;
 import net.ltxprogrammer.changed.entity.TransfurMode;
 import net.ltxprogrammer.changed.entity.beast.LatexTaur;

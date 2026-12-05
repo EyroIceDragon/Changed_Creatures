@@ -1,7 +1,7 @@
 package net.hhdsj.changed_creatures.event;
 
 import net.hhdsj.changed_creatures.ChangedCreature;
-import net.hhdsj.changed_creatures.entity.simple.LatexthreemonthwolfEntityProjectile;
+import net.hhdsj.changed_creatures.entity.projectile.LatexthreemonthwolfEntityProjectile;
 import net.ltxprogrammer.changed.entity.variant.TransfurVariantInstance;
 import net.ltxprogrammer.changed.process.ProcessTransfur;
 import net.minecraft.resources.ResourceLocation;

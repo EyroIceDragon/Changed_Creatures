@@ -1,6 +1,9 @@
 package net.hhdsj.changed_creatures.ability.data;
 
 import net.hhdsj.changed_creatures.ChangedCreature;
+import net.hhdsj.changed_creatures.network.packets.AbilitySyncPacket;
+import net.hhdsj.changed_creatures.network.packets.GlobalExpSyncPacket;
+import net.hhdsj.changed_creatures.network.packets.VariantAbilitySyncPacket;
 import net.ltxprogrammer.changed.process.ProcessTransfur;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;

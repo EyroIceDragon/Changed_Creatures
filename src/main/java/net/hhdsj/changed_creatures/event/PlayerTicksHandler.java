@@ -69,7 +69,7 @@ public class PlayerTicksHandler {
             sp.getCapability(CrystalRingHandler.CAPABILITY).ifPresent(c -> {
                 if (c.isActive() != shouldHaveRing) {
                     c.setActive(shouldHaveRing);
-                    SyncCrystalRingPacket.sync(sp);
+                    SyncCrystalRingPacket.syncTo(sp,shouldHaveRing);
                 }
             });
         }

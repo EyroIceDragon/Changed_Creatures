@@ -1,6 +1,6 @@
 package net.hhdsj.changed_creatures.abilities;
 
-import net.hhdsj.changed_creatures.entity.simple.CrystalArrow;
+import net.hhdsj.changed_creatures.entity.projectile.CrystalArrow;
 import net.ltxprogrammer.changed.ability.IAbstractChangedEntity;
 import net.ltxprogrammer.changed.ability.SimpleAbility;
 import net.minecraft.server.level.ServerLevel;

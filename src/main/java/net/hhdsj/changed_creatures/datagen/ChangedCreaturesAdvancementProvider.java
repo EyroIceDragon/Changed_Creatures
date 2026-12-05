@@ -1,11 +1,15 @@
 package net.hhdsj.changed_creatures.datagen;
 
 import net.hhdsj.changed_creatures.ChangedCreature;
+import net.hhdsj.changed_creatures.init.ChangedCreatureModEntities;
 import net.hhdsj.changed_creatures.init.ChangedCreatureModItems;
 import net.minecraft.advancements.Advancement;
 import net.minecraft.advancements.AdvancementRewards;
 import net.minecraft.advancements.FrameType;
 import net.minecraft.advancements.critereon.InventoryChangeTrigger;
+import net.minecraft.advancements.critereon.EntityPredicate;
+import net.minecraft.advancements.critereon.ImpossibleTrigger;
+import net.minecraft.advancements.critereon.KilledTrigger;
 import net.minecraft.advancements.critereon.PlayerTrigger;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.network.chat.Component;
@@ -115,6 +119,52 @@ public class ChangedCreaturesAdvancementProvider implements ForgeAdvancementProv
                 .addCriterion("has_latex_fuzz", InventoryChangeTrigger.TriggerInstance.hasItems(ChangedCreatureModItems.LATEX_DAWN_FUZZ.get()))
                 .save(writer, ChangedCreature.CCRL("latex_fuzz"), existingFileHelper);
 
+        Advancement abyssNightmareKiller = Advancement.Builder.advancement()
+                .display(
+                        new ItemStack(ChangedCreatureModItems.ABYSS_CRYSTAL.get()),
+                        Component.translatable("advancements.changed_creatures.abyss_nightmare_killer.title"),
+                        Component.translatable("advancements.changed_creatures.abyss_nightmare_killer.description"),
+                        null,
+                        FrameType.CHALLENGE,
+                        true,
+                        true,
+                        false
+                )
+                .addCriterion(
+                        "killed_boss",
+                        KilledTrigger.TriggerInstance.playerKilledEntity(
+                                EntityPredicate.Builder.entity().of(ChangedCreatureModEntities.ABYSS_NIGHT_MARE_DRAGON_BEAST_BOSS.get())
+                        )
+                )
+                .save(writer, ChangedCreature.CCRL("abyss_nightmare_killer"), existingFileHelper);
+
+        Advancement dreamAwake = Advancement.Builder.advancement()
+                .display(
+                        new ItemStack(ChangedCreatureModItems.NIGHTMARE_HORN.get()),
+                        Component.translatable("advancements.changed_creatures.dream_awake.title"),
+                        Component.translatable("advancements.changed_creatures.dream_awake.description"),
+                        null,
+                        FrameType.CHALLENGE,
+                        true,
+                        true,
+                        false
+                )
+                .addCriterion("no_crystal_hit", new ImpossibleTrigger.TriggerInstance())
+                .save(writer, ChangedCreature.CCRL("dream_awake"), existingFileHelper);
+
+        Advancement abyssNightmareEnder = Advancement.Builder.advancement()
+                .display(
+                        new ItemStack(ChangedCreatureModItems.ABYSS_BLADE.get()),
+                        Component.translatable("advancements.changed_creatures.abyss_nightmare_ender.title"),
+                        Component.translatable("advancements.changed_creatures.abyss_nightmare_ender.description"),
+                        null,
+                        FrameType.CHALLENGE,
+                        true,
+                        true,
+                        false
+                )
+                .addCriterion("final_hit_with_blade", new ImpossibleTrigger.TriggerInstance())
+                .save(writer, ChangedCreature.CCRL("abyss_nightmare_ender"), existingFileHelper);
 
     }
 }

@@ -2,7 +2,7 @@ package net.hhdsj.changed_creatures.ability;
 
 import net.hhdsj.changed_creatures.ChangedCreature;
 import net.hhdsj.changed_creatures.ability.data.AbstractAbility;
-import net.hhdsj.changed_creatures.ability.data.GlobalExpSyncPacket;
+import net.hhdsj.changed_creatures.network.packets.GlobalExpSyncPacket;
 import net.hhdsj.changed_creatures.ability.data.PlayerAbilities;
 import net.hhdsj.changed_creatures.ability.data.PlayerAbilitiesCapability;
 import net.ltxprogrammer.changed.process.ProcessTransfur;

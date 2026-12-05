@@ -1,0 +1,7 @@
+{
+  "message_id": "abyss_shadow",
+  "scaling": "never",
+  "exhaustion": 0.1,
+  "effects": "hurt",
+  "death_message_type": "default"
+}

@@ -3,6 +3,7 @@ package net.hhdsj.changed_creatures.init;
 import net.hhdsj.changed_creatures.ChangedCreature;
 import net.hhdsj.changed_creatures.block.*;
 import net.hhdsj.changed_creatures.block.pale_blocks.*;
+import net.hhdsj.changed_creatures.block.AbyssCrystalBlock;
 import net.ltxprogrammer.changed.block.FloorSignBlock;
 import net.ltxprogrammer.changed.block.FluidCanisterBlock;
 import net.ltxprogrammer.changed.block.GasFluidBlock;
@@ -45,6 +46,7 @@ public class ChangedCreatureModBlocks {
 	public static final RegistryObject<Block> CATALYZER = registerNoItem("catalyzer", CatalyzerBlock::new);
 	public static final RegistryObject<Block> CRYO_SUBJECT_CHAMBER = registerNoItem("cryo_subject_chamber", CryoSubjectChamberBlock::new);
 	public static final RegistryObject<Block> LATEX_MOLTEN_CRYSTAL = registerNoItem("latex_molten_crtstal_block", MoltenCrystalBlock::new);
+	public static final RegistryObject<Block> ABYSS_CRYSTAL_BLOCK = registerNoItem("abyss_crystal_block", AbyssCrystalBlock::new);
 
 	// ==================== 告示牌 ====================
 	public static final RegistryObject<FloorSignBlock> FLOOR_SIGN_ECOLOGICAL_AREA =

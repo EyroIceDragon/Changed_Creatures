@@ -1,11 +1,10 @@
 package net.hhdsj.changed_creatures.network;
 
 import net.hhdsj.changed_creatures.ChangedCreature;
-import net.minecraft.client.Minecraft;
+import net.hhdsj.changed_creatures.network.packets.PlayerVariablesSyncMessage;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
-import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
@@ -16,25 +15,13 @@ import net.minecraftforge.event.AttachCapabilitiesEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
-import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
-import net.minecraftforge.network.NetworkEvent;
 import net.minecraftforge.network.PacketDistributor;
 
-import java.util.UUID;
-import java.util.function.Supplier;
 
 @Mod.EventBusSubscriber(bus = Mod.EventBusSubscriber.Bus.MOD)
 public class ChangedCreaturesModVariables {
 
 	public static double _Progress = 0;
-
-	@SubscribeEvent
-	public static void init(FMLCommonSetupEvent event) {
-		ChangedCreature.addNetworkMessage(PlayerVariablesSyncMessage.class,
-				PlayerVariablesSyncMessage::buffer,
-				PlayerVariablesSyncMessage::new,
-				PlayerVariablesSyncMessage::handler);
-	}
 
 	@SubscribeEvent
 	public static void init(RegisterCapabilitiesEvent event) {
@@ -60,11 +47,11 @@ public class ChangedCreaturesModVariables {
 				//ChangedCreature.LOGGER.info("Syncing variables for: {}", serverPlayer.getName().getString());
 				//ChangedCreature.LOGGER.info("Player_Can_Fly = {}", this.Player_Can_Fly);
 
-				ChangedCreature.PACKET_HANDLER.send(
+				ChangedCreature.PACKETS.getPacketHandler().send(
 						PacketDistributor.TRACKING_ENTITY.with(() -> serverPlayer),
 						new PlayerVariablesSyncMessage(this, serverPlayer.getUUID()));
 
-				ChangedCreature.PACKET_HANDLER.send(
+				ChangedCreature.PACKETS.getPacketHandler().send(
 						PacketDistributor.PLAYER.with(() -> serverPlayer),
 						new PlayerVariablesSyncMessage(this, serverPlayer.getUUID()));
 
@@ -173,49 +160,4 @@ public class ChangedCreaturesModVariables {
 		}
 	}
 
-	public static class PlayerVariablesSyncMessage {
-		public PlayerVariables data;
-		public UUID playerUUID;  // 添加玩家标识
-
-		public PlayerVariablesSyncMessage(FriendlyByteBuf buffer) {
-			this.playerUUID = buffer.readUUID();
-			this.data = new PlayerVariables();
-			this.data.readNBT(buffer.readNbt());
-		}
-
-		public PlayerVariablesSyncMessage(PlayerVariables data, UUID playerUUID) {
-			this.data = data;
-			this.playerUUID = playerUUID;
-		}
-
-		public static void buffer(PlayerVariablesSyncMessage message, FriendlyByteBuf buffer) {
-			buffer.writeUUID(message.playerUUID);
-			buffer.writeNbt((CompoundTag) message.data.writeNBT());
-		}
-
-		public static void handler(PlayerVariablesSyncMessage message, Supplier<NetworkEvent.Context> contextSupplier) {
-			NetworkEvent.Context context = contextSupplier.get();
-			context.enqueueWork(() -> {
-				if (!context.getDirection().getReceptionSide().isServer()) {
-					Player targetPlayer = Minecraft.getInstance().level.getPlayerByUUID(message.playerUUID);
-					if (targetPlayer != null) {
-						PlayerVariables variables = targetPlayer
-								.getCapability(PLAYER_VARIABLES_CAPABILITY, null)
-								.orElse(new PlayerVariables());
-						variables.Player_die = message.data.Player_die;
-						variables.Player_Infection_tick = message.data.Player_Infection_tick;
-						variables.Player_Is_Infection = message.data.Player_Is_Infection;
-						variables.Crystal_Jelly_Infection_Progress = message.data.Crystal_Jelly_Infection_Progress;
-						variables.Crystal_Jelly_Infection = message.data.Crystal_Jelly_Infection;
-						variables.Player_Can_Fly = message.data.Player_Can_Fly;
-						variables.Player_Can_Gliding = message.data.Player_Can_Gliding;
-						variables.Player_Is_Fly = message.data.Player_Is_Fly;
-						variables.Latex_Contamination = message.data.Latex_Contamination;
-
-					}
-				}
-			});
-			context.setPacketHandled(true);
-		}
-	}
 }

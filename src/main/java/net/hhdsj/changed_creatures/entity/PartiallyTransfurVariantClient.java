@@ -1,7 +1,7 @@
 package net.hhdsj.changed_creatures.entity;
 
 import net.hhdsj.changed_creatures.ChangedCreature;
-import net.hhdsj.changed_creatures.network.KeyMessage;
+import net.hhdsj.changed_creatures.network.packets.KeyMessage;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.api.distmarker.Dist;
@@ -34,7 +34,7 @@ public class PartiallyTransfurVariantClient {
         PartiallyTransfurVariant.setClientJumpPressed(playerId, pressed);
 
         if (pressed) {
-            ChangedCreature.PACKET_HANDLER.sendToServer(new KeyMessage(1, 0));
+            ChangedCreature.PACKETS.getPacketHandler().sendToServer(new KeyMessage(1, 0));
         }
 
         lastJumpStateMap.put(playerId, currentJump);

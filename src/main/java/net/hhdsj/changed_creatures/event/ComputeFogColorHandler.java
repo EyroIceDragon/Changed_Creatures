@@ -1,9 +1,12 @@
 package net.hhdsj.changed_creatures.event;
 
 import net.hhdsj.changed_creatures.ChangedCreature;
-import net.hhdsj.changed_creatures.entity.boss.AbyssNightmareDragonBeastBossEntity;
+import net.hhdsj.changed_creatures.entity.dragon.boss.AbyssNightmareDragonBeastBossEntity;
+import net.hhdsj.changed_creatures.entity.dragon.boss.ai.AbyssNightmarePhaseAI;
+import net.hhdsj.changed_creatures.init.ChangedCreatureModItems;
 import net.minecraft.client.renderer.FogRenderer;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.client.event.ViewportEvent;
@@ -40,11 +43,16 @@ public class ComputeFogColorHandler {
     private static boolean shouldApplyAbyssFog(Entity cameraEntity) {
         if (!(cameraEntity instanceof Player player)) return false;
         if (player.isSpectator()) return false;
+        if (player.getItemBySlot(EquipmentSlot.HEAD)
+                .is(ChangedCreatureModItems.NIGHTMARE_HORN_HELMET.get())) return false;
 
         return !player.level().getEntitiesOfClass(
                 AbyssNightmareDragonBeastBossEntity.class,
                 player.getBoundingBox().inflate(BOSS_RANGE),
                 e -> e.isAlive() && e.isMain()
+                        && e.distanceToSqr(player) <= BOSS_RANGE * BOSS_RANGE
+                        && AbyssNightmarePhaseAI.getPhase(e)
+                        == AbyssNightmarePhaseAI.Phase.NIGHTMARE_DESCENT
         ).isEmpty();
     }
 }

@@ -1,7 +1,7 @@
 package net.hhdsj.changed_creatures.client.renderer.projectile;
 
 import net.hhdsj.changed_creatures.ChangedCreature;
-import net.hhdsj.changed_creatures.entity.simple.CrystalArrow;
+import net.hhdsj.changed_creatures.entity.projectile.CrystalArrow;
 import net.minecraft.client.renderer.entity.ArrowRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.resources.ResourceLocation;

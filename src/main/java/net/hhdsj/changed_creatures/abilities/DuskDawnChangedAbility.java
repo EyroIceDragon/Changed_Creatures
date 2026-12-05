@@ -1,6 +1,6 @@
 package net.hhdsj.changed_creatures.abilities;
 
-import net.hhdsj.changed_creatures.entity.simple.LatexDuskDawnDragonEntity;
+import net.hhdsj.changed_creatures.entity.dragon.LatexDuskDawnDragonEntity;
 import net.ltxprogrammer.changed.ability.IAbstractChangedEntity;
 import net.ltxprogrammer.changed.ability.SimpleAbility;
 import net.minecraft.world.entity.LivingEntity;

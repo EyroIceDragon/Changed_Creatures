@@ -80,6 +80,7 @@ public class ChangedCreatureModTabs {
 			//tabData.accept(ChangedCreatureModBlocks.CRYO_SUBJECT_CHAMBER.get().asItem());
 			tabData.accept(ChangedCreatureModBlocks.LATEX_DAWN_FUZZ_WALL.get().asItem());
 			tabData.accept(ChangedCreatureModBlocks.LATEX_MOLTEN_CRYSTAL.get().asItem());
+			tabData.accept(ChangedCreatureModBlocks.ABYSS_CRYSTAL_BLOCK.get().asItem());
 			tabData.accept(ChangedCreatureModBlocks.LATEX_DEEP_CRYSTAL_DRAGON_DOLL.get().asItem());
 			tabData.accept(ChangedCreatureModBlocks.FLOOR_SIGN_ECOLOGICAL_AREA.get().asItem());
 			tabData.accept(ChangedCreatureModBlocks.FLOOR_SIGN_GAS_AREA_WARNING.get().asItem());
@@ -99,6 +100,14 @@ public class ChangedCreatureModTabs {
 			tabData.accept(ChangedCreatureModItems.LUNAR_DAWNE_PICKAXE.get());
 			tabData.accept(ChangedCreatureModItems.LUNAR_DAWNE_SHOVEL.get());
 			tabData.accept(ChangedCreatureModItems.CURSED_SCYTHE.get());
+			tabData.accept(ChangedCreatureModItems.ABYSS_CRYSTAL_FRAGMENT.get());
+			tabData.accept(ChangedCreatureModItems.ABYSS_CRYSTAL.get());
+			tabData.accept(ChangedCreatureModItems.NIGHTMARE_HORN.get());
+			tabData.accept(ChangedCreatureModItems.SHADOW_DRAGON_SCALE.get());
+			tabData.accept(ChangedCreatureModItems.ABYSS_ALLOY_INGOT.get());
+			tabData.accept(ChangedCreatureModItems.ABYSS_BLADE.get());
+			tabData.accept(ChangedCreatureModItems.NIGHTMARE_HORN_HELMET.get());
+			tabData.accept(ChangedCreatureModItems.SHADOW_DRAGON_SCALE_CHESTPLATE.get());
 			tabData.accept(ChangedCreatureModItems.CRYSTAL_JAVELIN.get());
 			tabData.accept(ChangedCreatureModItems.Impure_Frost_Condensed_Crystal_Cluster.get());
 			tabData.accept(ChangedCreatureModItems.Frost_Condensed_Crystal_Cluster.get());

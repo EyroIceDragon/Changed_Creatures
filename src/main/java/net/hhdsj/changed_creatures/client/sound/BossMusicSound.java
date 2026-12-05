@@ -1,6 +1,6 @@
 package net.hhdsj.changed_creatures.client.sound;
 
-import net.hhdsj.changed_creatures.entity.boss.AbyssNightmareDragonBeastBossEntity;
+import net.hhdsj.changed_creatures.entity.dragon.boss.AbyssNightmareDragonBeastBossEntity;
 import net.hhdsj.changed_creatures.init.ChangedCreatureModSounds;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
@@ -44,6 +44,7 @@ public class BossMusicSound extends AbstractTickableSoundInstance {
     }
 
     public boolean isSameBoss(AbyssNightmareDragonBeastBossEntity other) {
-        return this.boss.getId() == other.getId();
+        return this.boss.level() == other.level()
+                && this.boss.getUUID().equals(other.getUUID());
     }
 }

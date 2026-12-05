@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "changed_creatures:block/abyss_crystal_block"
+  }
+}

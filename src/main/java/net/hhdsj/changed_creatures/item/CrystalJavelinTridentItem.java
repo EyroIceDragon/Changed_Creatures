@@ -2,7 +2,7 @@ package net.hhdsj.changed_creatures.item;
 
 import com.google.common.collect.ImmutableMultimap;
 import com.google.common.collect.Multimap;
-import net.hhdsj.changed_creatures.entity.simple.ThrownCrystalJavelinTrident;
+import net.hhdsj.changed_creatures.entity.projectile.ThrownCrystalJavelinTrident;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;

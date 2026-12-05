@@ -1,7 +1,7 @@
 package net.hhdsj.changed_creatures.command;
 
 import com.mojang.brigadier.arguments.IntegerArgumentType;
-import net.hhdsj.changed_creatures.ability.data.GlobalExpSyncPacket;
+import net.hhdsj.changed_creatures.network.packets.GlobalExpSyncPacket;
 import net.hhdsj.changed_creatures.ability.data.PlayerAbilities;
 import net.hhdsj.changed_creatures.ability.data.PlayerAbilitiesCapability;
 import net.minecraft.commands.Commands;

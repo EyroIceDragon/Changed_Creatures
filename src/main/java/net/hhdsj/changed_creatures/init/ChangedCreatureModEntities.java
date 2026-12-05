@@ -6,8 +6,67 @@ package net.hhdsj.changed_creatures.init;
 import net.hhdsj.changed_creatures.ChangedCreature;
 import net.hhdsj.changed_creatures.entity.AbyssNightmareCrystal;
 import net.hhdsj.changed_creatures.entity.animals.bot.LatexAgmisnBotEntity;
-import net.hhdsj.changed_creatures.entity.boss.*;
-import net.hhdsj.changed_creatures.entity.simple.*;
+import net.hhdsj.changed_creatures.entity.cat.LatexBlueveCatEntity;
+import net.hhdsj.changed_creatures.entity.dragon.DarkPurpleLatexDragonEntity;
+import net.hhdsj.changed_creatures.entity.dragon.LatexCrystalJellyDragonEntity;
+import net.hhdsj.changed_creatures.entity.dragon.LatexDuskDawnDragonEntity;
+import net.hhdsj.changed_creatures.entity.dragon.LatexDuskDawnDragonFemaleEntity;
+import net.hhdsj.changed_creatures.entity.dragon.LatexEmberscalesMagmaDragonMaleEntity;
+import net.hhdsj.changed_creatures.entity.dragon.LatexEyroEndDragonEntity;
+import net.hhdsj.changed_creatures.entity.dragon.LatexIqGoldDragonEntity;
+import net.hhdsj.changed_creatures.entity.dragon.LatexRadiaryDragonEntity;
+import net.hhdsj.changed_creatures.entity.dragon.LatexXuanJinDragonEntity;
+import net.hhdsj.changed_creatures.entity.dragon.LatexYunQiIceDragonEntity;
+import net.hhdsj.changed_creatures.entity.dragon.LatexbluedragonEntity;
+import net.hhdsj.changed_creatures.entity.dragon.LatexiceDragonEntity;
+import net.hhdsj.changed_creatures.entity.dragon.LatexyunxqhotdragonEntity;
+import net.hhdsj.changed_creatures.entity.dragon.LatexyunxqicedragonEntity;
+import net.hhdsj.changed_creatures.entity.dragon.boss.AbyssNightmareDragonBeastEntity;
+import net.hhdsj.changed_creatures.entity.dragon.boss.AbyssNightmareDragonBeastBossEntity;
+import net.hhdsj.changed_creatures.entity.dragon.boss.NightmareCrystalEntity;
+import net.hhdsj.changed_creatures.entity.dragon.boss.NightmareShadeEntity;
+import net.hhdsj.changed_creatures.entity.fox.LatexDivineSwordKitsuneEntity;
+import net.hhdsj.changed_creatures.entity.fox.LatexEtanKindEntity;
+import net.hhdsj.changed_creatures.entity.fox.LatexFloraFoxEntity;
+import net.hhdsj.changed_creatures.entity.fox.LatexGaoHuiFoxEntity;
+import net.hhdsj.changed_creatures.entity.fox.LatexHyazintheFoxEntity;
+import net.hhdsj.changed_creatures.entity.fox.LatexIngerteFoxEntity;
+import net.hhdsj.changed_creatures.entity.fox.LatexLuoHongEarlySpringFoxDragonEntity;
+import net.hhdsj.changed_creatures.entity.fox.LatexOrangeFoxEntity;
+import net.hhdsj.changed_creatures.entity.fox.LatexRadiationFoxEntity;
+import net.hhdsj.changed_creatures.entity.fox.LatexYueXiFoxFemaleEntity;
+import net.hhdsj.changed_creatures.entity.owl.boss.LatexNightOwlBossEntity;
+import net.hhdsj.changed_creatures.entity.owl.boss.LatexNightOwlEntity;
+import net.hhdsj.changed_creatures.entity.projectile.BlueCrystalProjectile;
+import net.hhdsj.changed_creatures.entity.projectile.AbyssNightmareProjectile;
+import net.hhdsj.changed_creatures.entity.projectile.CrystalArrow;
+import net.hhdsj.changed_creatures.entity.projectile.LatexthreemonthwolfEntityProjectile;
+import net.hhdsj.changed_creatures.entity.projectile.ThrownCrystalJavelinTrident;
+import net.hhdsj.changed_creatures.entity.protogen.ProtogenNyxarixEntity;
+import net.hhdsj.changed_creatures.entity.pup.BlackpupmaleEntity;
+import net.hhdsj.changed_creatures.entity.pup.InksugerEntity;
+import net.hhdsj.changed_creatures.entity.pup.WhitebluepupEntity;
+import net.hhdsj.changed_creatures.entity.shark.LatexEnkangDragonSharkEntity;
+import net.hhdsj.changed_creatures.entity.shark.LatexKcahraSharkEntity;
+import net.hhdsj.changed_creatures.entity.shark.LatexLuoLongDragonSharkEntity;
+import net.hhdsj.changed_creatures.entity.shark.LatexQianGuiSharkEntity;
+import net.hhdsj.changed_creatures.entity.taur.LatexDarkPurpleDragonTaurEntity;
+import net.hhdsj.changed_creatures.entity.taur.LatexFrostScaleDragonTaurEntity;
+import net.hhdsj.changed_creatures.entity.wolf.DarkfuLatexWolfMaleEntity;
+import net.hhdsj.changed_creatures.entity.wolf.LatexChengXiEntity;
+import net.hhdsj.changed_creatures.entity.wolf.LatexDawnWolfEntity;
+import net.hhdsj.changed_creatures.entity.wolf.LatexFruitDragonEntity;
+import net.hhdsj.changed_creatures.entity.wolf.LatexMoChaWolfEntity;
+import net.hhdsj.changed_creatures.entity.wolf.LatexNeondimnessWolfEntity;
+import net.hhdsj.changed_creatures.entity.wolf.LatexPeanutButterWolfEntity;
+import net.hhdsj.changed_creatures.entity.wolf.LatexPurplecoocwolfEntity;
+import net.hhdsj.changed_creatures.entity.wolf.LatexSteppenWolfEntity;
+import net.hhdsj.changed_creatures.entity.wolf.LatexpurplewswolfEntity;
+import net.hhdsj.changed_creatures.entity.wolf.LatexthreemonthwolfEntity;
+import net.hhdsj.changed_creatures.entity.wolf_dragon.LatexIceFieldWolfDragonEntity;
+import net.hhdsj.changed_creatures.entity.wolf_dragon.LatexXuanJinWolfDragonEntity;
+import net.hhdsj.changed_creatures.entity.wolf_dragon.boss.LatexIceFieldWolfDragonBossEntity;
+
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -118,11 +177,11 @@ public class ChangedCreatureModEntities {
     public static final RegistryObject<EntityType<LatexXuanJinDragonEntity>> LATEX_XUAN_JIN_DRAGON;
     public static final RegistryObject<EntityType<LatexEyroEndDragonEntity>> LATEX_EYRO_END_DRAGON;
 
-
     // BOSS变体
     public static final RegistryObject<EntityType<LatexIceFieldWolfDragonBossEntity>> LATEX_ICE_FIELD_WOLF_DRAGON_BOSS;
     public static final RegistryObject<EntityType<LatexNightOwlBossEntity>> LATEX_NIGHT_OWL_DRAGON_BOSS;
     public static final RegistryObject<EntityType<LatexNightOwlEntity>> LATEX_NIGHT_OWL_DRAGON;
+    public static final RegistryObject<EntityType<AbyssNightmareDragonBeastEntity>> ABYSS_NIGHTMARE_DRAGON_BEAST;
     public static final RegistryObject<EntityType<AbyssNightmareDragonBeastBossEntity>> ABYSS_NIGHT_MARE_DRAGON_BEAST_BOSS;
     public static final RegistryObject<EntityType<LatexIqGoldDragonEntity>> LATEX_IQ_GOLD_DRAGON;
 
@@ -145,14 +204,46 @@ public class ChangedCreatureModEntities {
     //其它
     public static final RegistryObject<EntityType<LatexAgmisnBotEntity>> LATEX_AGMISN_BOT;
     public static final RegistryObject<EntityType<AbyssNightmareCrystal>> ABYSS_NIGHTMARE_CRYSTAL;
+    public static final RegistryObject<EntityType<NightmareShadeEntity>> NIGHTMARE_SHADE;
+    public static final RegistryObject<EntityType<NightmareCrystalEntity>> NIGHTMARE_CRYSTAL;
+    public static final RegistryObject<EntityType<AbyssNightmareProjectile>> ABYSS_NIGHTMARE_PROJECTILE;
     static {
+        ABYSS_NIGHTMARE_DRAGON_BEAST = registerSpawning("abyss_nightmare_dragon_beast", 0x141414, 0x00c1ff,
+                EntityType.Builder.of(AbyssNightmareDragonBeastEntity::new, MobCategory.MONSTER)
+                        .setShouldReceiveVelocityUpdates(true)
+                        .setTrackingRange(64)
+                        .setUpdateInterval(3)
+                        .sized(0.6f, 1.92f),
+                AbyssNightmareDragonBeastEntity::createLatexAttributes);
+
         ABYSS_NIGHT_MARE_DRAGON_BEAST_BOSS = registerSpawning("abyss_night_mare_dragon_beast_boss", 0x141414, 0x00ffff,
                 EntityType.Builder.of(AbyssNightmareDragonBeastBossEntity::new, MobCategory.MONSTER)
                         .setShouldReceiveVelocityUpdates(true)
                         .setTrackingRange(160)
                         .setUpdateInterval(3)
                         .sized(0.6f, 1.92f),
-                () -> ChangedEntity.createLatexAttributes().add(Attributes.FLYING_SPEED, 8.0D));
+                () -> ChangedEntity.createLatexAttributes().add(Attributes.FLYING_SPEED, 0.8D));
+
+        NIGHTMARE_SHADE = REGISTRY.register("nightmare_shade",
+                () -> EntityType.Builder.<NightmareShadeEntity>of(NightmareShadeEntity::new, MobCategory.MONSTER)
+                        .setShouldReceiveVelocityUpdates(true)
+                        .setTrackingRange(32)
+                        .setUpdateInterval(2)
+                        .sized(0.55F, 0.45F)
+                        .build("changed_creatures:nightmare_shade"));
+        NIGHTMARE_CRYSTAL = REGISTRY.register("nightmare_crystal",
+                () -> EntityType.Builder.<NightmareCrystalEntity>of(NightmareCrystalEntity::new, MobCategory.MISC)
+                        .setShouldReceiveVelocityUpdates(true)
+                        .setTrackingRange(48)
+                        .setUpdateInterval(2)
+                        .sized(0.65F, 0.65F)
+                        .build("changed_creatures:nightmare_crystal"));
+        ABYSS_NIGHTMARE_PROJECTILE = registerProjectile("abyss_nightmare_projectile",
+                EntityType.Builder.<AbyssNightmareProjectile>of(AbyssNightmareProjectile::new, MobCategory.MISC)
+                        .setShouldReceiveVelocityUpdates(true)
+                        .setTrackingRange(48)
+                        .setUpdateInterval(1)
+                        .sized(0.25F, 0.25F));
 
         LATEX_AGMISN_BOT = registerUnSpawning("latex_agmisn_bot",
                 EntityType.Builder.of(LatexAgmisnBotEntity::new, MobCategory.MONSTER)
@@ -570,7 +661,6 @@ public class ChangedCreatureModEntities {
                         .sized(0.48f, 1.52f),
                 LatexLuoHongEarlySpringFoxDragonEntity::createLatexAttributes);
 
-
         LATEX_ICE_FIELD_WOLF_DRAGON_BOSS = registerSpawning("latex_ice_field_wolf_dragon_boss", 0x4682B4, 0x5F9EA0,
                 EntityType.Builder.<LatexIceFieldWolfDragonBossEntity>of(LatexIceFieldWolfDragonBossEntity::new, MobCategory.MONSTER)
                         .setShouldReceiveVelocityUpdates(true)
@@ -587,7 +677,6 @@ public class ChangedCreatureModEntities {
                     builder.add(Attributes.KNOCKBACK_RESISTANCE, 1.0);
                     return builder;
                 });
-
 
         LATEX_NIGHT_OWL_DRAGON_BOSS = registerSpawning("latex_night_owl_dragon_boss", 0x2C3E50, 0x34495E,
                 EntityType.Builder.<LatexNightOwlBossEntity>of(LatexNightOwlBossEntity::new, MobCategory.MONSTER)
@@ -617,8 +706,6 @@ public class ChangedCreatureModEntities {
                         .setCustomClientFactory(LatexIqGoldDragonEntity::new)
                         .sized(0.7f, 1.92f),
                 LatexIqGoldDragonEntity::createLatexAttributes);
-
-
 
         // 其他变体
         INK_SUGER_PUP = registerSpawning("ink_suger_pup", 0x000000, 0x333333,
@@ -720,7 +807,6 @@ public class ChangedCreatureModEntities {
                                 }
                             }
                         }
-
 
                         return true;
                     });
@@ -862,5 +948,7 @@ public class ChangedCreatureModEntities {
         event.put(
                 ChangedCreatureModEntities.ABYSS_NIGHTMARE_CRYSTAL.get(), AbyssNightmareCrystal.createLivingAttributes().build()
         );
+        event.put(NIGHTMARE_SHADE.get(), NightmareShadeEntity.createAttributes().build());
+        event.put(NIGHTMARE_CRYSTAL.get(), NightmareCrystalEntity.createAttributes().build());
     }
 }

@@ -1,7 +1,7 @@
 package net.hhdsj.changed_creatures.entity;
 
 import net.ltxprogrammer.changed.entity.ChangedEntity;
-import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -17,6 +17,7 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
+import org.joml.Vector3f;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -29,7 +30,9 @@ public class AbyssNightmareCrystal extends LivingEntity {
 
     private static final int HEAL_INTERVAL_TICKS = 30;   // 每 1.5 秒回 1 点
     private static final double MAX_HEAL_DISTANCE = 15.0D;
-    private static final double BEAM_STEP = 0.25D;
+    private static final double BEAM_STEP = 0.5D;
+    private static final DustParticleOptions HEAL_BEAM =
+            new DustParticleOptions(new Vector3f(0.0F, 0.72F, 1.0F), 0.65F);
 
     public ChangedEntity dadEntity = null;
     private int time = 0;
@@ -117,8 +120,8 @@ public class AbyssNightmareCrystal extends LivingEntity {
                 return;
             }
 
-            // 每 2 tick 画一次回血线
-            if (this.tickCount % 2 == 0) {
+            // 每 3 tick 画一次回血线
+            if (this.tickCount % 3 == 0) {
                 drawBeam(serverLevel, dad);
             }
 
@@ -144,8 +147,7 @@ public class AbyssNightmareCrystal extends LivingEntity {
             double px = start.x + (end.x - start.x) * factor;
             double py = start.y + (end.y - start.y) * factor;
             double pz = start.z + (end.z - start.z) * factor;
-            // END_ROD：白色柔和光点，视觉上最接近末影水晶回血线
-            level.sendParticles(ParticleTypes.END_ROD,
+            level.sendParticles(HEAL_BEAM,
                     px, py, pz, 1, 0, 0, 0, 0);
         }
     }

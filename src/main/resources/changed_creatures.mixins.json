@@ -10,6 +10,7 @@
     "changed.AbstractArmorStandMixin",
     "changed.EntityUtilMixin",
     "changed.ExoskeletonItemMixin",
+    "BeaconBlockEntityMixin",
     "Player.FoodDataMixin",
     "Player.PlayerHurtMixin",
     "Player.PlayerMixin"

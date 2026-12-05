@@ -29,6 +29,7 @@ public class ChangedCreatureModItems {
 	public static RegistryObject<Item> CRYO_SUBJECT_CHAMBER;
 	public static RegistryObject<Item> LATEX_DAWN_FUZZ_WALL;
 	public static RegistryObject<Item> LATEX_MOLTEN_CRYSTAL;
+	public static RegistryObject<Item> ABYSS_CRYSTAL_BLOCK_ITEM;
 	// 矿物块
 	public static RegistryObject<Item> SULPHURBLOCK;
 	public static RegistryObject<Item> NITREBLOCK;
@@ -77,6 +78,14 @@ public class ChangedCreatureModItems {
 	public static RegistryObject<Item> LatexCrystalJellyItem;
 	public static RegistryObject<Item> LATEX_LAVA_CRYSTAL;
 	public static RegistryObject<Item> LATEX_DAWN_FUZZ;
+	public static RegistryObject<Item> ABYSS_CRYSTAL_FRAGMENT;
+	public static RegistryObject<Item> ABYSS_CRYSTAL;
+	public static RegistryObject<Item> NIGHTMARE_HORN;
+	public static RegistryObject<Item> SHADOW_DRAGON_SCALE;
+	public static RegistryObject<Item> ABYSS_ALLOY_INGOT;
+	public static RegistryObject<Item> ABYSS_BLADE;
+	public static RegistryObject<Item> NIGHTMARE_HORN_HELMET;
+	public static RegistryObject<Item> SHADOW_DRAGON_SCALE_CHESTPLATE;
 
 	// 食物类
 	public static RegistryObject<Item> DRAGONFRUIT;
@@ -155,6 +164,7 @@ public class ChangedCreatureModItems {
 		BLACKBLOCK = blockItem("blackblock", ChangedCreatureModBlocks.BLACKBLOCK);
 		LATEX_DAWN_FUZZ_WALL = blockItem("latex_dawn_fuzz_wall", ChangedCreatureModBlocks.LATEX_DAWN_FUZZ_WALL);
 		LATEX_MOLTEN_CRYSTAL = blockItem("latex_molten_crtstal_block", ChangedCreatureModBlocks.LATEX_MOLTEN_CRYSTAL);
+		ABYSS_CRYSTAL_BLOCK_ITEM = blockItem("abyss_crystal_block", ChangedCreatureModBlocks.ABYSS_CRYSTAL_BLOCK);
 
 		URANIUM_ORE = blockItem("uranium_ore", ChangedCreatureModBlocks.URANIUM_ORE);
 		BLUE_CRYSTALORE = blockItem("blue_crystal_ore", ChangedCreatureModBlocks.BLUE_CRYSTALORE);
@@ -186,6 +196,20 @@ public class ChangedCreatureModItems {
 		IMPUREURANIUMINGOT = ITEMS.register("impureuraniumingot", ImpureuraniumingotItem::new);
 		BlueCrystaloreItem = ITEMS.register("blue_crystal", BlueCrystaloreItem::new);
 		LATEX_DAWN_FUZZ = ITEMS.register("latex_dawn_fuzz", LatexDawnFuzz::new);
+		ABYSS_CRYSTAL_FRAGMENT = ITEMS.register("abyss_crystal_fragment",
+				() -> new Item(new Item.Properties().fireResistant()));
+		ABYSS_CRYSTAL = ITEMS.register("abyss_crystal",
+				() -> new Item(new Item.Properties().fireResistant()));
+		NIGHTMARE_HORN = ITEMS.register("nightmare_horn", NightmareHornItem::new);
+		SHADOW_DRAGON_SCALE = ITEMS.register("shadow_dragon_scale",
+				() -> new Item(new Item.Properties().fireResistant()));
+		ABYSS_ALLOY_INGOT = ITEMS.register("abyss_alloy_ingot",
+				() -> new Item(new Item.Properties().fireResistant()));
+		ABYSS_BLADE = ITEMS.register("abyss_blade", AbyssBladeItem::new);
+		NIGHTMARE_HORN_HELMET = ITEMS.register("nightmare_horn_helmet",
+				() -> new AbyssNightmareArmorItem(net.minecraft.world.item.ArmorItem.Type.HELMET));
+		SHADOW_DRAGON_SCALE_CHESTPLATE = ITEMS.register("shadow_dragon_scale_chestplate",
+				() -> new AbyssNightmareArmorItem(net.minecraft.world.item.ArmorItem.Type.CHESTPLATE));
 
 		DRAGONFRUIT = ITEMS.register("latex_dragon_fruit", LatexDragonFruitItem::new);
 		Frost_Condensed_Crystal_Cluster = ITEMS.register("frost_condensed_crystal_clustert", FrostCondensedCrystalClusterItem::new);

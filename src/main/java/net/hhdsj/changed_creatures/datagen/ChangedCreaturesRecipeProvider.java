@@ -190,6 +190,48 @@ public class ChangedCreaturesRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_planks", has(ChangedCreatureModItems.PALE_WOOD_PLANKS.get()))
                 .save(writer, ChangedCreature.CCRL("pale_wood_fence_gate_recipe"));
 
+        addShaped(ChangedCreatureModItems.ABYSS_CRYSTAL.get(), 1, "###", "###", "###")
+                .define('#', ChangedCreatureModItems.ABYSS_CRYSTAL_FRAGMENT.get())
+                .unlockedBy("has_abyss_fragment", has(ChangedCreatureModItems.ABYSS_CRYSTAL_FRAGMENT.get()))
+                .save(writer, ChangedCreature.CCRL("abyss_crystal_from_fragments"));
+
+        addShaped(ChangedCreatureModItems.ABYSS_CRYSTAL_BLOCK_ITEM.get(), 1, "###", "###", "###")
+                .define('#', ChangedCreatureModItems.ABYSS_CRYSTAL.get())
+                .unlockedBy("has_abyss_crystal", has(ChangedCreatureModItems.ABYSS_CRYSTAL.get()))
+                .save(writer, ChangedCreature.CCRL("abyss_crystal_block"));
+
+        addShapeless(ChangedCreatureModItems.ABYSS_CRYSTAL_FRAGMENT.get(), 1)
+                .requires(ChangedCreatureModItems.SHADOW_DRAGON_SCALE.get())
+                .unlockedBy("has_shadow_scale", has(ChangedCreatureModItems.SHADOW_DRAGON_SCALE.get()))
+                .save(writer, ChangedCreature.CCRL("abyss_fragment_from_scale"));
+
+        addShapeless(ChangedCreatureModItems.ABYSS_CRYSTAL_FRAGMENT.get(), 1)
+                .requires(ChangedCreatureModItems.NIGHTMARE_HORN.get())
+                .unlockedBy("has_nightmare_horn", has(ChangedCreatureModItems.NIGHTMARE_HORN.get()))
+                .save(writer, ChangedCreature.CCRL("abyss_fragment_from_horn"));
+
+        addShaped(ChangedCreatureModItems.NIGHTMARE_HORN_HELMET.get(), 1, "###", "#H#")
+                .define('#', ChangedCreatureModItems.ABYSS_CRYSTAL.get())
+                .define('H', ChangedCreatureModItems.NIGHTMARE_HORN.get())
+                .unlockedBy("has_nightmare_horn", has(ChangedCreatureModItems.NIGHTMARE_HORN.get()))
+                .save(writer, ChangedCreature.CCRL("nightmare_horn_helmet"));
+
+        addShaped(ChangedCreatureModItems.SHADOW_DRAGON_SCALE_CHESTPLATE.get(), 1, "SCS", "SSS", "SSS")
+                .define('S', ChangedCreatureModItems.SHADOW_DRAGON_SCALE.get())
+                .define('C', ChangedCreatureModItems.ABYSS_CRYSTAL.get())
+                .unlockedBy("has_shadow_scale", has(ChangedCreatureModItems.SHADOW_DRAGON_SCALE.get()))
+                .save(writer, ChangedCreature.CCRL("shadow_dragon_scale_chestplate"));
+
+        addShaped(ChangedCreatureModItems.ABYSS_ALLOY_INGOT.get(), 1, "SNS", "NCN", "SNS")
+                .define('S', ChangedCreatureModItems.SHADOW_DRAGON_SCALE.get())
+                .define('N', Items.NETHERITE_SCRAP)
+                .define('C', ChangedCreatureModItems.ABYSS_CRYSTAL.get())
+                .unlockedBy("has_shadow_scale", has(ChangedCreatureModItems.SHADOW_DRAGON_SCALE.get()))
+                .save(writer, ChangedCreature.CCRL("abyss_alloy_ingot"));
+
+        addSmithing(writer, Items.NETHERITE_SWORD, ChangedCreatureModItems.ABYSS_ALLOY_INGOT.get(),
+                ChangedCreatureModItems.ABYSS_BLADE.get(), "abyss_blade");
+
         addShapeless(ChangedCreatureModItems.PALE_WOOD_PLANKS.get(), 4)
                 .requires(ChangedCreatureModItems.PALE_WOOD_LOG.get())
                 .unlockedBy("has_logs", has(ChangedCreatureModItems.PALE_WOOD_LOG.get()))

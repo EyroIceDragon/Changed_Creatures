@@ -2,6 +2,7 @@
   "replace": false,
   "values": [
     "changed_addon:painite_block",
-    "changed_addon:iridium_block"
+    "changed_addon:iridium_block",
+    "changed_creatures:abyss_crystal_block"
   ]
 }

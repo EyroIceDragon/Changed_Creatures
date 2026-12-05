@@ -3,7 +3,7 @@ package net.hhdsj.changed_creatures.client.renderer.projectile;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
 import net.hhdsj.changed_creatures.ChangedCreature;
-import net.hhdsj.changed_creatures.entity.simple.ThrownCrystalJavelinTrident;
+import net.hhdsj.changed_creatures.entity.projectile.ThrownCrystalJavelinTrident;
 import net.hhdsj.changed_creatures.init.ChangedCreatureModItems;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRenderer;

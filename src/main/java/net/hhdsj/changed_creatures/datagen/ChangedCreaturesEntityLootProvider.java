@@ -379,6 +379,24 @@ public class ChangedCreaturesEntityLootProvider extends EntityLootSubProvider {
                                 .when(LootItemRandomChanceWithLootingCondition.randomChanceAndLootingBoost(0.5f, 0.05f))))
         );
 
+        addLoot(ChangedCreatureModEntities.ABYSS_NIGHT_MARE_DRAGON_BEAST_BOSS.get(), LootTable.lootTable()
+                .withPool(LootPool.lootPool()
+                        .setRolls(ConstantValue.exactly(1))
+                        .add(LootItem.lootTableItem(ChangedCreatureModItems.ABYSS_CRYSTAL.get())
+                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(5, 8), false))))
+                .withPool(LootPool.lootPool()
+                        .setRolls(ConstantValue.exactly(1))
+                        .add(LootItem.lootTableItem(ChangedCreatureModItems.NIGHTMARE_HORN.get())))
+                .withPool(LootPool.lootPool()
+                        .setRolls(ConstantValue.exactly(1))
+                        .add(LootItem.lootTableItem(ChangedCreatureModItems.SHADOW_DRAGON_SCALE.get())
+                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(8, 12), false))))
+                .withPool(LootPool.lootPool()
+                        .setRolls(ConstantValue.exactly(1))
+                        .add(LootItem.lootTableItem(ChangedCreatureModItems.ABYSS_CRYSTAL_FRAGMENT.get())
+                                .when(LootItemRandomChanceCondition.randomChance(0.1f))))
+        );
+
         checkMissingMobLootTables();
     }
 

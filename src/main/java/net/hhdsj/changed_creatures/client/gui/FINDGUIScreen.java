@@ -2,7 +2,7 @@ package net.hhdsj.changed_creatures.client.gui;
 
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.hhdsj.changed_creatures.ChangedCreature;
-import net.hhdsj.changed_creatures.network.CCGuiButtonMessage;
+import net.hhdsj.changed_creatures.network.packets.CCGuiButtonMessage;
 import net.hhdsj.changed_creatures.world.inventory.FINDGUIMenu;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
@@ -76,7 +76,7 @@ public class FINDGUIScreen extends AbstractContainerScreen<FINDGUIMenu> {
 		super.init();
 		button_dian_wo = Button.builder(Component.translatable("gui.changed_creatures.findgui.button_dian_wo"), e -> {
 			if (true) {
-				ChangedCreature.PACKET_HANDLER.sendToServer(new CCGuiButtonMessage(0, x, y, z));
+				ChangedCreature.PACKETS.getPacketHandler().sendToServer(new CCGuiButtonMessage(0, x, y, z));
 				CCGuiButtonMessage.handleButtonAction(entity, 0, x, y, z);
 			}
 		}).bounds(this.leftPos + 5, this.topPos + 138, 35, 20).build();

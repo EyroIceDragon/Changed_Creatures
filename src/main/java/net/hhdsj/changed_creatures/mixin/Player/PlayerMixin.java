@@ -2,6 +2,7 @@ package net.hhdsj.changed_creatures.mixin.Player;
 
 import net.hhdsj.changed_creatures.ability.DamageResistanceAbility;
 import net.hhdsj.changed_creatures.ability.data.*;
+import net.hhdsj.changed_creatures.network.packets.GlobalExpSyncPacket;
 import net.hhdsj.changed_creatures.util.PlayerDataGetHelper;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.level.ServerPlayer;

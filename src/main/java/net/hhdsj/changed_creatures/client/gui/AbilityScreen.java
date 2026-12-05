@@ -3,7 +3,8 @@ package net.hhdsj.changed_creatures.client.gui;
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.hhdsj.changed_creatures.ChangedCreature;
 import net.hhdsj.changed_creatures.ability.data.*;
-import net.hhdsj.changed_creatures.network.AbilitiesMessage;
+import net.hhdsj.changed_creatures.network.packets.AbilitiesMessage;
+import net.hhdsj.changed_creatures.network.packets.RequestAbilitySyncPacket;
 import net.ltxprogrammer.changed.client.gui.AbstractRadialScreen;
 import net.ltxprogrammer.changed.init.ChangedRegistry;
 import net.ltxprogrammer.changed.process.ProcessTransfur;
@@ -122,7 +123,7 @@ public class AbilityScreen extends Screen {
             return;
         }
 
-        ChangedCreature.PACKET_HANDLER.sendToServer(new RequestAbilitySyncPacket());
+        ChangedCreature.PACKETS.getPacketHandler().sendToServer(new RequestAbilitySyncPacket());
 
         this.panelX = (this.width - PANEL_WIDTH) / 2;
         this.panelY = (this.height - PANEL_HEIGHT) / 2;
@@ -165,7 +166,7 @@ public class AbilityScreen extends Screen {
 
         Button minusBtn = Button.builder(
                         Component.literal("-"),
-                        btn -> ChangedCreature.PACKET_HANDLER.sendToServer(
+                        btn -> ChangedCreature.PACKETS.getPacketHandler().sendToServer(
                                 new AbilitiesMessage(id, 0))
                 )
                 .bounds(btnX, btnY, BTN_SIZE, BTN_SIZE)
@@ -177,7 +178,7 @@ public class AbilityScreen extends Screen {
 
         Button plusBtn = Button.builder(
                         Component.literal("+"),
-                        btn -> ChangedCreature.PACKET_HANDLER.sendToServer(
+                        btn -> ChangedCreature.PACKETS.getPacketHandler().sendToServer(
                                 new AbilitiesMessage(id, 1))
                 )
                 .bounds(btnX, btnY - BTN_SIZE - 1, BTN_SIZE, BTN_SIZE)
@@ -337,8 +338,9 @@ public class AbilityScreen extends Screen {
             drawStringWithBorder(graphics, text, rowX + 3, rowY + 3, textColor, 0xFF000000);
             drawStringWithBorder(graphics, level_text, rowX + 3, rowY + 14, textColor, 0xFF000000);
 
+            List<Component> tooltip = null;
             if (rowHovered) {
-                List<Component> tooltip = new ArrayList<>();
+                tooltip = new ArrayList<>();
                 tooltip.add(Component.literal("§b§l").append(ability.getDisplayName()));
 
                 if (!owned) {
@@ -347,7 +349,8 @@ public class AbilityScreen extends Screen {
                     ability.appendHoverText(tooltip, player, level);
                     tooltip.add(Component.translatable(KEY_LEVEL, level, ability.getMaxLevel()));
                 }
-
+            }
+            if (tooltip != null) {
                 graphics.renderComponentTooltip(this.font, tooltip, mouseX, mouseY);
             }
         }

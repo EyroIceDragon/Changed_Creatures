@@ -2,11 +2,67 @@
  *    这些为注册类,请将注册写在这里,而不是其它地方!
  */
 package net.hhdsj.changed_creatures.init;
+import net.hhdsj.changed_creatures.entity.cat.LatexBlueveCatEntity;
+import net.hhdsj.changed_creatures.entity.dragon.DarkPurpleLatexDragonEntity;
+import net.hhdsj.changed_creatures.entity.dragon.LatexCrystalJellyDragonEntity;
+import net.hhdsj.changed_creatures.entity.dragon.LatexDuskDawnDragonEntity;
+import net.hhdsj.changed_creatures.entity.dragon.LatexDuskDawnDragonFemaleEntity;
+import net.hhdsj.changed_creatures.entity.dragon.LatexEmberscalesMagmaDragonMaleEntity;
+import net.hhdsj.changed_creatures.entity.dragon.LatexEyroEndDragonEntity;
+import net.hhdsj.changed_creatures.entity.dragon.LatexIqGoldDragonEntity;
+import net.hhdsj.changed_creatures.entity.dragon.LatexRadiaryDragonEntity;
+import net.hhdsj.changed_creatures.entity.dragon.LatexXuanJinDragonEntity;
+import net.hhdsj.changed_creatures.entity.dragon.LatexYunQiIceDragonEntity;
+import net.hhdsj.changed_creatures.entity.dragon.LatexbluedragonEntity;
+import net.hhdsj.changed_creatures.entity.dragon.LatexiceDragonEntity;
+import net.hhdsj.changed_creatures.entity.dragon.LatexyunxqhotdragonEntity;
+import net.hhdsj.changed_creatures.entity.dragon.LatexyunxqicedragonEntity;
+import net.hhdsj.changed_creatures.entity.fox.LatexDivineSwordKitsuneEntity;
+import net.hhdsj.changed_creatures.entity.fox.LatexEtanKindEntity;
+import net.hhdsj.changed_creatures.entity.fox.LatexFloraFoxEntity;
+import net.hhdsj.changed_creatures.entity.fox.LatexGaoHuiFoxEntity;
+import net.hhdsj.changed_creatures.entity.fox.LatexHyazintheFoxEntity;
+import net.hhdsj.changed_creatures.entity.fox.LatexIngerteFoxEntity;
+import net.hhdsj.changed_creatures.entity.fox.LatexLuoHongEarlySpringFoxDragonEntity;
+import net.hhdsj.changed_creatures.entity.fox.LatexOrangeFoxEntity;
+import net.hhdsj.changed_creatures.entity.fox.LatexRadiationFoxEntity;
+import net.hhdsj.changed_creatures.entity.fox.LatexYueXiFoxFemaleEntity;
+import net.hhdsj.changed_creatures.entity.protogen.ProtogenNyxarixEntity;
+import net.hhdsj.changed_creatures.entity.pup.BlackpupmaleEntity;
+import net.hhdsj.changed_creatures.entity.pup.InksugerEntity;
+import net.hhdsj.changed_creatures.entity.pup.WhitebluepupEntity;
+import net.hhdsj.changed_creatures.entity.shark.LatexEnkangDragonSharkEntity;
+import net.hhdsj.changed_creatures.entity.shark.LatexKcahraSharkEntity;
+import net.hhdsj.changed_creatures.entity.shark.LatexLuoLongDragonSharkEntity;
+import net.hhdsj.changed_creatures.entity.shark.LatexQianGuiSharkEntity;
+import net.hhdsj.changed_creatures.entity.taur.LatexDarkPurpleDragonTaurEntity;
+import net.hhdsj.changed_creatures.entity.taur.LatexFrostScaleDragonTaurEntity;
+import net.hhdsj.changed_creatures.entity.wolf.DarkfuLatexWolfMaleEntity;
+import net.hhdsj.changed_creatures.entity.wolf.LatexChengXiEntity;
+import net.hhdsj.changed_creatures.entity.wolf.LatexDawnWolfEntity;
+import net.hhdsj.changed_creatures.entity.wolf.LatexFruitDragonEntity;
+import net.hhdsj.changed_creatures.entity.wolf.LatexNeondimnessWolfEntity;
+import net.hhdsj.changed_creatures.entity.wolf.LatexPeanutButterWolfEntity;
+import net.hhdsj.changed_creatures.entity.wolf.LatexPurplecoocwolfEntity;
+import net.hhdsj.changed_creatures.entity.wolf.LatexSteppenWolfEntity;
+import net.hhdsj.changed_creatures.entity.wolf.LatexpurplewswolfEntity;
+import net.hhdsj.changed_creatures.entity.wolf.LatexthreemonthwolfEntity;
+import net.hhdsj.changed_creatures.entity.wolf_dragon.LatexIceFieldWolfDragonEntity;
+import net.hhdsj.changed_creatures.entity.wolf_dragon.LatexXuanJinWolfDragonEntity;
 //原版我的世界导入
 import net.foxyas.changedaddon.init.ChangedAddonAbilities;
-import net.hhdsj.changed_creatures.entity.boss.AbyssNightmareDragonBeastBossEntity;
-import net.hhdsj.changed_creatures.entity.boss.LatexNightOwlEntity;
-import net.hhdsj.changed_creatures.entity.simple.*;
+import net.hhdsj.changed_creatures.entity.dragon.boss.AbyssNightmareDragonBeastEntity;
+import net.hhdsj.changed_creatures.entity.owl.boss.LatexNightOwlEntity;
+import net.hhdsj.changed_creatures.entity.cat.*;
+import net.hhdsj.changed_creatures.entity.dragon.*;
+import net.hhdsj.changed_creatures.entity.fox.*;
+import net.hhdsj.changed_creatures.entity.projectile.*;
+import net.hhdsj.changed_creatures.entity.protogen.*;
+import net.hhdsj.changed_creatures.entity.pup.*;
+import net.hhdsj.changed_creatures.entity.shark.*;
+import net.hhdsj.changed_creatures.entity.taur.*;
+import net.hhdsj.changed_creatures.entity.wolf.*;
+import net.hhdsj.changed_creatures.entity.wolf_dragon.*;
 import net.minecraft.world.entity.animal.Chicken;
 import net.minecraft.world.entity.monster.*;
 //FORGE导入
@@ -30,8 +86,8 @@ import java.util.stream.Stream;
 @SuppressWarnings("unused")
 public class ChangedCreatureModTransfurVariants {
     public static final DeferredRegister<TransfurVariant<?>> REGISTRY = ChangedRegistry.TRANSFUR_VARIANT.createDeferred("changed_creatures");
-	public static final RegistryObject<TransfurVariant<AbyssNightmareDragonBeastBossEntity>> ABYSS_NIGHT_MARE_DRAGON_BEAST =
-			REGISTRY.register("form_abyss_night_mare_dragon_beast", () -> TransfurVariant.Builder.of(ChangedCreatureModEntities.ABYSS_NIGHT_MARE_DRAGON_BEAST_BOSS)
+	public static final RegistryObject<TransfurVariant<AbyssNightmareDragonBeastEntity>> ABYSS_NIGHT_MARE_DRAGON_BEAST =
+			REGISTRY.register("form_abyss_night_mare_dragon_beast_boss", () -> TransfurVariant.Builder.of(ChangedCreatureModEntities.ABYSS_NIGHTMARE_DRAGON_BEAST)
 					.addAbility(ChangedAbilities.TOGGLE_NIGHT_VISION)
 					.addAbility(ChangedAbilities.GRAB_ENTITY_ABILITY)
 					.glide()
@@ -593,8 +649,6 @@ public class ChangedCreatureModTransfurVariants {
 	}
 
 }
-
-
 
 
 
