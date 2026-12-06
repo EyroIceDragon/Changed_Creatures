@@ -40,6 +40,7 @@ import net.hhdsj.changed_creatures.client.models.fox.ModelLatexRadiationFox;
 import net.hhdsj.changed_creatures.client.models.fox.ModelLatexYueXiFoxFemale;
 import net.hhdsj.changed_creatures.client.models.fox.ModelLuoHongEarlySpringFoxDragon;
 import net.hhdsj.changed_creatures.client.models.other.CrystalJavelinModel;
+import net.hhdsj.changed_creatures.client.models.other.ModelAbyssNightmareProjectile;
 import net.hhdsj.changed_creatures.client.models.other.ModelLatexWing;
 import net.hhdsj.changed_creatures.client.models.other.TailModel;
 import net.hhdsj.changed_creatures.client.models.owl.boss.ModelLatexNightOwl;
@@ -119,6 +120,7 @@ public class ChangedCreatureModModels {
 		// other
 		event.registerLayerDefinition(ChangedCreatureModModelLayers.TAIL_LAYER, TailModel::createBodyLayer);
 		event.registerLayerDefinition(CrystalJavelinModel.LAYER_LOCATION, CrystalJavelinModel::createBodyLayer);
+		event.registerLayerDefinition(ModelAbyssNightmareProjectile.LAYER_LOCATION, ModelAbyssNightmareProjectile::createBodyLayer);
 		event.registerLayerDefinition(GoodBlockModelMaleWingedDragonArmor.LAYER_LOCATION, GoodBlockModelMaleWingedDragonArmor::createBodyLayer);
 		event.registerLayerDefinition(ModelAbyssNightmareCrystal.LAYER_LOCATION, ModelAbyssNightmareCrystal::createBodyLayer);
 		event.registerLayerDefinition(ModelLatexWing.LAYER_LOCATION, ModelLatexWing::createBodyLayer);

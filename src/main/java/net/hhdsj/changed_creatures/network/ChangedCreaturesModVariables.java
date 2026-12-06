@@ -17,6 +17,7 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.network.PacketDistributor;
 
+import java.util.UUID;
 
 @Mod.EventBusSubscriber(bus = Mod.EventBusSubscriber.Bus.MOD)
 public class ChangedCreaturesModVariables {
@@ -32,7 +33,6 @@ public class ChangedCreaturesModVariables {
 			CapabilityManager.get(new CapabilityToken<PlayerVariables>() {});
 
 	public static class PlayerVariables {
-		public double Player_die = 0.0;
 		public long Player_Infection_tick = 0;
 		public Float Crystal_Jelly_Infection_Progress = 0f;
 		public boolean Crystal_Jelly_Infection = false;
@@ -41,12 +41,23 @@ public class ChangedCreaturesModVariables {
 		public boolean Player_Can_Gliding = false;
 		public boolean Player_Is_Fly = false;
 		public String Latex_Contamination = "";
+		public boolean Wings_Visible = false;
+		public boolean Wings_Visibility_Customized = false;
+		public int Wings_Style = 0;
+		public boolean Wings_Color_Customized = false;
+		public int Wings_Red = 255;
+		public int Wings_Green = 255;
+		public int Wings_Blue = 255;
+		public boolean Tail_Visible = true;
+		public int Tail_Red = 255;
+		public int Tail_Green = 255;
+		public int Tail_Blue = 255;
+		public boolean Human_Disguise_Enabled = false;
+		public boolean Hide_Player_Name = false;
+		public UUID Disguise_Target_UUID = null;
 
 		public void syncPlayerVariables(Entity entity) {
 			if (entity instanceof ServerPlayer serverPlayer) {
-				//ChangedCreature.LOGGER.info("Syncing variables for: {}", serverPlayer.getName().getString());
-				//ChangedCreature.LOGGER.info("Player_Can_Fly = {}", this.Player_Can_Fly);
-
 				ChangedCreature.PACKETS.getPacketHandler().send(
 						PacketDistributor.TRACKING_ENTITY.with(() -> serverPlayer),
 						new PlayerVariablesSyncMessage(this, serverPlayer.getUUID()));
@@ -55,12 +66,10 @@ public class ChangedCreaturesModVariables {
 						PacketDistributor.PLAYER.with(() -> serverPlayer),
 						new PlayerVariablesSyncMessage(this, serverPlayer.getUUID()));
 
-				//ChangedCreature.LOGGER.info("Sync complete for: {}", serverPlayer.getName().getString());
 			}
 		}
 		public Tag writeNBT() {
 			CompoundTag nbt = new CompoundTag();
-			nbt.putDouble("Player_die", Player_die);
 			nbt.putLong("Player_Infection_tick", Player_Infection_tick);
 			nbt.putBoolean("Player_Is_Infection", Player_Is_Infection);
 			nbt.putFloat("Crystal_Jelly_Infection_Progress", Crystal_Jelly_Infection_Progress);
@@ -69,13 +78,26 @@ public class ChangedCreaturesModVariables {
 			nbt.putBoolean("can_gliding", Player_Can_Gliding);
 			nbt.putBoolean("is_fly", Player_Is_Fly);
 			nbt.putString("latex_contamination", Latex_Contamination);
+			nbt.putBoolean("wings_visible", Wings_Visible);
+			nbt.putBoolean("wings_visibility_customized", Wings_Visibility_Customized);
+			nbt.putInt("wings_style", Wings_Style);
+			nbt.putBoolean("wings_color_customized", Wings_Color_Customized);
+			nbt.putInt("wings_red", Wings_Red);
+			nbt.putInt("wings_green", Wings_Green);
+			nbt.putInt("wings_blue", Wings_Blue);
+			nbt.putBoolean("tail_visible", Tail_Visible);
+			nbt.putInt("tail_red", Tail_Red);
+			nbt.putInt("tail_green", Tail_Green);
+			nbt.putInt("tail_blue", Tail_Blue);
+			nbt.putBoolean("human_disguise_enabled", Human_Disguise_Enabled);
+			nbt.putBoolean("hide_player_name", Hide_Player_Name);
+			if (Disguise_Target_UUID != null) nbt.putUUID("disguise_target_uuid", Disguise_Target_UUID);
 			//
 			return nbt;
 		}
 
 		public void readNBT(Tag Tag) {
 			CompoundTag nbt = (CompoundTag) Tag;
-			Player_die = nbt.getDouble("Player_die");
 			Player_Infection_tick = nbt.getLong("Player_Infection_tick");
 			Player_Is_Infection = nbt.getBoolean("Player_Is_Infection");
 			Crystal_Jelly_Infection_Progress = nbt.getFloat("Crystal_Jelly_Infection_Progress");
@@ -84,6 +106,27 @@ public class ChangedCreaturesModVariables {
 			Player_Can_Gliding = nbt.getBoolean("can_gliding");
 			Player_Is_Fly = nbt.getBoolean("is_fly");
 			Latex_Contamination = nbt.getString("latex_contamination");
+			Wings_Visible = nbt.contains("wings_visible", Tag.TAG_BYTE)
+					? nbt.getBoolean("wings_visible") : Player_Can_Fly;
+			Wings_Visibility_Customized = nbt.getBoolean("wings_visibility_customized");
+			Wings_Style = Math.max(0, Math.min(1, nbt.getInt("wings_style")));
+			Wings_Color_Customized = nbt.getBoolean("wings_color_customized");
+			Wings_Red = readColor(nbt, "wings_red");
+			Wings_Green = readColor(nbt, "wings_green");
+			Wings_Blue = readColor(nbt, "wings_blue");
+			Tail_Visible = nbt.contains("tail_visible", Tag.TAG_BYTE)
+					? nbt.getBoolean("tail_visible") : true;
+			Tail_Red = readColor(nbt, "tail_red");
+			Tail_Green = readColor(nbt, "tail_green");
+			Tail_Blue = readColor(nbt, "tail_blue");
+			Human_Disguise_Enabled = nbt.getBoolean("human_disguise_enabled");
+			Hide_Player_Name = nbt.getBoolean("hide_player_name");
+			Disguise_Target_UUID = nbt.hasUUID("disguise_target_uuid")
+					? nbt.getUUID("disguise_target_uuid") : null;
+		}
+
+		private static int readColor(CompoundTag nbt, String key) {
+			return nbt.contains(key, Tag.TAG_INT) ? Math.max(0, Math.min(255, nbt.getInt(key))) : 255;
 		}
 	}
 
@@ -148,7 +191,6 @@ public class ChangedCreaturesModVariables {
 			PlayerVariables clone = event.getEntity().getCapability(PLAYER_VARIABLES_CAPABILITY, null)
 					.orElse(new PlayerVariables());
 
-			clone.Player_die = original.Player_die;
 			clone.Player_Infection_tick = original.Player_Infection_tick;
 			clone.Player_Is_Infection = original.Player_Is_Infection;
 			clone.Crystal_Jelly_Infection_Progress = original.Crystal_Jelly_Infection_Progress;
@@ -157,6 +199,20 @@ public class ChangedCreaturesModVariables {
 			clone.Player_Can_Gliding = original.Player_Can_Gliding;
 			clone.Player_Is_Fly = original.Player_Is_Fly;
 			clone.Latex_Contamination = original.Latex_Contamination;
+			clone.Wings_Visible = original.Wings_Visible;
+			clone.Wings_Visibility_Customized = original.Wings_Visibility_Customized;
+			clone.Wings_Style = original.Wings_Style;
+			clone.Wings_Color_Customized = original.Wings_Color_Customized;
+			clone.Wings_Red = original.Wings_Red;
+			clone.Wings_Green = original.Wings_Green;
+			clone.Wings_Blue = original.Wings_Blue;
+			clone.Tail_Visible = original.Tail_Visible;
+			clone.Tail_Red = original.Tail_Red;
+			clone.Tail_Green = original.Tail_Green;
+			clone.Tail_Blue = original.Tail_Blue;
+			clone.Human_Disguise_Enabled = original.Human_Disguise_Enabled;
+			clone.Hide_Player_Name = original.Hide_Player_Name;
+			clone.Disguise_Target_UUID = original.Disguise_Target_UUID;
 		}
 	}
 
