@@ -36,7 +36,7 @@ public final class AbyssNightmareBattleHandler {
             return;
         }
 
-        event.setCanceled(true);
+        event.setImpactResult(ProjectileImpactEvent.ImpactResult.DEFAULT);
         pearl.discard();
     }
 

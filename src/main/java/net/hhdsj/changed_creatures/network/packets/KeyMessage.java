@@ -60,13 +60,16 @@ public class KeyMessage implements ChangedPacket {
                 }
                 break;
             case 2:
-                ChangedCreaturesModVariables.PlayerVariables data = PlayerDataGetHelper.get(entity);
-                data.syncPlayerVariables(entity);
-                boolean can_fly = PlayerDataGetHelper.GetPlayerCanFly(entity);
-                boolean currentGlide = PlayerDataGetHelper.GetPlayerCanGliding(entity);
-                if (can_fly) {
-                    PlayerDataGetHelper.SetPlayerCanGliding(entity, !currentGlide);
-                    PartiallyTransfurVariant.manageGliding(entity);
+                if (!world.isClientSide) {
+                    ChangedCreaturesModVariables.PlayerVariables data = PlayerDataGetHelper.get(entity);
+                    data.syncPlayerVariables(entity);
+
+                    boolean can_fly = PlayerDataGetHelper.GetPlayerCanFly(entity);
+                    boolean currentGlide = PlayerDataGetHelper.GetPlayerCanGliding(entity);
+                    if (can_fly) {
+                        PlayerDataGetHelper.SetPlayerCanGliding(entity, !currentGlide);
+                        PartiallyTransfurVariant.manageGliding(entity);
+                    }
                 }
                 break;
             default:

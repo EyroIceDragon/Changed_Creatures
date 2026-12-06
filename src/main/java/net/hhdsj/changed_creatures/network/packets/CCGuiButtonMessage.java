@@ -61,8 +61,7 @@ public class CCGuiButtonMessage implements ChangedPacket {
             return;
         if (buttonID == 0) {
             System.out.println(ChangedCreatureModTags.slowInfectionVariants().location());
-            PlayerDataGetHelper.SetPlayerCanFly(entity, !PlayerDataGetHelper.GetPlayerCanFly(entity));
-            System.out.println(PlayerDataGetHelper.GetPlayerCanFly(entity));
+
         }
     }
 }

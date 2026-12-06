@@ -21,10 +21,7 @@ public class SlowinfectionMobEffect extends MobEffect {
 	}
 
 	@Override
-	public void applyEffectTick(@NotNull LivingEntity entity, int amplifier) {
-		/*final var variant = ChangedCreatureModTransfurVariants.LATEX_FRUIT_DRAGON_WOLF.get();
-		ProcessTransfur.progressTransfur(livingEntity, 5f, variant, TransfurContext.hazard(TransfurCause.GRAB_REPLICATE));*/
-	}
+	public void applyEffectTick(@NotNull LivingEntity entity, int amplifier) {}
 
 	@Override
 	public boolean isDurationEffectTick(int duration, int amplifier) {

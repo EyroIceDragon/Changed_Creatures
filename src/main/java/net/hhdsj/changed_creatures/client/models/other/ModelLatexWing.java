@@ -4,6 +4,7 @@ import com.google.common.collect.ImmutableList;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.hhdsj.changed_creatures.ChangedCreature;
+import net.hhdsj.changed_creatures.client.animation.WingFlightAnimation;
 import net.minecraft.client.model.AgeableListModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
@@ -13,8 +14,8 @@ import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 
-import java.util.HashMap;
 import java.util.Map;
+import java.util.WeakHashMap;
 import java.util.UUID;
 
 public class ModelLatexWing extends AgeableListModel<AbstractClientPlayer> {
@@ -34,7 +35,7 @@ public class ModelLatexWing extends AgeableListModel<AbstractClientPlayer> {
     private final ModelPart rightTertiaries;
 
     // [wingRotX, wingRotY, wingRotZ, z0Rot, z1Rot, z2Rot]
-    private static final Map<UUID, float[]> animationState = new HashMap<>();
+    private static final Map<AbstractClientPlayer, float[]> animationState = new WeakHashMap<>();
 
     public ModelLatexWing(ModelPart root) {
         this.Torso = root.getChild("Torso");
@@ -114,8 +115,7 @@ public class ModelLatexWing extends AgeableListModel<AbstractClientPlayer> {
     public void setupAnim(AbstractClientPlayer player, float limbSwing, float limbSwingAmount,
                           float ageInTicks, float netHeadYaw, float headPitch) {
 
-        UUID playerId = player.getUUID();
-        float[] state = animationState.computeIfAbsent(playerId, k -> new float[6]);
+        float[] state = animationState.computeIfAbsent(player, k -> new float[6]);
 
         float breatheOffset = (float) Math.sin(ageInTicks * 0.15F) * 0.02F;
 
@@ -144,7 +144,6 @@ public class ModelLatexWing extends AgeableListModel<AbstractClientPlayer> {
             float wingFlap = (float) Math.sin(ageInTicks * 2.5F) * 0.2F;
             targetXRot += wingFlap * 0.3F;
             targetYRot += wingFlap * 0.1F;
-
         } else if (player.isCrouching()) {
             // 潜行状态
             targetXRot = 0.3F;
@@ -157,13 +156,13 @@ public class ModelLatexWing extends AgeableListModel<AbstractClientPlayer> {
         } else if (player.isSwimming()) {
             // 游泳状态（目前保持默认）
 
-        } else if (player.getAbilities().flying) {
+        } else if (WingFlightAnimation.isPoweredFlightPose(player)) {
             // 创造/旁观飞行
-            float rawFlap = Mth.sin(ageInTicks * 0.2F);
-            float flapAmount = rawFlap * rawFlap;
-            targetYRot = Mth.map(flapAmount, 0.0F, 1.0F, -0.5606584F, 0.4F);
+            targetYRot = WingFlightAnimation.getWingYaw(ageInTicks);
             targetXRot = 0.1F;
             targetZRot = -0.087266F;
+            targetXRot += 0.3F;
+            targetZRot += -0.5F;
 
         } else {
             // 地面行走/待机
@@ -179,12 +178,12 @@ public class ModelLatexWing extends AgeableListModel<AbstractClientPlayer> {
         }
 
 
-        state[0] += (targetXRot - state[0]) * 0.15F;
-        state[1] += (targetYRot - state[1]) * 0.15F;
-        state[2] += (targetZRot - state[2]) * 0.15F;
-        state[3] += (targetZ0Rot - state[3]) * 0.15F;
-        state[4] += (targetZ1Rot - state[4]) * 0.15F;
-        state[5] += (targetZ2Rot - state[5]) * 0.15F;
+        state[0] += (targetXRot - state[0]) * 0.1F;
+        state[1] += (targetYRot - state[1]) * 0.1F;
+        state[2] += (targetZRot - state[2]) * 0.1F;
+        state[3] += (targetZ0Rot - state[3]) * 0.1F;
+        state[4] += (targetZ1Rot - state[4]) * 0.1F;
+        state[5] += (targetZ2Rot - state[5]) * 0.1F;
 
         // 左翅膀
         this.leftWingRoot.xRot = state[0];
@@ -208,7 +207,7 @@ public class ModelLatexWing extends AgeableListModel<AbstractClientPlayer> {
      * 可以在玩家退出时调用
      */
     public static void cleanupPlayerState(UUID playerId) {
-        animationState.remove(playerId);
+        animationState.keySet().removeIf(player -> player.getUUID().equals(playerId));
     }
 
     public static LayerDefinition createBodyLayer() {

@@ -3,6 +3,7 @@ package net.hhdsj.changed_creatures.client.models.other;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.hhdsj.changed_creatures.ChangedCreature;
+import net.hhdsj.changed_creatures.client.animation.WingFlightAnimation;
 import net.minecraft.client.model.Model;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
@@ -62,6 +63,7 @@ public class TailModel extends Model {
     public void setupAnim(float limbSwing, float limbSwingAmount, float ageInTicks) {
         float f = 1.0F;
 
+        Tail.y = 10.0F;
         Tail.xRot = 0.0F;
         Tail.zRot = 0.0F;
 
@@ -88,6 +90,16 @@ public class TailModel extends Model {
             offset += 0.75F;
         }
         initialized = true;
+    }
+
+    public void setupPoweredFlightAnim(float ageInTicks) {
+        float flapAmount = WingFlightAnimation.getFlapAmount(ageInTicks);
+        float flapDelta = flapAmount - 0.5F;
+        Tail.y += WingFlightAnimation.getVerticalOffset(ageInTicks) * 16.0F;
+        Tail.yRot += flapDelta * 0.12F;
+        for (int i = 0; i < targetYRot.length; i++) {
+            targetYRot[i] += flapDelta * 0.06F * (i + 1);
+        }
     }
 
     /**

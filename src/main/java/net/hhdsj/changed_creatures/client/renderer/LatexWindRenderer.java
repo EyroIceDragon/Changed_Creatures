@@ -3,36 +3,37 @@ package net.hhdsj.changed_creatures.client.renderer;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.hhdsj.changed_creatures.ChangedCreature;
+import net.hhdsj.changed_creatures.client.appearance.AppearancePreview;
 import net.hhdsj.changed_creatures.client.models.other.ModelLatexWing;
+import net.hhdsj.changed_creatures.util.PlayerDataGetHelper;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.model.geom.EntityModelSet;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
+import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.item.ItemStack;
+import net.ltxprogrammer.changed.process.ProcessTransfur;
 
-import java.util.HashMap;
-import java.util.Map;
-import java.util.UUID;
+public class LatexWindRenderer extends RenderLayer<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> {
 
-public class LatexWindRenderer extends AbstractLatexWingRenderer {
+    private static final ResourceLocation[] WINGS_TEXTURES = {
+        ChangedCreature.CCRL("textures/entities/latex_wind.png"),
+        ChangedCreature.CCRL("textures/entities/latex_wind0.png")
+    };
+    private static final ResourceLocation[] WINGS_EMISSIVE_TEXTURES = {
+        ChangedCreature.CCRL("textures/entities/latex_wind_light.png"),
+        ChangedCreature.CCRL("textures/entities/latex_wind0_light.png")
+    };
 
-    private static final ResourceLocation WINGS_TEXTURE =
-            ChangedCreature.CCRL("textures/entities/latex_wind.png");
-    private static final ResourceLocation WINGS_EMISSIVE_TEXTURE =
-            ChangedCreature.CCRL("textures/entities/latex_wind_light.png");
-
-    private final EntityModelSet modelSet;
-    private final Map<UUID, ModelLatexWing> playerModels = new HashMap<>();
+    private final ModelLatexWing wingsModel;
 
     public LatexWindRenderer(RenderLayerParent<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> renderer,
                              EntityModelSet entityModelSet) {
-        super(renderer, entityModelSet);
-        this.modelSet = entityModelSet;
+        super(renderer);
+        this.wingsModel = new ModelLatexWing(entityModelSet.bakeLayer(ModelLatexWing.LAYER_LOCATION));
     }
 
     @Override
@@ -40,17 +41,11 @@ public class LatexWindRenderer extends AbstractLatexWingRenderer {
                        AbstractClientPlayer player, float limbSwing, float limbSwingAmount,
                        float partialTick, float ageInTicks, float netHeadYaw, float headPitch) {
 
-        ItemStack chestItem = player.getItemBySlot(EquipmentSlot.CHEST);
-
-        if (!shouldRender(chestItem, player)) {
-            return;
-        }
-
-        UUID playerId = player.getUUID();
-
-        ModelLatexWing wingsModel = playerModels.computeIfAbsent(playerId,
-                id -> new ModelLatexWing(this.modelSet.bakeLayer(ModelLatexWing.LAYER_LOCATION))
-        );
+        AppearancePreview.Settings appearance = AppearancePreview.get(player);
+        boolean transformed = ProcessTransfur.getPlayerTransfurVariant(player) != null;
+        if (player.isInvisible() || !PlayerDataGetHelper.GetPlayerCanFly(player)
+            || (transformed && !appearance.humanDisguiseEnabled())) return;
+        if (!appearance.wingsVisible()) return;
 
         poseStack.pushPose();
         if (player.isCrouching()) {
@@ -58,18 +53,26 @@ public class LatexWindRenderer extends AbstractLatexWingRenderer {
         }else{
             poseStack.translate(0.0F, 0.125F, 0.0F);
         }
+        if (PlayerDataGetHelper.IsPlayerFlying(player)) {
+            poseStack.translate(0.0F, -0.2F, 0.1F);
+        }
 
         this.getParentModel().copyPropertiesTo(wingsModel);
         wingsModel.setupAnim(player, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
 
-        float[] wingColors = getWingColorsFromPlayer(player);
+        int style = Math.max(0, Math.min(WINGS_TEXTURES.length - 1, appearance.wingsStyle()));
+        float red = appearance.wingsRed() / 255.0F;
+        float green = appearance.wingsGreen() / 255.0F;
+        float blue = appearance.wingsBlue() / 255.0F;
 
-        // 先渲染普通层（底层）
-        VertexConsumer vertexConsumer = buffer.getBuffer(RenderType.entityTranslucent(WINGS_TEXTURE));
-        wingsModel.renderToBuffer(poseStack, vertexConsumer, packedLight, OverlayTexture.NO_OVERLAY, wingColors[0], wingColors[1], wingColors[2], 1.0F);
+        VertexConsumer vertexConsumer = buffer.getBuffer(RenderType.entityTranslucent(WINGS_TEXTURES[style]));
+        wingsModel.renderToBuffer(poseStack, vertexConsumer, packedLight, OverlayTexture.NO_OVERLAY,
+            red, green, blue, 1.0F);
 
-        VertexConsumer emissiveConsumer = buffer.getBuffer(RenderType.entityTranslucentEmissive(WINGS_EMISSIVE_TEXTURE));
-        wingsModel.renderToBuffer(poseStack, emissiveConsumer, 15728880, OverlayTexture.NO_OVERLAY, wingColors[0], wingColors[1], wingColors[2], 1.0F);
+        VertexConsumer emissiveConsumer = buffer.getBuffer(
+            RenderType.entityTranslucentEmissive(WINGS_EMISSIVE_TEXTURES[style]));
+        wingsModel.renderToBuffer(poseStack, emissiveConsumer, 15728880, OverlayTexture.NO_OVERLAY,
+            red, green, blue, 1.0F);
 
         poseStack.popPose();
     }

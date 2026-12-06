@@ -9,8 +9,10 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -22,25 +24,24 @@ import java.util.Map;
 
 @Mixin(value = Player.class, priority = 990)
 public class PlayerMixin {
-    @Inject(
-            method = {"tryToStartFallFlying"},
-            at = {@At("HEAD")},
-            cancellable = true
-    )
-    protected void tryToStartFallFlying(CallbackInfoReturnable<Boolean> ci) {
+    @Inject(method = "tryToStartFallFlying", at = @At("HEAD"), cancellable = true)
+    private void changedcreature$tryToStartFallFlying(CallbackInfoReturnable<Boolean> ci) {
         Player player = (Player) (Object) this;
-        //System.out.print(PlayerDataGetHelper.GetPlayerCanFly(player) + " / " + PlayerDataGetHelper.GetPlayerCanGliding(player));
-        if (PlayerDataGetHelper.GetPlayerCanFly(player) &&
-                PlayerDataGetHelper.GetPlayerCanGliding(player) &&
-                !player.onGround() &&
-                !player.isInWater() &&
-                !player.isFallFlying() &&
-                !player.hasEffect(MobEffects.LEVITATION)) {
 
-            player.startFallFlying();
-            ci.setReturnValue(true);
-            ci.cancel();
+        ItemStack chest = player.getItemBySlot(EquipmentSlot.CHEST);
+        if (chest.canElytraFly(player)) return;
+
+        if (!PlayerDataGetHelper.GetPlayerCanFly(player)
+                || !PlayerDataGetHelper.GetPlayerCanGliding(player)
+                || player.onGround()
+                || player.isInWater()
+                || player.isFallFlying()
+                || player.hasEffect(MobEffects.LEVITATION)) {
+            return;
         }
+        player.startFallFlying();
+        ci.setReturnValue(true);
+        ci.cancel();
     }
 
     @Inject(

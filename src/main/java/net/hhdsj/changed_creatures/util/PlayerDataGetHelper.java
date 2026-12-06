@@ -14,6 +14,11 @@ public class PlayerDataGetHelper {
         return data.Player_Can_Fly;
     }
 
+    public static boolean GetPlayerWingsVisible(Player player) {
+        ChangedCreaturesModVariables.PlayerVariables data = PlayerDataGetHelper.get(player);
+        return data.Wings_Visibility_Customized ? data.Wings_Visible : data.Player_Can_Fly;
+    }
+
     public static void SetPlayerCanFly(Player player,Boolean bool){
         ChangedCreaturesModVariables.PlayerVariables data = PlayerDataGetHelper.get(player);
         data.Player_Can_Fly = bool;
@@ -34,6 +39,10 @@ public class PlayerDataGetHelper {
     public static boolean GetPlayerIsFly(Player player){
         ChangedCreaturesModVariables.PlayerVariables data = PlayerDataGetHelper.get(player);
         return data.Player_Is_Fly;
+    }
+
+    public static boolean IsPlayerFlying(Player player) {
+        return player.getAbilities().flying || GetPlayerIsFly(player);
     }
 
     public static void SetPlayerIsFly(Player player,Boolean bool){

@@ -587,13 +587,5 @@ public class LatexIceFieldWolfDragonBossEntity extends ChangedEntity{
     @Override
     public void onAddedToWorld() {
         super.onAddedToWorld();
-        if (!this.level().isClientSide) {
-            // 播放Boss音乐
-            this.level().playSound(null,
-                    this.getX(), this.getY(), this.getZ(),
-                    ChangedCreatureModSounds.INK_SANS.get(),
-                    SoundSource.HOSTILE,
-                    2.0f, 0.8f);
-        }
     }
 }

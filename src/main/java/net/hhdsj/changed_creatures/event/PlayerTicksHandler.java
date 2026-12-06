@@ -42,7 +42,6 @@ import java.util.UUID;
 @Mod.EventBusSubscriber
 public class PlayerTicksHandler {
     private static final UUID CRYSTAL_SLOW_UUID = UUID.fromString("c8e5c5a4-8f3a-4e2a-9b1c-7d6e5f4a3b2c");
-    private static boolean wasFlying = false;
     private static final Random RANDOM = new Random();
     private static List<TransfurVariant<?>> LIST_VARIANT = null;
 
@@ -139,17 +138,22 @@ public class PlayerTicksHandler {
         boolean isFlying = player.getAbilities().flying;
 
         if (!player.level().isClientSide) {
+            ChangedCreaturesModVariables.PlayerVariables data = PlayerDataGetHelper.get(player);
+            boolean wasFlying = data.Player_Is_Fly;
             if (isFlying && !wasFlying) {
                 onPlayerStartFlying(player);
             } else if (!isFlying && wasFlying) {
                 onPlayerStopFlying(player);
             }
 
+            if (isFlying != wasFlying) {
+                data.Player_Is_Fly = isFlying;
+                data.syncPlayerVariables(player);
+            }
+
             if (isFlying) {
                 onPlayerFlying(player);
             }
-
-            wasFlying = isFlying;
         }
     }
 

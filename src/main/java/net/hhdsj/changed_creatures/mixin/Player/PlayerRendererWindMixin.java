@@ -1,6 +1,7 @@
 package net.hhdsj.changed_creatures.mixin.Player;
 
 import net.hhdsj.changed_creatures.client.renderer.LatexWindRenderer;
+import net.hhdsj.changed_creatures.client.renderer.LatexTailRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.player.PlayerRenderer;
 import org.spongepowered.asm.mixin.Mixin;
@@ -16,5 +17,6 @@ public abstract class PlayerRendererWindMixin {
         PlayerRenderer renderer = (PlayerRenderer) (Object) this;
 
         renderer.addLayer(new LatexWindRenderer(renderer, context.getModelSet()));
+        renderer.addLayer(new LatexTailRenderer(renderer, context.getModelSet()));
     }
 }
