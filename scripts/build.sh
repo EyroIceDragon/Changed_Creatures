@@ -2,7 +2,8 @@
 
 set -u
 
-ROOT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+ROOT_DIR=$(CDPATH= cd -- "$SCRIPT_DIR/.." && pwd)
 cd "$ROOT_DIR" || exit 1
 
 printf '%s\n' \
@@ -24,7 +25,7 @@ else
 fi
 
 echo "[2/3] Running data generation..."
-if ./gradlew runData; then
+if "$ROOT_DIR/gradlew" runData; then
   :
 else
   status=$?
@@ -33,7 +34,7 @@ else
 fi
 
 echo "[3/3] Building..."
-if ./gradlew build; then
+if "$ROOT_DIR/gradlew" build; then
   :
 else
   status=$?
