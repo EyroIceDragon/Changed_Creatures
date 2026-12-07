@@ -1,7 +1,9 @@
 package net.hhdsj.changed_creatures.item;
 
+import net.hhdsj.changed_creatures.client.appearance.AppearancePreview;
 import net.hhdsj.changed_creatures.client.item.FursuitArmorClientExtensions;
 import net.ltxprogrammer.changed.process.ProcessTransfur;
+import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
@@ -70,6 +72,11 @@ public abstract class HidePlayerPartArmor extends ArmorItem implements IForgeIte
             return false;
         }
         if (entity instanceof Player player) {
+            if (player instanceof AbstractClientPlayer clientPlayer) {
+                AppearancePreview.Settings appearance = AppearancePreview.get(clientPlayer);
+                if (appearance.humanDisguiseEnabled()) return true;
+            }
+
             if (ProcessTransfur.getPlayerTransfurVariant(player) != null) {
                 player.displayClientMessage(Component.literal("你无法装备这个"), true);
                 return false;

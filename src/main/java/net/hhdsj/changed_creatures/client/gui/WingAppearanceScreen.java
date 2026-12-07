@@ -229,7 +229,7 @@ public class WingAppearanceScreen extends Screen {
         Player player = Minecraft.getInstance().player;
         if (player != null) {
             int previewX = this.width / 2 + 82;
-            int previewY = this.height / 2 + 76;
+            int previewY = this.height / 2 + 70;
             InventoryScreen.renderEntityInInventoryFollowsMouse(graphics, previewX, previewY, 58,
                     previewX - mouseX, previewY - 50 - mouseY, player);
         }
@@ -238,6 +238,7 @@ public class WingAppearanceScreen extends Screen {
     }
 
     private void renderGelBackground(GuiGraphics graphics) {
+        RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 0.5F);
         int scrollY = (int) ((System.currentTimeMillis() % 15000L) / 15000.0 * BACKGROUND_HEIGHT);
         graphics.enableScissor(0, 0, this.width, this.height);
         for (int x = -BACKGROUND_WIDTH; x < this.width + BACKGROUND_WIDTH; x += BACKGROUND_WIDTH) {

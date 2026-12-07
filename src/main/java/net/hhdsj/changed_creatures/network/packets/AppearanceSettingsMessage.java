@@ -1,11 +1,13 @@
 package net.hhdsj.changed_creatures.network.packets;
 
 import net.hhdsj.changed_creatures.network.ChangedCreaturesModVariables;
+import net.hhdsj.changed_creatures.util.SetPlayer;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.Level;
 import net.minecraftforge.network.NetworkEvent;
 
+import java.util.Objects;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.Executor;
 import java.util.UUID;
@@ -89,12 +91,11 @@ public class AppearanceSettingsMessage implements ChangedPacket {
                 return;
             }
             if (disguiseTargetUUID != null
-                    && player.getServer().getPlayerList().getPlayer(disguiseTargetUUID) == null) return;
+                    && Objects.requireNonNull(player.getServer()).getPlayerList().getPlayer(disguiseTargetUUID) == null) return;
 
             ChangedCreaturesModVariables.PlayerVariables data = player
                     .getCapability(ChangedCreaturesModVariables.PLAYER_VARIABLES_CAPABILITY, null)
                     .orElse(null);
-            if (data == null) return;
 
             data.Wings_Visible = wingsVisible;
             data.Wings_Visibility_Customized = true;
@@ -110,6 +111,7 @@ public class AppearanceSettingsMessage implements ChangedPacket {
             data.Human_Disguise_Enabled = humanDisguiseEnabled;
             data.Hide_Player_Name = hidePlayerName;
             data.Disguise_Target_UUID = disguiseTargetUUID;
+            SetPlayer.toggleDisguise(player,humanDisguiseEnabled);
             data.syncPlayerVariables(player);
         }, sidedExecutor);
     }

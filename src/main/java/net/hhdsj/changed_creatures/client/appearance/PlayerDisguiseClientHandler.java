@@ -2,6 +2,7 @@ package net.hhdsj.changed_creatures.client.appearance;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.hhdsj.changed_creatures.ChangedCreature;
+import net.hhdsj.changed_creatures.event.ClientSetupHandler;
 import net.hhdsj.changed_creatures.mixin.Player.DisguiseEntityAccessor;
 import net.hhdsj.changed_creatures.mixin.Player.DisguiseLivingEntityAccessor;
 import net.hhdsj.changed_creatures.network.ChangedCreaturesModVariables;
@@ -33,6 +34,7 @@ import net.minecraftforge.fml.common.Mod;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Objects;
 import java.util.UUID;
 
 @Mod.EventBusSubscriber(modid = ChangedCreature.MODID, value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.FORGE)
@@ -106,23 +108,22 @@ public final class PlayerDisguiseClientHandler {
     public static void onClientTick(TickEvent.ClientTickEvent event) {
         if (event.phase != TickEvent.Phase.END || Minecraft.getInstance().level == null) return;
         for (AbstractClientPlayer player : Minecraft.getInstance().level.players().stream()
-                .filter(AbstractClientPlayer.class::isInstance)
-                .map(AbstractClientPlayer.class::cast)
+                .filter(Objects::nonNull)
                 .toList()) {
-            if (player.tickCount % 12 != 0 || player.isInvisible()
+            if (player.tickCount % 30 != 0 || player.isInvisible()
                     || ProcessTransfur.getPlayerTransfurVariant(player) == null
                     || !AppearancePreview.get(player).humanDisguiseEnabled()) continue;
-
+            Vec3 color_vec3 = ClientSetupHandler.getChangedModColor(ProcessTransfur.getPlayerTransfurVariant(player).getParent());
             Vec3 position = player.position().add(
-                    (player.getRandom().nextDouble() - 0.5D) * 0.55D,
+                    (player.getRandom().nextDouble() - 0.3D) * 0.55D,
                     0.35D + player.getRandom().nextDouble() * 1.0D,
-                    (player.getRandom().nextDouble() - 0.5D) * 0.55D);
+                    (player.getRandom().nextDouble() - 0.3D) * 0.55D);
             Minecraft.getInstance().level.addParticle(
-                    ChangedParticles.drippingLatex(new Color3(0.18F, 0.82F, 0.78F)),
+                    ChangedParticles.drippingLatex(new Color3((float) color_vec3.x, (float) color_vec3.y, (float) color_vec3.z)),
                     position.x, position.y, position.z,
-                    (player.getRandom().nextDouble() - 0.5D) * 0.025D,
-                    -0.035D,
-                    (player.getRandom().nextDouble() - 0.5D) * 0.025D);
+                    (player.getRandom().nextDouble() - 0.3D) * 0.025D,
+                    -0.005D,
+                    (player.getRandom().nextDouble() - 0.3D) * 0.025D);
         }
     }
 
