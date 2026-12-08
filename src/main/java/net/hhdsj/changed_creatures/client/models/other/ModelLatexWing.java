@@ -11,12 +11,11 @@ import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
 import net.minecraft.client.player.AbstractClientPlayer;
-import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.Map;
-import java.util.WeakHashMap;
 import java.util.UUID;
+import java.util.WeakHashMap;
 
 public class ModelLatexWing extends AgeableListModel<AbstractClientPlayer> {
     public static final ModelLayerLocation LAYER_LOCATION =
@@ -158,7 +157,7 @@ public class ModelLatexWing extends AgeableListModel<AbstractClientPlayer> {
 
         } else if (WingFlightAnimation.isPoweredFlightPose(player)) {
             // 创造/旁观飞行
-            targetYRot = WingFlightAnimation.getWingYaw(ageInTicks);
+            targetYRot = WingFlightAnimation.getVerticalOffset(ageInTicks);
             targetXRot = 0.1F;
             targetZRot = -0.087266F;
             targetXRot += 0.3F;

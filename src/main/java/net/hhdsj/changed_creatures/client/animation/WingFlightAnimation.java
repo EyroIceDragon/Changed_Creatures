@@ -56,8 +56,8 @@ public final class WingFlightAnimation {
     }
 
     public static float getFlapAmount(float ageInTicks) {
-        float flap = Mth.sin(ageInTicks * FLAP_SPEED);
-        return flap * flap;
+        float flap = Mth.cos(ageInTicks * FLAP_SPEED);
+        return Mth.map(flap * flap, 0.0F, 1.0F, -0.5F, 0.5F);
     }
 
     public static float getWingYaw(float ageInTicks) {
