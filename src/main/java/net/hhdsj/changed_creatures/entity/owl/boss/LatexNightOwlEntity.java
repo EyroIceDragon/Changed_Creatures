@@ -1,10 +1,11 @@
 package net.hhdsj.changed_creatures.entity.owl.boss;
 
 import net.hhdsj.changed_creatures.init.ChangedCreatureModEntities;
-import net.ltxprogrammer.changed.entity.ChangedEntity;
 import net.ltxprogrammer.changed.entity.HairStyle;
 import net.ltxprogrammer.changed.entity.TransfurCause;
 import net.ltxprogrammer.changed.entity.TransfurMode;
+import net.ltxprogrammer.changed.entity.beast.AbstractFlyingCapableEntity;
+import net.ltxprogrammer.changed.entity.beast.WingedEntity;
 import net.ltxprogrammer.changed.util.Color3;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
@@ -22,7 +23,7 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.Objects;
 
-public class LatexNightOwlEntity extends ChangedEntity {
+public class LatexNightOwlEntity extends AbstractFlyingCapableEntity implements WingedEntity {
 
     @Override
     protected void setAttributes(AttributeMap attributes) {
@@ -93,5 +94,10 @@ public class LatexNightOwlEntity extends ChangedEntity {
     }
 
     public static void init() {
+    }
+
+    @Override
+    public WingDesign getWingDesign() {
+        return WingDesign.WEBBED_RED;
     }
 }

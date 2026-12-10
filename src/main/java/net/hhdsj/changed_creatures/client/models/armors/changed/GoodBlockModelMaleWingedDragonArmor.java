@@ -27,10 +27,6 @@ import java.util.List;
 public class GoodBlockModelMaleWingedDragonArmor<T extends ChangedEntity> extends LatexHumanoidArmorModel<T, GoodBlockModelMaleWingedDragonArmor<T>> {
 	public static final ModelLayerLocation LAYER_LOCATION =
 			ChangedCreature.ChangedCreatureModelResourceLocation("model_unified_male_winged_dragon_armor");
-	/*public static final ArmorModelSet<ChangedEntity, GoodBlockModelMaleWingedDragonArmor<ChangedEntity>> MODEL_SET =
-			ArmorModelSet.of(Changed.modResource("armor_latex_male_winged_dragon_armor"),
-					GoodBlockModelMaleWingedDragonArmor::createBodyLayer,
-					GoodBlockModelMaleWingedDragonArmor::new);*/
 
 	public final ModelPart RightLeg;
 	public final ModelPart RightLowerLeg;

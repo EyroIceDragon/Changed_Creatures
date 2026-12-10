@@ -1,4 +1,4 @@
-package net.hhdsj.changed_creatures.event;
+package net.hhdsj.changed_creatures.event.client;
 
 import net.hhdsj.changed_creatures.network.data.ClientHypnotizeData;
 import net.minecraftforge.api.distmarker.Dist;

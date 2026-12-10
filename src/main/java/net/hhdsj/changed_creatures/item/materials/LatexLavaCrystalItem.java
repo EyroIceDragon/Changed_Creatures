@@ -1,4 +1,4 @@
-package net.hhdsj.changed_creatures.item;
+package net.hhdsj.changed_creatures.item.materials;
 
 import net.hhdsj.changed_creatures.init.ChangedCreatureModMobEffects;
 import net.minecraft.ChatFormatting;
@@ -38,6 +38,4 @@ public class LatexLavaCrystalItem extends Item {
     public int getBurnTime(ItemStack itemStack, @Nullable RecipeType<?> recipeType) {
         return 18000;
     }
-
-
 }

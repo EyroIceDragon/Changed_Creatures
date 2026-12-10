@@ -1,4 +1,4 @@
-package net.hhdsj.changed_creatures.item;
+package net.hhdsj.changed_creatures.item.materials;
 
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;

@@ -1,4 +1,4 @@
-package net.hhdsj.changed_creatures.item;
+package net.hhdsj.changed_creatures.item.weapons;
 
 import com.google.common.collect.ImmutableMultimap;
 import com.google.common.collect.Multimap;

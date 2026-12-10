@@ -3,38 +3,35 @@ package net.hhdsj.changed_creatures.entity.dragon;
 
 
 import net.hhdsj.changed_creatures.init.ChangedCreatureModEntities;
-import net.ltxprogrammer.changed.entity.*;
+import net.ltxprogrammer.changed.entity.HairStyle;
+import net.ltxprogrammer.changed.entity.TransfurCause;
+import net.ltxprogrammer.changed.entity.TransfurMode;
+import net.ltxprogrammer.changed.entity.beast.AbstractFlyingCapableEntity;
+import net.ltxprogrammer.changed.entity.beast.WingedEntity;
 import net.ltxprogrammer.changed.util.Color3;
-
-import net.minecraft.network.protocol.game.ClientGamePacketListener;
-import net.minecraft.world.damagesource.DamageTypes;
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.network.PlayMessages;
-import net.minecraftforge.network.NetworkHooks;
-import net.minecraftforge.fml.common.Mod;
-
-import net.minecraft.world.level.levelgen.Heightmap;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.entity.monster.Monster;
-import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.SpawnPlacements;
-import net.minecraft.world.entity.MobType;
-import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.Difficulty;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.network.protocol.Packet;
-
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.world.Difficulty;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageTypes;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.MobType;
+import net.minecraft.world.entity.SpawnPlacements;
 import net.minecraft.world.entity.ai.attributes.AttributeMap;
-
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraftforge.common.ForgeMod;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.network.NetworkHooks;
+import net.minecraftforge.network.PlayMessages;
 
 import java.util.Objects;
 
 @Mod.EventBusSubscriber
-public class LatexbluedragonEntity extends ChangedEntity {
+public class LatexbluedragonEntity extends AbstractFlyingCapableEntity implements WingedEntity {
 
 	@Override
     protected void setAttributes(AttributeMap attributes) {
@@ -77,10 +74,6 @@ public class LatexbluedragonEntity extends ChangedEntity {
 		return MobType.UNDEFINED;
 	}
 
-	
-
-	
-
 	@Override
 	public boolean hurt(DamageSource source, float amount) {
 		if (source.is(DamageTypes.FALL))
@@ -88,12 +81,12 @@ public class LatexbluedragonEntity extends ChangedEntity {
 		return super.hurt(source, amount);
 	}
 
-	public static void init() {
-		SpawnPlacements.register(ChangedCreatureModEntities.LATEX_BLUE_DRAGON.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-				(entityType, world, reason, pos, random) -> (world.getDifficulty() != Difficulty.PEACEFUL && Monster.isDarkEnoughToSpawn(world, pos, random) && Mob.checkMobSpawnRules(entityType, world, reason, pos, random)));
-	}
 	@Override
 	protected void registerGoals() {
 		super.registerGoals();
+	}
+
+	public WingedEntity.WingDesign getWingDesign() {
+		return WingDesign.WEBBED_GOLDEN;
 	}
 }

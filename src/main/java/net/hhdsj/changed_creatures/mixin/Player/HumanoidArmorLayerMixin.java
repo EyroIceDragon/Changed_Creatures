@@ -5,7 +5,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.hhdsj.changed_creatures.ChangedCreature;
 import net.hhdsj.changed_creatures.client.item.FursuitGlowRenderer;
 import net.hhdsj.changed_creatures.client.models.armors.fursuit.HumanoidFursuitModel;
-import net.hhdsj.changed_creatures.item.HidePlayerPartArmor;
+import net.hhdsj.changed_creatures.item.fursuit.AbstractFursuitItem;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -42,7 +42,7 @@ public abstract class HumanoidArmorLayerMixin<T extends LivingEntity, M extends 
 //        }
 
         ItemStack stack = entity.getItemBySlot(slot);
-        if (!(stack.getItem() instanceof HidePlayerPartArmor fursuitItem)) return;
+        if (!(stack.getItem() instanceof AbstractFursuitItem fursuitItem)) return;
         if (fursuitItem.getEquipmentSlot() != slot) return;
 
         IClientItemExtensions extensions = IClientItemExtensions.of(fursuitItem);
@@ -66,7 +66,7 @@ public abstract class HumanoidArmorLayerMixin<T extends LivingEntity, M extends 
     }
 
     private void changed_creatures$renderCustomModel(PoseStack poseStack, MultiBufferSource buffer, int packedLight,
-                                                     HidePlayerPartArmor fursuitItem,
+                                                     AbstractFursuitItem fursuitItem,
                                                      EquipmentSlot slot, HumanoidFursuitModel model) {
         // 基础纹理
         String path = fursuitItem.getArmorTexturePath(slot);

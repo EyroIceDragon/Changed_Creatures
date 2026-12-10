@@ -1,4 +1,4 @@
-package net.hhdsj.changed_creatures.item;
+package net.hhdsj.changed_creatures.item.materials;
 
 import net.hhdsj.changed_creatures.init.ChangedCreatureModItems;
 import net.minecraft.world.item.Item;

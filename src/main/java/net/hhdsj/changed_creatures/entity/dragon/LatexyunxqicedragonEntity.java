@@ -1,30 +1,26 @@
 
 package net.hhdsj.changed_creatures.entity.dragon;
 
-import net.ltxprogrammer.changed.entity.*;
-import net.ltxprogrammer.changed.util.Color3;
-
-import net.minecraft.network.protocol.game.ClientGamePacketListener;
-import net.minecraft.world.damagesource.DamageTypes;
-import net.minecraftforge.registries.ForgeRegistries;
-import net.minecraftforge.network.PlayMessages;
-import net.minecraftforge.network.NetworkHooks;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.entity.ai.attributes.Attributes;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.sounds.SoundEvent;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.network.protocol.Packet;
-
-import net.minecraft.world.entity.ai.attributes.AttributeMap;
-
 import net.hhdsj.changed_creatures.init.ChangedCreatureModEntities;
-
+import net.ltxprogrammer.changed.entity.TransfurCause;
+import net.ltxprogrammer.changed.entity.TransfurMode;
+import net.ltxprogrammer.changed.entity.beast.AbstractFlyingCapableEntity;
+import net.ltxprogrammer.changed.entity.beast.WingedEntity;
+import net.ltxprogrammer.changed.util.Color3;
+import net.minecraft.network.protocol.Packet;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageTypes;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.ai.attributes.AttributeMap;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.level.Level;
 import net.minecraftforge.common.ForgeMod;
+import net.minecraftforge.network.NetworkHooks;
+import net.minecraftforge.network.PlayMessages;
 
 
-public class LatexyunxqicedragonEntity extends ChangedEntity {
+public class LatexyunxqicedragonEntity extends AbstractFlyingCapableEntity implements WingedEntity {
 
 	@Override
     protected void setAttributes(AttributeMap attributes) {
@@ -58,10 +54,6 @@ public class LatexyunxqicedragonEntity extends ChangedEntity {
 		return NetworkHooks.getEntitySpawningPacket(this);
 	}
 
-	
-
-	
-
 	@Override
 	public boolean hurt(DamageSource source, float amount) {
 		if (source.is(DamageTypes.FALL))
@@ -69,6 +61,8 @@ public class LatexyunxqicedragonEntity extends ChangedEntity {
 		return super.hurt(source, amount);
 	}
 
-	public static void init() {
+	@Override
+	public WingedEntity.WingDesign getWingDesign() {
+		return WingDesign.WEBBED_GOLDEN;
 	}
 }

@@ -1,7 +1,7 @@
-package net.hhdsj.changed_creatures.event;
+package net.hhdsj.changed_creatures.event.client;
 
 import net.hhdsj.changed_creatures.ChangedCreature;
-import net.hhdsj.changed_creatures.item.HidePlayerPartArmor;
+import net.hhdsj.changed_creatures.item.fursuit.AbstractFursuitItem;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -26,7 +26,7 @@ public class ClientArmorRenderHandler {
             if (slot.getType() != EquipmentSlot.Type.ARMOR) continue;
 
             ItemStack stack = player.getItemBySlot(slot);
-            if (stack.getItem() instanceof HidePlayerPartArmor armor
+            if (stack.getItem() instanceof AbstractFursuitItem armor
                     && armor.shouldHidePlayerModel(slot)) {
                 hideModelPart(model, slot);
             }

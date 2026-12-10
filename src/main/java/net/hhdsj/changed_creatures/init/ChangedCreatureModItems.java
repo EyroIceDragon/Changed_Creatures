@@ -6,8 +6,17 @@ package net.hhdsj.changed_creatures.init;
 
 import net.hhdsj.changed_creatures.ChangedCreature;
 import net.hhdsj.changed_creatures.item.*;
+import net.hhdsj.changed_creatures.item.armor.AbyssNightmareArmorItem;
+import net.hhdsj.changed_creatures.item.armor.Armora1ArmorItem;
+import net.hhdsj.changed_creatures.item.armor.PainiteArmorItem;
+import net.hhdsj.changed_creatures.item.fursuit.FursuitEyroIceDragonItem;
+import net.hhdsj.changed_creatures.item.fursuit.FursuitFoxItem;
+import net.hhdsj.changed_creatures.item.fursuit.FursuitProtogenItem;
+import net.hhdsj.changed_creatures.item.materials.*;
 import net.hhdsj.changed_creatures.item.tool.*;
-import net.ltxprogrammer.changed.block.FloorSignBlock;
+import net.hhdsj.changed_creatures.item.weapons.CrystalJavelinTridentItem;
+import net.hhdsj.changed_creatures.item.weapons.CursedScytheItem;
+import net.ltxprogrammer.changed.init.ChangedBlocks;
 import net.ltxprogrammer.changed.item.GasCanister;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.item.BlockItem;
@@ -144,7 +153,7 @@ public class ChangedCreatureModItems {
 	// ==================== 静态代码块初始化 (Static Initialization) ====================
 
 	static {
-		LATEX_FILLED_ALL_MUG_ITEM = register("latex_mug", () -> new LatexFilledAllMugItem((new Item.Properties()).stacksTo(16)));
+		LATEX_FILLED_ALL_MUG_ITEM = register("latex_mug", () -> new LatexFilledAllMugItem((Block) ChangedBlocks.MUG_WITH_WATER.get(),(new Item.Properties()).stacksTo(16)));
 
 		// -------------------- 方块物品初始化 --------------------
 		FLOOR_SIGN_ECOLOGICAL_AREA = blockItem("ecological_area_sign", ChangedCreatureModBlocks.FLOOR_SIGN_ECOLOGICAL_AREA);
@@ -192,9 +201,9 @@ public class ChangedCreatureModItems {
 		Latex_Night_Owl_Goo_Item = ITEMS.register("latex_night_owl_goo", LatexNghtOwlGooItem::new);
 		SULPHUR = ITEMS.register("sulphur", SulphurItem::new);
 		NITRICACID = ITEMS.register("nitricacid", NitricacidItem::new);
-		IMPUREURANIUM = ITEMS.register("impureuranium", ImpureuraniumItem::new);
-		IMPUREURANIUMINGOT = ITEMS.register("impureuraniumingot", ImpureuraniumingotItem::new);
-		BlueCrystaloreItem = ITEMS.register("blue_crystal", BlueCrystaloreItem::new);
+		IMPUREURANIUM = ITEMS.register("impureuranium", ImpureUraniumItem::new);
+		IMPUREURANIUMINGOT = ITEMS.register("impureuraniumingot", ImpureUraniumIngotItem::new);
+		BlueCrystaloreItem = ITEMS.register("blue_crystal", net.hhdsj.changed_creatures.item.materials.BlueCrystaloreItem::new);
 		LATEX_DAWN_FUZZ = ITEMS.register("latex_dawn_fuzz", LatexDawnFuzz::new);
 		ABYSS_CRYSTAL_FRAGMENT = ITEMS.register("abyss_crystal_fragment",
 				() -> new Item(new Item.Properties().fireResistant()));

@@ -1,6 +1,6 @@
 package net.hhdsj.changed_creatures.mixin.changed;
 
-import net.hhdsj.changed_creatures.item.HidePlayerPartArmor;
+import net.hhdsj.changed_creatures.item.fursuit.AbstractFursuitItem;
 import net.ltxprogrammer.changed.entity.decoration.AbstractArmorStand;
 import net.ltxprogrammer.changed.entity.variant.EntityShape;
 import net.minecraft.network.chat.Component;
@@ -24,7 +24,7 @@ public abstract class AbstractArmorStandMixin extends ArmorStand implements Enti
 
     @Inject(method = "swapItem",at = @At("HEAD"), cancellable = true)
     protected void swapItem(Player player, EquipmentSlot slot, ItemStack itemStack, InteractionHand hand, CallbackInfoReturnable<Boolean> cir) {
-        if (itemStack.getItem() instanceof HidePlayerPartArmor) {
+        if (itemStack.getItem() instanceof AbstractFursuitItem) {
             player.displayClientMessage(Component.literal("你无法装备这个给盔甲架"), true);
             cir.cancel();
         }

@@ -3,6 +3,8 @@ package net.hhdsj.changed_creatures.entity.dragon.abstracts;
 import net.ltxprogrammer.changed.entity.ChangedEntity;
 import net.ltxprogrammer.changed.entity.TransfurCause;
 import net.ltxprogrammer.changed.entity.TransfurMode;
+import net.ltxprogrammer.changed.entity.beast.AbstractFlyingCapableEntity;
+import net.ltxprogrammer.changed.entity.beast.WingedEntity;
 import net.ltxprogrammer.changed.util.Color3;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.AttributeMap;
@@ -12,7 +14,7 @@ import net.minecraftforge.common.ForgeMod;
 
 import java.util.Objects;
 
-public class AbstractLatexDuskDawnDragon extends ChangedEntity {
+public class AbstractLatexDuskDawnDragon extends AbstractFlyingCapableEntity implements WingedEntity {
 
     public boolean can_changed_color = true;
     public String eyes_color = "#FFFFFF";
@@ -52,5 +54,10 @@ public class AbstractLatexDuskDawnDragon extends ChangedEntity {
 
     public void setEyesColor(String color) {
         this.eyes_color = color;
+    }
+
+    @Override
+    public WingDesign getWingDesign() {
+        return WingDesign.WEBBED_DARK;
     }
 }

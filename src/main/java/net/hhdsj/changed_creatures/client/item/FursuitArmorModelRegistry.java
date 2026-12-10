@@ -5,7 +5,7 @@ import net.hhdsj.changed_creatures.client.models.armors.fursuit.ModelFursuitEyro
 import net.hhdsj.changed_creatures.client.models.armors.fursuit.ModelFursuitFox;
 import net.hhdsj.changed_creatures.client.models.armors.fursuit.ModelFursuitProtogen;
 import net.hhdsj.changed_creatures.init.ChangedCreatureModItems;
-import net.hhdsj.changed_creatures.item.HidePlayerPartArmor;
+import net.hhdsj.changed_creatures.item.fursuit.AbstractFursuitItem;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.item.Item;
 import net.minecraftforge.api.distmarker.Dist;
@@ -54,7 +54,7 @@ public final class FursuitArmorModelRegistry {
         }
     }
 
-    public static HumanoidFursuitModel createModel(HidePlayerPartArmor item) {
+    public static HumanoidFursuitModel createModel(AbstractFursuitItem item) {
         Supplier<? extends HumanoidFursuitModel> modelFactory = MODELS.get(item);
         if (modelFactory == null) {
             throw new IllegalStateException("No fursuit model registered for " + item);

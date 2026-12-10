@@ -24,6 +24,4 @@ public class LatexCrystalJellyItem extends AbstractCamItem {
 		list.add(Component.translatable("item.changed_creatures.latex_crystal_jelly.desc2").withStyle(ChatFormatting.BLUE));
 		list.add(Component.translatable("item.changed_creatures.latex_crystal_jelly.desc3").withStyle(ChatFormatting.RED));
 	}
-
-
 }

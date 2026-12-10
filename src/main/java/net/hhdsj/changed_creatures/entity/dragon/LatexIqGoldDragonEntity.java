@@ -5,6 +5,8 @@ import net.hhdsj.changed_creatures.init.ChangedCreatureModEntities;
 import net.ltxprogrammer.changed.entity.ChangedEntity;
 import net.ltxprogrammer.changed.entity.TransfurCause;
 import net.ltxprogrammer.changed.entity.TransfurMode;
+import net.ltxprogrammer.changed.entity.beast.AbstractFlyingCapableEntity;
+import net.ltxprogrammer.changed.entity.beast.WingedEntity;
 import net.ltxprogrammer.changed.util.Color3;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
@@ -26,7 +28,7 @@ import net.minecraftforge.registries.ForgeRegistries;
 
 
 @Mod.EventBusSubscriber
-public class LatexIqGoldDragonEntity extends ChangedEntity {
+public class LatexIqGoldDragonEntity extends AbstractFlyingCapableEntity implements WingedEntity {
 
 	@Override
     protected void setAttributes(AttributeMap attributes) {
@@ -40,10 +42,6 @@ public class LatexIqGoldDragonEntity extends ChangedEntity {
     public TransfurMode getTransfurMode() {
         return TransfurMode.REPLICATION;
     }
-
-	public LatexIqGoldDragonEntity(PlayMessages.SpawnEntity packet, Level world) {
-		this(ChangedCreatureModEntities.LATEX_IQ_GOLD_DRAGON.get(), world);
-	}
 
 	public LatexIqGoldDragonEntity(EntityType<LatexIqGoldDragonEntity> type, Level world) {
 		super(type, world);
@@ -70,10 +68,6 @@ public class LatexIqGoldDragonEntity extends ChangedEntity {
 		return MobType.UNDEFINED;
 	}
 
-	
-
-	
-
 	@Override
 	public boolean fireImmune() {
 		return true;
@@ -84,8 +78,8 @@ public class LatexIqGoldDragonEntity extends ChangedEntity {
 		super.setRemainingFireTicks(0);
 	}
 
-	public static void init() {
-		SpawnPlacements.register(ChangedCreatureModEntities.LATEX_IQ_GOLD_DRAGON.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-				(entityType, world, reason, pos, random) -> (world.getDifficulty() != Difficulty.PEACEFUL && Monster.isDarkEnoughToSpawn(world, pos, random) && Mob.checkMobSpawnRules(entityType, world, reason, pos, random)));
+	@Override
+	public WingedEntity.WingDesign getWingDesign() {
+		return WingDesign.WEBBED_GOLDEN;
 	}
 }

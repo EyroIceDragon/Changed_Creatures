@@ -2,7 +2,7 @@ package net.hhdsj.changed_creatures.client.appearance;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.hhdsj.changed_creatures.ChangedCreature;
-import net.hhdsj.changed_creatures.event.ClientSetupHandler;
+import net.hhdsj.changed_creatures.event.client.ClientSetupHandler;
 import net.hhdsj.changed_creatures.mixin.Player.DisguiseEntityAccessor;
 import net.hhdsj.changed_creatures.mixin.Player.DisguiseLivingEntityAccessor;
 import net.hhdsj.changed_creatures.network.ChangedCreaturesModVariables;

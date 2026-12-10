@@ -4,6 +4,8 @@ import net.hhdsj.changed_creatures.init.ChangedCreatureModEntities;
 import net.ltxprogrammer.changed.entity.ChangedEntity;
 import net.ltxprogrammer.changed.entity.TransfurCause;
 import net.ltxprogrammer.changed.entity.TransfurMode;
+import net.ltxprogrammer.changed.entity.beast.AbstractFlyingCapableEntity;
+import net.ltxprogrammer.changed.entity.beast.WingedEntity;
 import net.ltxprogrammer.changed.util.Color3;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
@@ -18,7 +20,7 @@ import net.minecraftforge.network.PlayMessages;
 
 import java.util.Objects;
 
-public class LatexRadiaryDragonEntity extends ChangedEntity {
+public class LatexRadiaryDragonEntity extends AbstractFlyingCapableEntity implements WingedEntity {
     @Override
     protected void setAttributes(AttributeMap attributes) {
         super.setAttributes(attributes);
@@ -68,5 +70,10 @@ public class LatexRadiaryDragonEntity extends ChangedEntity {
     @Override
     public void setRemainingFireTicks(int ticks) {
         super.setRemainingFireTicks(0);
+    }
+
+    @Override
+    public WingedEntity.WingDesign getWingDesign() {
+        return WingDesign.WEBBED_GOLDEN;
     }
 }

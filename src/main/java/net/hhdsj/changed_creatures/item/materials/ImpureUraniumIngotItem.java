@@ -1,5 +1,5 @@
 
-package net.hhdsj.changed_creatures.item;
+package net.hhdsj.changed_creatures.item.materials;
 
 import net.hhdsj.changed_creatures.util.ProgressTransfurExt;
 import net.minecraft.world.entity.LivingEntity;
@@ -9,8 +9,8 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.entity.Entity;
 
-public class ImpureuraniumingotItem extends Item {
-	public ImpureuraniumingotItem() {
+public class ImpureUraniumIngotItem extends Item {
+	public ImpureUraniumIngotItem() {
 		super(new Item.Properties().stacksTo(64).rarity(Rarity.COMMON));
 	}
 

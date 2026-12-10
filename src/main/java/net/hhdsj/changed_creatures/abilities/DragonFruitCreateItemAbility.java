@@ -1,7 +1,7 @@
 package net.hhdsj.changed_creatures.abilities;
 
 import net.ltxprogrammer.changed.ability.IAbstractChangedEntity;
-import net.ltxprogrammer.changed.ability.SimpleAbility;
+import net.ltxprogrammer.changed.ability.active.SimpleAbility;
 import net.minecraft.world.item.ItemStack;
 
 import java.util.function.Supplier;

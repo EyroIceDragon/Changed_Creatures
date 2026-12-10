@@ -1,5 +1,5 @@
 
-package net.hhdsj.changed_creatures.item;
+package net.hhdsj.changed_creatures.item.materials;
 
 import net.hhdsj.changed_creatures.init.ChangedCreatureModMobEffects;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -12,9 +12,9 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import org.jetbrains.annotations.NotNull;
 
-public class ImpureuraniumItem extends Item {
+public class ImpureUraniumItem extends Item {
 
-	public ImpureuraniumItem() {
+	public ImpureUraniumItem() {
 		super(new Item.Properties().stacksTo(64).rarity(Rarity.RARE));
 	}
 

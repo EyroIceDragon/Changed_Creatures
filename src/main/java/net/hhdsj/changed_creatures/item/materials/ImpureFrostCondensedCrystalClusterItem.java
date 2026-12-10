@@ -1,8 +1,6 @@
-package net.hhdsj.changed_creatures.item;
+package net.hhdsj.changed_creatures.item.materials;
 
-import net.hhdsj.changed_creatures.init.ChangedCreatureModMobEffects;
-import net.hhdsj.changed_creatures.util.ProgressTransfurExt;
-import net.ltxprogrammer.changed.entity.TransfurCause;
+import net.hhdsj.changed_creatures.init.ChangedCreatureModTransfurVariants;
 import net.ltxprogrammer.changed.entity.variant.TransfurVariantInstance;
 import net.ltxprogrammer.changed.process.ProcessTransfur;
 import net.minecraft.ChatFormatting;
@@ -21,12 +19,12 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
 
-public class FrostCondensedCrystalClusterItem extends Item {
+public class ImpureFrostCondensedCrystalClusterItem extends Item {
     TransfurVariantInstance<?> variant = null;
-    public FrostCondensedCrystalClusterItem() {
+    public ImpureFrostCondensedCrystalClusterItem() {
         super(new Properties().stacksTo(64).rarity(Rarity.COMMON).food(new FoodProperties.Builder()
-                .nutrition(6)
-                .saturationMod(2f)
+                .nutrition(2)
+                .saturationMod(1f)
                 .alwaysEat()
                 .build()));
     }
@@ -39,7 +37,6 @@ public class FrostCondensedCrystalClusterItem extends Item {
 
     @Override
     public @NotNull ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity entity) {
-        // 先调用父类完成食用逻辑
         ItemStack result = super.finishUsingItem(stack, level, entity);
 
         if (!level.isClientSide) {
@@ -47,9 +44,9 @@ public class FrostCondensedCrystalClusterItem extends Item {
                 variant = ProcessTransfur.getPlayerTransfurVariant(player);
             }
             if (variant != null) {
-                entity.addEffect(new MobEffectInstance(ChangedCreatureModMobEffects.Frost_Effect.get(), 2000, 0));
+                entity.addEffect(new MobEffectInstance(MobEffects.POISON, 800, 0));
             }else{
-                ProgressTransfurExt.tf(entity,1f,"changed_creatures:form_latex_frost_scale_dragon_taur", TransfurCause.FACE_HAZARD);
+                ProcessTransfur.progressTransfur(entity,0.8f, ChangedCreatureModTransfurVariants.LATEX_FROST_SCALE_DRAGON_TAUR.get());
             }
             entity.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, 500, 0));
         }

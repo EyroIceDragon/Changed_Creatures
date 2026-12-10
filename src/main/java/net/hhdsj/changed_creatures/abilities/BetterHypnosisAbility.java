@@ -1,7 +1,7 @@
 package net.hhdsj.changed_creatures.abilities;
 
-import net.ltxprogrammer.changed.ability.HypnosisAbility;
 import net.ltxprogrammer.changed.ability.IAbstractChangedEntity;
+import net.ltxprogrammer.changed.ability.active.HypnosisAbility;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
@@ -14,8 +14,8 @@ import net.minecraftforge.event.entity.living.LivingAttackEvent;
 import net.minecraftforge.event.entity.living.LivingHurtEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 
-import java.util.WeakHashMap;
 import java.util.Map;
+import java.util.WeakHashMap;
 
 public class BetterHypnosisAbility extends HypnosisAbility {
     static final Map<LivingEntity, Long> ACTIVE_USERS = new WeakHashMap<>();

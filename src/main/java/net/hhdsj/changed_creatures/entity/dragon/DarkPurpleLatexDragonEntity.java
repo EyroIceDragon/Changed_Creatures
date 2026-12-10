@@ -2,9 +2,10 @@
 package net.hhdsj.changed_creatures.entity.dragon;
 
 import net.hhdsj.changed_creatures.init.ChangedCreatureModEntities;
-import net.ltxprogrammer.changed.entity.ChangedEntity;
 import net.ltxprogrammer.changed.entity.TransfurCause;
 import net.ltxprogrammer.changed.entity.TransfurMode;
+import net.ltxprogrammer.changed.entity.beast.AbstractFlyingCapableEntity;
+import net.ltxprogrammer.changed.entity.beast.WingedEntity;
 import net.ltxprogrammer.changed.util.Color3;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
@@ -30,7 +31,7 @@ import java.util.Objects;
 
 
 @Mod.EventBusSubscriber
-public class DarkPurpleLatexDragonEntity extends ChangedEntity {
+public class DarkPurpleLatexDragonEntity extends AbstractFlyingCapableEntity implements WingedEntity {
 
 	@Override
     protected void setAttributes(AttributeMap attributes) {
@@ -91,5 +92,10 @@ public class DarkPurpleLatexDragonEntity extends ChangedEntity {
 	public static void init() {
 		SpawnPlacements.register(ChangedCreatureModEntities.LATEX_DARK_PURPLE_DRAGON.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
 				(entityType, world, reason, pos, random) -> (world.getDifficulty() != Difficulty.PEACEFUL && Monster.isDarkEnoughToSpawn(world, pos, random) && Mob.checkMobSpawnRules(entityType, world, reason, pos, random)));
+	}
+
+	@Override
+	public WingedEntity.WingDesign getWingDesign() {
+		return WingDesign.WEBBED_GOLDEN;
 	}
 }

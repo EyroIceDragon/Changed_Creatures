@@ -1,6 +1,6 @@
 package net.hhdsj.changed_creatures.mixin.changed;
 
-import net.hhdsj.changed_creatures.item.HidePlayerPartArmor;
+import net.hhdsj.changed_creatures.item.fursuit.AbstractFursuitItem;
 import net.ltxprogrammer.changed.data.AccessorySlotType;
 import net.ltxprogrammer.changed.entity.robot.AbstractRobot;
 import net.ltxprogrammer.changed.item.AccessoryItem;
@@ -26,7 +26,7 @@ public class ExoskeletonItemMixin<T extends AbstractRobot> extends PlaceableEnti
     @Inject(method = "allowedInSlot",at = @At("HEAD"), cancellable = true,remap = false)
     public void allowedInSlot(ItemStack itemStack, LivingEntity wearer, AccessorySlotType slot, CallbackInfoReturnable<Boolean> cir) {
         for (ItemStack stack : wearer.getArmorSlots()) {
-            if (stack.getItem() instanceof HidePlayerPartArmor){
+            if (stack.getItem() instanceof AbstractFursuitItem){
                 cir.setReturnValue(false);
             }
         }

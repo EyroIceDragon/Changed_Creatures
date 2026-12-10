@@ -2,6 +2,8 @@
 package net.hhdsj.changed_creatures.entity.dragon;
 
 import net.ltxprogrammer.changed.entity.*;
+import net.ltxprogrammer.changed.entity.beast.AbstractFlyingCapableEntity;
+import net.ltxprogrammer.changed.entity.beast.WingedEntity;
 import net.ltxprogrammer.changed.util.Color3;
 
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
@@ -37,7 +39,7 @@ import java.util.Objects;
 
 
 @Mod.EventBusSubscriber
-public class LatexyunxqhotdragonEntity extends ChangedEntity {
+public class LatexyunxqhotdragonEntity extends AbstractFlyingCapableEntity implements WingedEntity {
 
 	@Override
     protected void setAttributes(AttributeMap attributes) {
@@ -85,10 +87,6 @@ public class LatexyunxqhotdragonEntity extends ChangedEntity {
 		this.spawnAtLocation(new ItemStack(Items.BLAZE_ROD));
 	}
 
-	
-
-	
-
 	@Override
 	public boolean fireImmune() {
 		return true;
@@ -99,8 +97,8 @@ public class LatexyunxqhotdragonEntity extends ChangedEntity {
 		super.setRemainingFireTicks(0);
 	}
 
-	public static void init() {
-		SpawnPlacements.register(ChangedCreatureModEntities.LATEX_YUN_XQ_HOT_DRAGON.get(), SpawnPlacements.Type.ON_GROUND, Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-				(entityType, world, reason, pos, random) -> (world.getDifficulty() != Difficulty.PEACEFUL && Monster.isDarkEnoughToSpawn(world, pos, random) && Mob.checkMobSpawnRules(entityType, world, reason, pos, random)));
+	@Override
+	public WingedEntity.WingDesign getWingDesign() {
+		return WingDesign.WEBBED_GOLDEN;
 	}
 }

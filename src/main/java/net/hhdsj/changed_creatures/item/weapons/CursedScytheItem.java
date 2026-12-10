@@ -1,4 +1,4 @@
-package net.hhdsj.changed_creatures.item;
+package net.hhdsj.changed_creatures.item.weapons;
 
 import net.hhdsj.changed_creatures.procedures.tool.CrusedScytheEffectProcedure;
 import net.hhdsj.changed_creatures.procedures.tool.Crusedscythe2Procedure;

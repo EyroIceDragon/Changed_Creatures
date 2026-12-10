@@ -93,13 +93,14 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Supplier;
 
+//setCustomClientFactory 时用来创建客户端专用的实体子类
 @Mod.EventBusSubscriber(bus = Mod.EventBusSubscriber.Bus.MOD)
 public class ChangedCreatureModEntities {
     public interface VoidConsumer { void accept(); }
 
     public static final DeferredRegister<EntityType<?>> REGISTRY = DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, ChangedCreature.MODID);
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, ChangedCreature.MODID);
-    
+
     // 存储实体颜色（用于刷怪蛋）
     private static final Map<ResourceLocation, Pair<Integer, Integer>> ENTITY_COLOR_MAP = new HashMap<>();
 
@@ -305,13 +306,12 @@ public class ChangedCreatureModEntities {
                         .setUpdateInterval(3)
                         .sized(0.6f, 1.92f),
                 LatexSteppenWolfEntity::createLatexAttributes);
-        
+
         PROTOGEN_NYXARIX = registerSpawning("protogen_nyxarix", 0xFFFFFF, 0x00ffff,
                 EntityType.Builder.<ProtogenNyxarixEntity>of(ProtogenNyxarixEntity::new, MobCategory.MONSTER)
                         .setShouldReceiveVelocityUpdates(true)
                         .setTrackingRange(64)
                         .setUpdateInterval(3)
-                        .setCustomClientFactory(ProtogenNyxarixEntity::new)
                         .sized(0.6f, 1.92f),
                 ProtogenNyxarixEntity::createLatexAttributes);
 
@@ -321,7 +321,6 @@ public class ChangedCreatureModEntities {
                         .setShouldReceiveVelocityUpdates(true)
                         .setTrackingRange(64)
                         .setUpdateInterval(3)
-                        .setCustomClientFactory(LatexEmberscalesMagmaDragonMaleEntity::new)
                         .sized(0.6f, 1.92f),
                 LatexEmberscalesMagmaDragonMaleEntity::createLatexAttributes);
 
@@ -336,16 +335,14 @@ public class ChangedCreatureModEntities {
                         .setShouldReceiveVelocityUpdates(true)
                         .setTrackingRange(64)
                         .setUpdateInterval(3)
-                        .setCustomClientFactory(LatexCrystalJellyDragonEntity::new)
                         .sized(0.6f, 1.92f),
                 LatexCrystalJellyDragonEntity::createLatexAttributes);
-        
+
         LATEX_DUSK_DAWN_DRAGON_FEMALE = registerSpawning("latex_dusk_dawn_wolf_female", 0x000000, 0xffffff,
                 EntityType.Builder.<LatexDuskDawnDragonFemaleEntity>of(LatexDuskDawnDragonFemaleEntity::new, MobCategory.MONSTER)
                         .setShouldReceiveVelocityUpdates(true)
                         .setTrackingRange(64)
                         .setUpdateInterval(3)
-                        .setCustomClientFactory(LatexDuskDawnDragonFemaleEntity::new)
                         .sized(0.6f, 1.92f),
                 LatexDuskDawnDragonFemaleEntity::createLatexAttributes);
 
@@ -354,7 +351,6 @@ public class ChangedCreatureModEntities {
                         .setShouldReceiveVelocityUpdates(true)
                         .setTrackingRange(64)
                         .setUpdateInterval(3)
-                        .setCustomClientFactory(LatexDuskDawnDragonEntity::new)
                         .sized(0.6f, 1.92f),
                 LatexDuskDawnDragonEntity::createLatexAttributes);
 
@@ -363,7 +359,6 @@ public class ChangedCreatureModEntities {
                         .setShouldReceiveVelocityUpdates(true)
                         .setTrackingRange(64)
                         .setUpdateInterval(3)
-                        .setCustomClientFactory(LatexEtanKindEntity::new)
                         .sized(0.6f, 1.95f),
                 LatexEtanKindEntity::createAttributes);
 
@@ -372,7 +367,6 @@ public class ChangedCreatureModEntities {
                         .setShouldReceiveVelocityUpdates(true)
                         .setTrackingRange(64)
                         .setUpdateInterval(3)
-                        .setCustomClientFactory(LatexLuoLongDragonSharkEntity::new)
                         .sized(0.6f, 1.95f),
                 LatexLuoLongDragonSharkEntity::createLatexAttributes);
 
@@ -381,7 +375,6 @@ public class ChangedCreatureModEntities {
                         .setShouldReceiveVelocityUpdates(true)
                         .setTrackingRange(64)
                         .setUpdateInterval(3)
-                        .setCustomClientFactory(LatexFloraFoxEntity::new)
                         .sized(0.6f, 1.95f),
                 LatexFloraFoxEntity::createLatexAttributes);
 
@@ -390,34 +383,30 @@ public class ChangedCreatureModEntities {
                         .setShouldReceiveVelocityUpdates(true)
                         .setTrackingRange(64)
                         .setUpdateInterval(3)
-                        .setCustomClientFactory(LatexYueXiFoxFemaleEntity::new)
                         .sized(0.6f, 1.95f),
                 LatexYueXiFoxFemaleEntity::createLatexAttributes);
-        
+
         LATEX_QIAN_GUI_SHARK = registerSpawning("latex_qian_gui_shark", 0xcce063, 0x435150,
                 EntityType.Builder.<LatexQianGuiSharkEntity>of(LatexQianGuiSharkEntity::new, MobCategory.MONSTER)
                         .setShouldReceiveVelocityUpdates(true)
                         .setTrackingRange(64)
                         .setUpdateInterval(3)
-                        .setCustomClientFactory(LatexQianGuiSharkEntity::new)
                         .sized(0.6f, 1.95f),
                 LatexQianGuiSharkEntity::createLatexAttributes);
-        
+
         LATEX_GAO_HUI_FOX = registerSpawning("latex_gao_hui_fox", 0x7478fe, 0x8c74fe,
                 EntityType.Builder.<LatexGaoHuiFoxEntity>of(LatexGaoHuiFoxEntity::new, MobCategory.MONSTER)
                         .setShouldReceiveVelocityUpdates(true)
                         .setTrackingRange(64)
                         .setUpdateInterval(3)
-                        .setCustomClientFactory(LatexGaoHuiFoxEntity::new)
                         .sized(0.6f, 1.95f),
                 LatexGaoHuiFoxEntity::createLatexAttributes);
-        
+
         LATEX_HYAZINTHE_FOX = registerSpawning("latex_hyazinthe_fox", 0xFF62FF, 0xFF84FF,
                 EntityType.Builder.<LatexHyazintheFoxEntity>of(LatexHyazintheFoxEntity::new, MobCategory.MONSTER)
                         .setShouldReceiveVelocityUpdates(true)
                         .setTrackingRange(64)
                         .setUpdateInterval(3)
-                        .setCustomClientFactory(LatexHyazintheFoxEntity::new)
                         .sized(0.6f, 2f),
                 LatexHyazintheFoxEntity::createLatexAttributes);
 
@@ -427,7 +416,6 @@ public class ChangedCreatureModEntities {
                         .setTrackingRange(64)
                         .setUpdateInterval(3)
                         .fireImmune()
-                        .setCustomClientFactory(LatexEnkangDragonSharkEntity::new)
                         .sized(0.6f, 1.95f),
                 LatexEnkangDragonSharkEntity::createLatexAttributes);
 
@@ -436,7 +424,6 @@ public class ChangedCreatureModEntities {
                         .setShouldReceiveVelocityUpdates(true)
                         .setTrackingRange(64)
                         .setUpdateInterval(3)
-                        .setCustomClientFactory(LatexDawnWolfEntity::new)
                         .sized(0.6f, 1.95f),
                 LatexDawnWolfEntity::createLatexAttributes);
 
@@ -445,7 +432,6 @@ public class ChangedCreatureModEntities {
                         .setShouldReceiveVelocityUpdates(true)
                         .setTrackingRange(64)
                         .setUpdateInterval(3)
-                        .setCustomClientFactory(LatexBlueveCatEntity::new)
                         .sized(0.6f, 1.95f),
                 LatexBlueveCatEntity::createLatexAttributes);
 
@@ -454,7 +440,6 @@ public class ChangedCreatureModEntities {
                         .setShouldReceiveVelocityUpdates(true)
                         .setTrackingRange(64)
                         .setUpdateInterval(3)
-                        .setCustomClientFactory(LatexChengXiEntity::new)
                         .sized(0.6f, 1.95f),
                 LatexChengXiEntity::createLatexAttributes);  // 使用父类默认属性
         // 狐狸变体 - 使用注册方法
@@ -463,17 +448,15 @@ public class ChangedCreatureModEntities {
                         .setShouldReceiveVelocityUpdates(true)
                         .setTrackingRange(64)
                         .setUpdateInterval(3)
-                        .setCustomClientFactory(LatexOrangeFoxEntity::new)
                         .sized(0.6f, 1.95f),
                 LatexOrangeFoxEntity::createLatexAttributes);  // 使用父类默认属性
 
         LATEX_FRUIT_DRAGON_WOLF = registerSpawning("latex_fruit_dragon_wolf", 0x5AD700, 0x4EBA00,
                 EntityType.Builder.<LatexFruitDragonEntity>of(LatexFruitDragonEntity::new, MobCategory.MONSTER)
-                    .setShouldReceiveVelocityUpdates(true)
-                    .setTrackingRange(64)
+                        .setShouldReceiveVelocityUpdates(true)
+                        .setTrackingRange(64)
                         .setUpdateInterval(3)
-                    .setCustomClientFactory(LatexFruitDragonEntity::new)
-                    .sized(0.7f, 1.93f),
+                        .sized(0.7f, 1.93f),
                 LatexRadiationFoxEntity::createLatexAttributes);
 
         LATEX_RADIATION_FOX = registerSpawning("latex_radiation_fox", 0x7CFC00, 0x32CD32,
@@ -481,7 +464,6 @@ public class ChangedCreatureModEntities {
                         .setShouldReceiveVelocityUpdates(true)
                         .setTrackingRange(64)
                         .setUpdateInterval(3)
-                        .setCustomClientFactory(LatexRadiationFoxEntity::new)
                         .sized(0.7f, 1.93f),
                 LatexRadiationFoxEntity::createLatexAttributes);
 
@@ -490,7 +472,6 @@ public class ChangedCreatureModEntities {
                         .setShouldReceiveVelocityUpdates(true)
                         .setTrackingRange(64)
                         .setUpdateInterval(3)
-                        .setCustomClientFactory(LatexNeondimnessWolfEntity::new)
                         .sized(0.7f, 1.93f),
                 LatexNeondimnessWolfEntity::createLatexAttributes);
 
@@ -500,9 +481,8 @@ public class ChangedCreatureModEntities {
                         .setShouldReceiveVelocityUpdates(true)
                         .setTrackingRange(64)
                         .setUpdateInterval(3)
-                        .setCustomClientFactory(LatexKcahraSharkEntity::new)
                         .sized(0.6f, 1.8f),
-                        LatexKcahraSharkEntity::createLatexAttributes,
+                LatexKcahraSharkEntity::createLatexAttributes,
                 2);
 
         // 狼变体
@@ -511,7 +491,6 @@ public class ChangedCreatureModEntities {
                         .setShouldReceiveVelocityUpdates(true)
                         .setTrackingRange(64)
                         .setUpdateInterval(3)
-                        .setCustomClientFactory(DarkfuLatexWolfMaleEntity::new)
                         .sized(0.6f, 1.99f),
                 DarkfuLatexWolfMaleEntity::createLatexAttributes);
 
@@ -520,7 +499,6 @@ public class ChangedCreatureModEntities {
                         .setShouldReceiveVelocityUpdates(true)
                         .setTrackingRange(64)
                         .setUpdateInterval(3)
-                        .setCustomClientFactory(LatexpurplewswolfEntity::new)
                         .sized(0.6f, 1.9f),
                 LatexpurplewswolfEntity::createLatexAttributes);
 
@@ -529,7 +507,6 @@ public class ChangedCreatureModEntities {
                         .setShouldReceiveVelocityUpdates(true)
                         .setTrackingRange(64)
                         .setUpdateInterval(3)
-                        .setCustomClientFactory(LatexthreemonthwolfEntity::new)
                         .sized(0.9f, 2.15f),
                 LatexthreemonthwolfEntity::createLatexAttributes);
 
@@ -538,7 +515,6 @@ public class ChangedCreatureModEntities {
                         .setShouldReceiveVelocityUpdates(true)
                         .setTrackingRange(64)
                         .setUpdateInterval(3)
-                        .setCustomClientFactory(LatexPurplecoocwolfEntity::new)
                         .sized(0.6f, 1.8f),
                 LatexPurplecoocwolfEntity::createLatexAttributes);
 
@@ -547,7 +523,6 @@ public class ChangedCreatureModEntities {
                         .setShouldReceiveVelocityUpdates(true)
                         .setTrackingRange(64)
                         .setUpdateInterval(3)
-                        .setCustomClientFactory(LatexIceFieldWolfDragonEntity::new)
                         .sized(0.7f, 1.93f),
                 LatexIceFieldWolfDragonEntity::createLatexAttributes);
 
@@ -556,7 +531,6 @@ public class ChangedCreatureModEntities {
                         .setShouldReceiveVelocityUpdates(true)
                         .setTrackingRange(64)
                         .setUpdateInterval(3)
-                        .setCustomClientFactory(LatexDivineSwordKitsuneEntity::new)
                         .sized(0.7f, 1.93f),
                 LatexDivineSwordKitsuneEntity::createLatexAttributes);
 
@@ -566,7 +540,6 @@ public class ChangedCreatureModEntities {
                         .setShouldReceiveVelocityUpdates(true)
                         .setTrackingRange(64)
                         .setUpdateInterval(3)
-                        .setCustomClientFactory(BlackpupmaleEntity::new)
                         .sized(0.4f, 0.7f),
                 BlackpupmaleEntity::createLatexAttributes);
 
@@ -575,7 +548,6 @@ public class ChangedCreatureModEntities {
                         .setShouldReceiveVelocityUpdates(true)
                         .setTrackingRange(64)
                         .setUpdateInterval(3)
-                        .setCustomClientFactory(WhitebluepupEntity::new)
                         .sized(0.6f, 0.6f),
                 WhitebluepupEntity::createLatexAttributes);
 
@@ -585,7 +557,6 @@ public class ChangedCreatureModEntities {
                         .setShouldReceiveVelocityUpdates(true)
                         .setTrackingRange(64)
                         .setUpdateInterval(3)
-                        .setCustomClientFactory(LatexiceDragonEntity::new)
                         .sized(0.6f, 1.8f),
                 LatexiceDragonEntity::createLatexAttributes);
 
@@ -594,7 +565,6 @@ public class ChangedCreatureModEntities {
                         .setShouldReceiveVelocityUpdates(true)
                         .setTrackingRange(64)
                         .setUpdateInterval(3)
-                        .setCustomClientFactory(LatexyunxqhotdragonEntity::new)
                         .fireImmune()
                         .sized(0.6f, 1.9f),
                 LatexyunxqhotdragonEntity::createLatexAttributes);
@@ -604,7 +574,6 @@ public class ChangedCreatureModEntities {
                         .setShouldReceiveVelocityUpdates(true)
                         .setTrackingRange(64)
                         .setUpdateInterval(3)
-                        .setCustomClientFactory(LatexRadiaryDragonEntity::new)
                         .fireImmune()
                         .sized(0.45f, 1.425f),
                 LatexyunxqhotdragonEntity::createLatexAttributes);
@@ -614,7 +583,6 @@ public class ChangedCreatureModEntities {
                         .setShouldReceiveVelocityUpdates(true)
                         .setTrackingRange(64)
                         .setUpdateInterval(3)
-                        .setCustomClientFactory(LatexyunxqicedragonEntity::new)
                         .sized(0.6f, 2f),
                 LatexyunxqicedragonEntity::createLatexAttributes);
 
@@ -623,7 +591,6 @@ public class ChangedCreatureModEntities {
                         .setShouldReceiveVelocityUpdates(true)
                         .setTrackingRange(64)
                         .setUpdateInterval(3)
-                        .setCustomClientFactory(LatexbluedragonEntity::new)
                         .sized(0.6f, 1.8f),
                 LatexbluedragonEntity::createLatexAttributes);
 
@@ -632,7 +599,6 @@ public class ChangedCreatureModEntities {
                         .setShouldReceiveVelocityUpdates(true)
                         .setTrackingRange(64)
                         .setUpdateInterval(3)
-                        .setCustomClientFactory(LatexYunQiIceDragonEntity::new)
                         .sized(0.7f, 1.93f),
                 LatexYunQiIceDragonEntity::createLatexAttributes);
 
@@ -647,7 +613,6 @@ public class ChangedCreatureModEntities {
                         .setShouldReceiveVelocityUpdates(true)
                         .setTrackingRange(64)
                         .setUpdateInterval(3)
-                        .setCustomClientFactory(DarkPurpleLatexDragonEntity::new)
                         .sized(0.7f, 1.92f),
                 DarkPurpleLatexDragonEntity::createLatexAttributes);
 
@@ -656,7 +621,6 @@ public class ChangedCreatureModEntities {
                         .setShouldReceiveVelocityUpdates(true)
                         .setTrackingRange(64)
                         .setUpdateInterval(3)
-                        .setCustomClientFactory(LatexLuoHongEarlySpringFoxDragonEntity::new)
                         .fireImmune()
                         .sized(0.48f, 1.52f),
                 LatexLuoHongEarlySpringFoxDragonEntity::createLatexAttributes);
@@ -667,7 +631,6 @@ public class ChangedCreatureModEntities {
                         .setTrackingRange(64)
                         .setUpdateInterval(3)
                         .fireImmune()
-                        .setCustomClientFactory(LatexIceFieldWolfDragonBossEntity::new)
                         .sized(1.0f, 2.5f),
                 () -> {
                     AttributeSupplier.Builder builder = ChangedEntity.createLatexAttributes();
@@ -684,7 +647,6 @@ public class ChangedCreatureModEntities {
                         .setTrackingRange(64)
                         .setUpdateInterval(3)
                         .fireImmune()
-                        .setCustomClientFactory(LatexNightOwlBossEntity::new)
                         .sized(0.9f, 2.2f),
                 LatexNightOwlBossEntity::createLatexAttributes);
 
@@ -694,7 +656,6 @@ public class ChangedCreatureModEntities {
                         .setTrackingRange(64)
                         .fireImmune()
                         .setUpdateInterval(3)
-                        .setCustomClientFactory(LatexNightOwlEntity::new)
                         .sized(0.7f, 1.92f),
                 LatexNightOwlEntity::createLatexAttributes);
 
@@ -703,7 +664,6 @@ public class ChangedCreatureModEntities {
                         .setShouldReceiveVelocityUpdates(true)
                         .setTrackingRange(64)
                         .setUpdateInterval(3)
-                        .setCustomClientFactory(LatexIqGoldDragonEntity::new)
                         .sized(0.7f, 1.92f),
                 LatexIqGoldDragonEntity::createLatexAttributes);
 
@@ -713,7 +673,6 @@ public class ChangedCreatureModEntities {
                         .setShouldReceiveVelocityUpdates(true)
                         .setTrackingRange(64)
                         .setUpdateInterval(3)
-                        .setCustomClientFactory(InksugerEntity::new)
                         .sized(0.6f, 0.6f),
                 InksugerEntity::createLatexAttributes);
 
@@ -723,7 +682,6 @@ public class ChangedCreatureModEntities {
                         .setShouldReceiveVelocityUpdates(true)
                         .setTrackingRange(64)
                         .setUpdateInterval(1)
-                        .setCustomClientFactory(LatexthreemonthwolfEntityProjectile::new)
                         .sized(0.5f, 0.5f));
 
         BLUECRYSTALPROJECTILE = registerProjectile("projectile_blue_crystal",
@@ -731,7 +689,6 @@ public class ChangedCreatureModEntities {
                         .setShouldReceiveVelocityUpdates(true)
                         .setTrackingRange(64)
                         .setUpdateInterval(1)
-                        .setCustomClientFactory(BlueCrystalProjectile::new)
                         .sized(0.5f, 0.5f));
 
         CRYSTAL_ARROW = registerProjectile("projectile_crystal",
@@ -797,8 +754,8 @@ public class ChangedCreatureModEntities {
                         if (level instanceof Level serverLevel) {
                             int brightness = serverLevel.getMaxLocalRawBrightness(pos);
                             if (brightness > 3) {
-								return false;
-							}
+                                return false;
+                            }
 
                             // 降低生成在矿洞的可能性.(同时会减少刷怪塔刷出的概率)
                             if (!serverLevel.canSeeSky(pos)) {

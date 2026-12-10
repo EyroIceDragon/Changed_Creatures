@@ -1,10 +1,11 @@
 package net.hhdsj.changed_creatures.entity.dragon.boss;
 
 import net.hhdsj.changed_creatures.entity.dragon.boss.ai.AbyssNightmareIdleAI;
-import net.ltxprogrammer.changed.entity.ChangedEntity;
 import net.ltxprogrammer.changed.entity.HairStyle;
 import net.ltxprogrammer.changed.entity.TransfurCause;
 import net.ltxprogrammer.changed.entity.TransfurMode;
+import net.ltxprogrammer.changed.entity.beast.AbstractFlyingCapableEntity;
+import net.ltxprogrammer.changed.entity.beast.WingedEntity;
 import net.ltxprogrammer.changed.util.Color3;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
@@ -24,7 +25,7 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.Objects;
 
-public class AbyssNightmareDragonBeastEntity extends ChangedEntity implements AbyssNightmareIdleAction {
+public class AbyssNightmareDragonBeastEntity extends AbstractFlyingCapableEntity implements AbyssNightmareIdleAction, WingedEntity {
     private static final EntityDataAccessor<Byte> DATA_IDLE_ACTION =
             SynchedEntityData.defineId(AbyssNightmareDragonBeastEntity.class, EntityDataSerializers.BYTE);
 
@@ -125,5 +126,10 @@ public class AbyssNightmareDragonBeastEntity extends ChangedEntity implements Ab
     }
 
     public static void init() {
+    }
+
+    @Override
+    public WingDesign getWingDesign() {
+        return WingDesign.WEBBED_DARK;
     }
 }

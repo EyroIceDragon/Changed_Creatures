@@ -6,6 +6,8 @@ import net.hhdsj.changed_creatures.init.ChangedCreatureModEntities;
 import net.hhdsj.changed_creatures.init.ChangedCreatureModTransfurVariants;
 import net.ltxprogrammer.changed.entity.ChangedEntity;
 import net.ltxprogrammer.changed.entity.TransfurMode;
+import net.ltxprogrammer.changed.entity.beast.AbstractFlyingCapableEntity;
+import net.ltxprogrammer.changed.entity.beast.WingedEntity;
 import net.ltxprogrammer.changed.entity.variant.TransfurVariant;
 import net.ltxprogrammer.changed.init.ChangedAttributes;
 import net.ltxprogrammer.changed.process.ProcessTransfur;
@@ -53,7 +55,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.*;
 
-public class AbyssNightmareDragonBeastBossEntity extends ChangedEntity implements AbyssNightmareIdleAction {
+public class AbyssNightmareDragonBeastBossEntity extends AbstractFlyingCapableEntity implements AbyssNightmareIdleAction, WingedEntity {
 
     private static final double MINION_FOLLOW_RANGE = 96.0D;
     private static final int MAX_FLIGHT_HEIGHT_ABOVE_TARGET = 16;
@@ -93,6 +95,11 @@ public class AbyssNightmareDragonBeastBossEntity extends ChangedEntity implement
             SynchedEntityData.defineId(AbyssNightmareDragonBeastBossEntity.class, EntityDataSerializers.BOOLEAN);
     private static final EntityDataAccessor<Boolean> DATA_FINAL_ATTACK_ACTIVE =
             SynchedEntityData.defineId(AbyssNightmareDragonBeastBossEntity.class, EntityDataSerializers.BOOLEAN);
+
+    @Override
+    public WingDesign getWingDesign() {
+        return WingDesign.WEBBED_DARK;
+    }
 
     public enum BossState { IDLE, OBSERVING, ENGAGING, RECOVERING, RAMPAGING, ASSIMILATING }
 

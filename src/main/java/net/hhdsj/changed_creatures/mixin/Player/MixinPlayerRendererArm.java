@@ -5,7 +5,7 @@ import net.hhdsj.changed_creatures.ChangedCreature;
 import net.hhdsj.changed_creatures.client.item.FursuitArmorClientExtensions;
 import net.hhdsj.changed_creatures.client.item.FursuitGlowRenderer;
 import net.hhdsj.changed_creatures.client.models.armors.fursuit.HumanoidFursuitModel;
-import net.hhdsj.changed_creatures.item.HidePlayerPartArmor;
+import net.hhdsj.changed_creatures.item.fursuit.AbstractFursuitItem;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -28,7 +28,7 @@ public abstract class MixinPlayerRendererArm {
     private static HumanoidFursuitModel changed_creatures$cachedModel = null;
 
     @Unique
-    private static Class<? extends HidePlayerPartArmor> changed_creatures$cachedArmorClass = null;
+    private static Class<? extends AbstractFursuitItem> changed_creatures$cachedArmorClass = null;
 
     @Inject(method = "renderRightHand", at = @At("HEAD"), cancellable = true)
     private void onRenderRightHand(PoseStack poseStack, MultiBufferSource bufferSource, int packedLight, AbstractClientPlayer player, CallbackInfo ci) {
@@ -47,7 +47,7 @@ public abstract class MixinPlayerRendererArm {
     @Unique
     private static boolean changed_creatures$renderCustomArm(PoseStack poseStack, MultiBufferSource bufferSource,
                                                              int packedLight, AbstractClientPlayer player, HumanoidArm arm) {
-        if (!(player.getItemBySlot(EquipmentSlot.CHEST).getItem() instanceof HidePlayerPartArmor item)) {
+        if (!(player.getItemBySlot(EquipmentSlot.CHEST).getItem() instanceof AbstractFursuitItem item)) {
             changed_creatures$cachedModel = null;
             return false;
         }

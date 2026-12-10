@@ -1,4 +1,4 @@
-package net.hhdsj.changed_creatures.item;
+package net.hhdsj.changed_creatures.item.fursuit;
 
 import net.hhdsj.changed_creatures.client.appearance.AppearancePreview;
 import net.hhdsj.changed_creatures.client.item.FursuitArmorClientExtensions;
@@ -24,7 +24,7 @@ import net.minecraftforge.fml.DistExecutor;
 
 import java.util.function.Consumer;
 
-public abstract class HidePlayerPartArmor extends ArmorItem implements IForgeItem {
+public abstract class AbstractFursuitItem extends ArmorItem implements IForgeItem {
 
     public String getArmorTexturePath(EquipmentSlot slot) {
         return "";
@@ -34,7 +34,7 @@ public abstract class HidePlayerPartArmor extends ArmorItem implements IForgeIte
         return null;
     }
 
-    public HidePlayerPartArmor(Type type, Item.Properties properties) {
+    public AbstractFursuitItem(Type type, Item.Properties properties) {
         super(new ArmorMaterial() {
             @Override
             public int getDurabilityForType(ArmorItem.Type type) {

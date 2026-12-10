@@ -1,7 +1,7 @@
 package net.hhdsj.changed_creatures.event;
 
 import net.hhdsj.changed_creatures.ChangedCreature;
-import net.hhdsj.changed_creatures.item.HidePlayerPartArmor;
+import net.hhdsj.changed_creatures.item.fursuit.AbstractFursuitItem;
 import net.ltxprogrammer.changed.process.ProcessTransfur;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
@@ -32,15 +32,15 @@ public class ArmorSlotRestrictionHandler {
 
             boolean shouldRemove = false;
 
-            // transfur 状态下，任何 HidePlayerPartArmor 都不许穿
-            if (transfurred && stack.getItem() instanceof HidePlayerPartArmor) {
+            // transfur 状态下，任何 AbstractFursuitItem 都不许穿
+            if (transfurred && stack.getItem() instanceof AbstractFursuitItem) {
                 shouldRemove = true;
                 System.out.println("脱下 ： " + stack.getItem());
             }
 
             // 任何情况下，只要 LEGS 槽是兽装护腿，就把 FEET 槽的鞋子脱掉
             if (!shouldRemove && slot == EquipmentSlot.FEET
-                    && player.getItemBySlot(EquipmentSlot.LEGS).getItem() instanceof HidePlayerPartArmor) {
+                    && player.getItemBySlot(EquipmentSlot.LEGS).getItem() instanceof AbstractFursuitItem) {
                 shouldRemove = true;
             }
 

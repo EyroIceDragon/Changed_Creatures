@@ -30,7 +30,8 @@ public class RadiationProcedure {
                 return;
             }
 
-            boolean wearingSuit = ItemUtil.getWearingItems(player).anyMatch(slottedItem -> slottedItem.itemStack().is(ChangedAddonItems.HAZARD_BODY_SUIT.get()));if (wearingSuit) {
+            boolean wearingSuit = ItemUtil.getWearingItems(player).anyMatch(slottedItem -> slottedItem.itemStack().is(ChangedAddonItems.HAZARD_BODY_SUIT.get()));
+            if (wearingSuit) {
                 return;
             }
         }

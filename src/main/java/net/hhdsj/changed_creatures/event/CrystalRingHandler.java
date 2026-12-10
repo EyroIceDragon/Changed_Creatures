@@ -3,6 +3,7 @@ package net.hhdsj.changed_creatures.event;
 import net.hhdsj.changed_creatures.ChangedCreature;
 import net.hhdsj.changed_creatures.capability.CrystalRing;
 import net.hhdsj.changed_creatures.capability.CrystalRingProvider;
+import net.hhdsj.changed_creatures.event.client.ClientHandler;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraftforge.api.distmarker.Dist;

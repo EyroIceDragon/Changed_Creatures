@@ -25,6 +25,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 
+import net.minecraft.world.level.block.Block;
 import org.jetbrains.annotations.NotNull;
 
 import javax.annotation.Nullable;
@@ -34,10 +35,10 @@ public class LatexFilledAllMugItem extends FilledMug {
 
     private static final String NBT_FORM_VARIANT = "form_variant";
 
-
-    public LatexFilledAllMugItem(Properties properties) {
-        super(properties);
+    public LatexFilledAllMugItem(Block block, Properties properties) {
+        super(block, properties);
     }
+
     @Override
     public int getMaxStackSize(ItemStack stack) {
         return hasVariant(stack) ? 1 : 16;

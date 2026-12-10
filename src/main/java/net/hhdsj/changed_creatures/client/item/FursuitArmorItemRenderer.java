@@ -6,7 +6,7 @@ import com.mojang.math.Axis;
 import net.hhdsj.changed_creatures.ChangedCreature;
 import net.hhdsj.changed_creatures.client.MathUtil;
 import net.hhdsj.changed_creatures.client.models.armors.fursuit.HumanoidFursuitModel;
-import net.hhdsj.changed_creatures.item.HidePlayerPartArmor;
+import net.hhdsj.changed_creatures.item.fursuit.AbstractFursuitItem;
 import net.minecraft.client.model.geom.EntityModelSet;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -31,7 +31,7 @@ public final class FursuitArmorItemRenderer extends BlockEntityWithoutLevelRende
     @Override
     public void renderByItem(ItemStack stack, ItemDisplayContext displayContext, PoseStack poseStack,
                              MultiBufferSource buffer, int packedLight, int packedOverlay) {
-        if (!(stack.getItem() instanceof HidePlayerPartArmor item)) {
+        if (!(stack.getItem() instanceof AbstractFursuitItem item)) {
             return;
         }
 

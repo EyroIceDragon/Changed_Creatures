@@ -1,4 +1,4 @@
-package net.hhdsj.changed_creatures.item;
+package net.hhdsj.changed_creatures.item.armor;
 
 import net.hhdsj.changed_creatures.ChangedCreature;
 import net.minecraft.sounds.SoundEvent;

@@ -3,6 +3,8 @@ package net.hhdsj.changed_creatures.entity.dragon;
 import net.hhdsj.changed_creatures.init.ChangedCreatureModEntities;
 import net.ltxprogrammer.changed.entity.ChangedEntity;
 import net.ltxprogrammer.changed.entity.TransfurMode;
+import net.ltxprogrammer.changed.entity.beast.AbstractFlyingCapableEntity;
+import net.ltxprogrammer.changed.entity.beast.WingedEntity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.ai.attributes.AttributeMap;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -12,7 +14,7 @@ import net.minecraftforge.network.PlayMessages;
 
 import java.util.Objects;
 
-public class LatexEmberscalesMagmaDragonMaleEntity extends ChangedEntity {
+public class LatexEmberscalesMagmaDragonMaleEntity extends AbstractFlyingCapableEntity implements WingedEntity {
 
     @Override
     protected void setAttributes(AttributeMap attributes) {
@@ -34,5 +36,10 @@ public class LatexEmberscalesMagmaDragonMaleEntity extends ChangedEntity {
 
     public LatexEmberscalesMagmaDragonMaleEntity(PlayMessages.SpawnEntity ignoredPacket, Level world) {
         this(ChangedCreatureModEntities.LATEX_EMBERSCALES_MAGMA_DRAGON_MALE.get(), world);
+    }
+
+    @Override
+    public WingedEntity.WingDesign getWingDesign() {
+        return WingDesign.WEBBED_GOLDEN;
     }
 }

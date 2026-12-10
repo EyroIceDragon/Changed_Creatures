@@ -1,5 +1,5 @@
 
-package net.hhdsj.changed_creatures.item;
+package net.hhdsj.changed_creatures.item.armor;
 
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.item.Items;

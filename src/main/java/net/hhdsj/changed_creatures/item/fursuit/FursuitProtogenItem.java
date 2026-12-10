@@ -1,4 +1,4 @@
-package net.hhdsj.changed_creatures.item;
+package net.hhdsj.changed_creatures.item.fursuit;
 
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -6,7 +6,7 @@ import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
-public abstract class FursuitProtogenItem extends HidePlayerPartArmor {
+public abstract class FursuitProtogenItem extends AbstractFursuitItem {
 
     private static final String TEXTURES_LIGHT = "changed_creatures:textures/armor/fursuit_protogen_light.png";
     private static final String TEXTURES  = "changed_creatures:textures/armor/fursuit_protogen.png";

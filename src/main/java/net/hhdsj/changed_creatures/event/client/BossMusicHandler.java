@@ -1,4 +1,4 @@
-package net.hhdsj.changed_creatures.event;
+package net.hhdsj.changed_creatures.event.client;
 
 import net.hhdsj.changed_creatures.ChangedCreature;
 import net.hhdsj.changed_creatures.client.sound.BossMusicSound;

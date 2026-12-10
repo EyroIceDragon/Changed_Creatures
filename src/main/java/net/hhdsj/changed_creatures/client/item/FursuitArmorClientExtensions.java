@@ -1,7 +1,7 @@
 package net.hhdsj.changed_creatures.client.item;
 
 import net.hhdsj.changed_creatures.client.models.armors.fursuit.HumanoidFursuitModel;
-import net.hhdsj.changed_creatures.item.HidePlayerPartArmor;
+import net.hhdsj.changed_creatures.item.fursuit.AbstractFursuitItem;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer;
@@ -19,7 +19,7 @@ public final class FursuitArmorClientExtensions {
     private FursuitArmorClientExtensions() {
     }
 
-    public static IClientItemExtensions create(HidePlayerPartArmor item) {
+    public static IClientItemExtensions create(AbstractFursuitItem item) {
         return new IClientItemExtensions() {
             private HumanoidFursuitModel cachedModel;
 
@@ -45,7 +45,7 @@ public final class FursuitArmorClientExtensions {
         };
     }
 
-    public static HumanoidFursuitModel createModelInstance(HidePlayerPartArmor item) {
+    public static HumanoidFursuitModel createModelInstance(AbstractFursuitItem item) {
         return FursuitArmorModelRegistry.createModel(item);
     }
 }

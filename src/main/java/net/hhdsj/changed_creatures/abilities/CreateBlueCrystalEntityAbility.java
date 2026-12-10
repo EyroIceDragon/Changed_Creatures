@@ -2,7 +2,7 @@ package net.hhdsj.changed_creatures.abilities;
 
 import net.hhdsj.changed_creatures.entity.projectile.BlueCrystalProjectile;
 import net.ltxprogrammer.changed.ability.IAbstractChangedEntity;
-import net.ltxprogrammer.changed.ability.SimpleAbility;
+import net.ltxprogrammer.changed.ability.active.SimpleAbility;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
