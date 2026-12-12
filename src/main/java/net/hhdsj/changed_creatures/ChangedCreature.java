@@ -18,12 +18,12 @@ import org.apache.logging.log4j.Logger;
 public class ChangedCreature {
 	public static final Logger LOGGER = LogManager.getLogger(ChangedCreature.class);
 	public static final String MODID = "changed_creatures";
-	public static final ChangedCreaturePackets PACKETS = new ChangedCreaturePackets();
+	public static ChangedCreaturePackets PACKETS;
 
 	public ChangedCreature(FMLJavaModLoadingContext context) {
 		IEventBus bus = context.getModEventBus();
 		bus.register(ChangedCreatureRegistry.class);
-
+		PACKETS = new ChangedCreaturePackets();
 		PACKETS.registerPackets();
 
 		ChangedCreatureModSounds.REGISTRY.register(bus);
@@ -55,8 +55,6 @@ public class ChangedCreature {
 	public static void registerCapabilities(RegisterCapabilitiesEvent event) {
 		event.register(IAbilityData.class);
 	}
-
-
 
 	/**
 	 * 用本模组命名空间(MODID)创建 ResourceLocation。

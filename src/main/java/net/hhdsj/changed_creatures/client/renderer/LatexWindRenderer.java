@@ -6,6 +6,7 @@ import net.hhdsj.changed_creatures.ChangedCreature;
 import net.hhdsj.changed_creatures.client.appearance.AppearancePreview;
 import net.hhdsj.changed_creatures.client.models.other.ModelLatexWing;
 import net.hhdsj.changed_creatures.util.PlayerDataGetHelper;
+import net.ltxprogrammer.changed.process.ProcessTransfur;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.model.geom.EntityModelSet;
 import net.minecraft.client.player.AbstractClientPlayer;
@@ -15,7 +16,7 @@ import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
-import net.ltxprogrammer.changed.process.ProcessTransfur;
+import net.minecraftforge.common.util.NonNullLazy;
 
 public class LatexWindRenderer extends RenderLayer<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> {
 
@@ -28,12 +29,14 @@ public class LatexWindRenderer extends RenderLayer<AbstractClientPlayer, PlayerM
         ChangedCreature.CCRL("textures/entities/latex_wind0_light.png")
     };
 
-    private final ModelLatexWing wingsModel;
+    private final NonNullLazy<ModelLatexWing> wingsModel;
 
     public LatexWindRenderer(RenderLayerParent<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> renderer,
                              EntityModelSet entityModelSet) {
         super(renderer);
-        this.wingsModel = new ModelLatexWing(entityModelSet.bakeLayer(ModelLatexWing.LAYER_LOCATION));
+        this.wingsModel = NonNullLazy.of(() ->
+                new ModelLatexWing(entityModelSet.bakeLayer(ModelLatexWing.LAYER_LOCATION))
+        );
     }
 
     @Override
@@ -57,8 +60,8 @@ public class LatexWindRenderer extends RenderLayer<AbstractClientPlayer, PlayerM
             poseStack.translate(0.0F, -0.2F, 0.1F);
         }
 
-        this.getParentModel().copyPropertiesTo(wingsModel);
-        wingsModel.setupAnim(player, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
+        this.getParentModel().copyPropertiesTo(wingsModel.get());
+        wingsModel.get().setupAnim(player, limbSwing, limbSwingAmount, ageInTicks, netHeadYaw, headPitch);
 
         int style = Math.max(0, Math.min(WINGS_TEXTURES.length - 1, appearance.wingsStyle()));
         float red = appearance.wingsRed() / 255.0F;
@@ -66,12 +69,12 @@ public class LatexWindRenderer extends RenderLayer<AbstractClientPlayer, PlayerM
         float blue = appearance.wingsBlue() / 255.0F;
 
         VertexConsumer vertexConsumer = buffer.getBuffer(RenderType.entityTranslucent(WINGS_TEXTURES[style]));
-        wingsModel.renderToBuffer(poseStack, vertexConsumer, packedLight, OverlayTexture.NO_OVERLAY,
+        wingsModel.get().renderToBuffer(poseStack, vertexConsumer, packedLight, OverlayTexture.NO_OVERLAY,
             red, green, blue, 1.0F);
 
         VertexConsumer emissiveConsumer = buffer.getBuffer(
             RenderType.entityTranslucentEmissive(WINGS_EMISSIVE_TEXTURES[style]));
-        wingsModel.renderToBuffer(poseStack, emissiveConsumer, 15728880, OverlayTexture.NO_OVERLAY,
+        wingsModel.get().renderToBuffer(poseStack, emissiveConsumer, 15728880, OverlayTexture.NO_OVERLAY,
             red, green, blue, 1.0F);
 
         poseStack.popPose();

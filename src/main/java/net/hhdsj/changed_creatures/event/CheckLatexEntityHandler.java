@@ -2,7 +2,6 @@ package net.hhdsj.changed_creatures.event;
 
 import net.hhdsj.changed_creatures.ChangedCreature;
 import net.hhdsj.changed_creatures.init.ChangedCreatureModItems;
-import net.hhdsj.changed_creatures.item.LatexFilledAllMugItem;
 import net.ltxprogrammer.changed.entity.variant.TransfurVariant;
 import net.ltxprogrammer.changed.init.ChangedBlocks;
 import net.minecraft.nbt.CompoundTag;
@@ -50,6 +49,9 @@ public class CheckLatexEntityHandler {
         ItemStack filledMug = new ItemStack(ChangedCreatureModItems.LATEX_FILLED_ALL_MUG_ITEM.get());
         CompoundTag tag = filledMug.getOrCreateTag();
         tag.putString(NBT_FORM_VARIANT, variantId);
+        CompoundTag beTag = tag.getCompound("BlockEntityTag");
+        beTag.putString("TransfurVariantId", variantId);
+        tag.put("BlockEntityTag", beTag);
 
         if (!player.getInventory().add(filledMug)) {
             player.drop(filledMug, false);

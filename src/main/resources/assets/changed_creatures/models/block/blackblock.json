@@ -9,5 +9,5 @@
     "west": "changed_creatures:block/black_block",
     "particle": "changed_creatures:block/black_block"
   },
-  "render_type": "translucent"
+  "render_type": "minecraft:cutout"
 }

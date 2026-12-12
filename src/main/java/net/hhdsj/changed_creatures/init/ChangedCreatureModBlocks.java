@@ -3,11 +3,9 @@ package net.hhdsj.changed_creatures.init;
 import net.hhdsj.changed_creatures.ChangedCreature;
 import net.hhdsj.changed_creatures.block.*;
 import net.hhdsj.changed_creatures.block.pale_blocks.*;
-import net.hhdsj.changed_creatures.block.AbyssCrystalBlock;
 import net.ltxprogrammer.changed.block.FloorSignBlock;
 import net.ltxprogrammer.changed.block.FluidCanisterBlock;
 import net.ltxprogrammer.changed.block.GasFluidBlock;
-import net.ltxprogrammer.changed.item.GasCanister;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour.Properties;
@@ -22,6 +20,7 @@ public class ChangedCreatureModBlocks {
 			DeferredRegister.create(ForgeRegistries.BLOCKS, ChangedCreature.MODID);
 
 	// ==================== 普通方块（物品在 ChangedCreatureModItems 里注册） ====================
+	public static final RegistryObject<Block> FILLED_LATEX_MUG_BLOCK = registerNoItem("filled_latex_mug_block", FilledLatexMugBlock::new);
 	public static final RegistryObject<Block> LATEX_DEEP_CRYSTAL_DRAGON_DOLL = registerNoItem("latex_crystal_jelly_dragon_doll", LatexDeepCrystalDragonDollBlock::new);
 	public static final RegistryObject<Block> LATEX_DAWN_FUZZ_WALL = registerNoItem("latex_dawn_fuzz_wall", LatexDawnFuzzWallBlock::new);
 	public static final RegistryObject<Block> SULPHURBLOCK = registerNoItem("sulphur_block", SulphurblockBlock::new);

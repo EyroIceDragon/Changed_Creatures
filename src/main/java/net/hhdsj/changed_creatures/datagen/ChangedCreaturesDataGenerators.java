@@ -77,5 +77,10 @@ public class ChangedCreaturesDataGenerators {
                         List.of(new ChangedCreaturesAdvancementProvider())
                 )
         );
+
+        generator.addProvider(
+                event.includeServer(),
+                new AbilityLatexVariantTagsProvider(generator.getPackOutput())
+        );
     }
 }

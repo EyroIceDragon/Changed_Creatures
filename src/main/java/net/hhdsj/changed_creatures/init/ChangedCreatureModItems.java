@@ -16,7 +16,6 @@ import net.hhdsj.changed_creatures.item.materials.*;
 import net.hhdsj.changed_creatures.item.tool.*;
 import net.hhdsj.changed_creatures.item.weapons.CrystalJavelinTridentItem;
 import net.hhdsj.changed_creatures.item.weapons.CursedScytheItem;
-import net.ltxprogrammer.changed.init.ChangedBlocks;
 import net.ltxprogrammer.changed.item.GasCanister;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.item.BlockItem;
@@ -153,7 +152,7 @@ public class ChangedCreatureModItems {
 	// ==================== 静态代码块初始化 (Static Initialization) ====================
 
 	static {
-		LATEX_FILLED_ALL_MUG_ITEM = register("latex_mug", () -> new LatexFilledAllMugItem((Block) ChangedBlocks.MUG_WITH_WATER.get(),(new Item.Properties()).stacksTo(16)));
+		LATEX_FILLED_ALL_MUG_ITEM = register("latex_mug", () -> new LatexFilledAllMugItem(ChangedCreatureModBlocks.FILLED_LATEX_MUG_BLOCK.get(),(new Item.Properties()).stacksTo(16)));
 
 		// -------------------- 方块物品初始化 --------------------
 		FLOOR_SIGN_ECOLOGICAL_AREA = blockItem("ecological_area_sign", ChangedCreatureModBlocks.FLOOR_SIGN_ECOLOGICAL_AREA);

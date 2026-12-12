@@ -2,13 +2,10 @@ package net.hhdsj.changed_creatures.client.appearance;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.hhdsj.changed_creatures.ChangedCreature;
-import net.hhdsj.changed_creatures.event.client.ClientSetupHandler;
 import net.hhdsj.changed_creatures.mixin.Player.DisguiseEntityAccessor;
 import net.hhdsj.changed_creatures.mixin.Player.DisguiseLivingEntityAccessor;
-import net.hhdsj.changed_creatures.network.ChangedCreaturesModVariables;
-import net.hhdsj.changed_creatures.util.PlayerDataGetHelper;
+import net.hhdsj.changed_creatures.util.ColorUtil;
 import net.ltxprogrammer.changed.client.FormRenderHandler;
-import net.ltxprogrammer.changed.entity.ChangedEntity;
 import net.ltxprogrammer.changed.entity.beast.LatexHuman;
 import net.ltxprogrammer.changed.init.ChangedEntities;
 import net.ltxprogrammer.changed.init.ChangedParticles;
@@ -23,12 +20,8 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.client.event.RenderNameTagEvent;
-import net.minecraftforge.client.event.RenderPlayerEvent;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
-import net.minecraftforge.eventbus.api.Event;
-import net.minecraftforge.eventbus.api.EventPriority;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
@@ -44,25 +37,25 @@ public final class PlayerDisguiseClientHandler {
     private PlayerDisguiseClientHandler() {
     }
 
-    @SubscribeEvent(priority = EventPriority.HIGHEST)
-    public static void onRenderPlayerPre(RenderPlayerEvent.Pre event) {
-        AbstractClientPlayer player = (AbstractClientPlayer) event.getEntity();
-        if (event.isCanceled() || player.isRemoved() || player.isSpectator() || player.isInvisible()) return;
-        if (ProcessTransfur.getPlayerTransfurVariant(player) == null) return;
-
-        AppearancePreview.Settings appearance = AppearancePreview.get(player);
-        if (!appearance.humanDisguiseEnabled()) return;
-
-        UUID targetUUID = appearance.disguiseTargetUUID() == null
-                ? player.getUUID() : appearance.disguiseTargetUUID();
-        LatexHuman human = getProxy(player, targetUUID);
-        if (human == null) return;
-
-        updateProxy(player, human);
-        event.setCanceled(true);
-        FormRenderHandler.renderLiving(human, event.getPoseStack(), event.getMultiBufferSource(),
-                event.getPackedLight(), event.getPartialTick());
-    }
+//    @SubscribeEvent(priority = EventPriority.HIGHEST)
+//    public static void onRenderPlayerPre(RenderPlayerEvent.Pre event) {
+//        AbstractClientPlayer player = (AbstractClientPlayer) event.getEntity();
+//        if (event.isCanceled() || player.isRemoved() || player.isSpectator() || player.isInvisible()) return;
+//        if (ProcessTransfur.getPlayerTransfurVariant(player) == null) return;
+//
+//        AppearancePreview.Settings appearance = AppearancePreview.get(player);
+//        if (!appearance.humanDisguiseEnabled()) return;
+//
+//        UUID targetUUID = appearance.disguiseTargetUUID() == null
+//                ? player.getUUID() : appearance.disguiseTargetUUID();
+//        LatexHuman human = getProxy(player, targetUUID);
+//        if (human == null) return;
+//
+//        updateProxy(player, human);
+//        FormRenderHandler.renderLiving(human, event.getPoseStack(), event.getMultiBufferSource(),
+//                event.getPackedLight(), event.getPartialTick());
+//        event.setCanceled(true);
+//    }
 
         public static boolean renderDisguisedHand(PlayerRenderer renderer, PoseStack poseStack,
                               net.minecraft.client.renderer.MultiBufferSource buffer,
@@ -81,23 +74,9 @@ public final class PlayerDisguiseClientHandler {
 
         HumanoidArm hand = renderer.getModel().rightArm != arm ? HumanoidArm.LEFT : HumanoidArm.RIGHT;
         FormRenderHandler.renderHand(human, hand, arm.storePose(), poseStack, buffer, packedLight,
-            Minecraft.getInstance().getDeltaFrameTime());
+           Minecraft.getInstance().getDeltaFrameTime());
         return true;
         }
-
-    @SubscribeEvent
-    public static void onRenderNameTag(RenderNameTagEvent event) {
-        Player player = null;
-        if (event.getEntity() instanceof Player target) {
-            player = target;
-        } else if (event.getEntity() instanceof ChangedEntity changed) {
-            player = changed.getUnderlyingPlayer();
-        }
-
-        if (player == null) return;
-        ChangedCreaturesModVariables.PlayerVariables data = PlayerDataGetHelper.get(player);
-        if (data.Hide_Player_Name) event.setResult(Event.Result.DENY);
-    }
 
     @SubscribeEvent
     public static void onPlayerLoggedOut(PlayerEvent.PlayerLoggedOutEvent event) {
@@ -113,7 +92,7 @@ public final class PlayerDisguiseClientHandler {
             if (player.tickCount % 30 != 0 || player.isInvisible()
                     || ProcessTransfur.getPlayerTransfurVariant(player) == null
                     || !AppearancePreview.get(player).humanDisguiseEnabled()) continue;
-            Vec3 color_vec3 = ClientSetupHandler.getChangedModColor(ProcessTransfur.getPlayerTransfurVariant(player).getParent());
+            Vec3 color_vec3 = ColorUtil.getChangedModColor(ProcessTransfur.getPlayerTransfurVariant(player).getParent());
             Vec3 position = player.position().add(
                     (player.getRandom().nextDouble() - 0.3D) * 0.55D,
                     0.35D + player.getRandom().nextDouble() * 1.0D,

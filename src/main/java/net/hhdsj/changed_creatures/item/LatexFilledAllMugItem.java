@@ -33,7 +33,7 @@ import java.util.List;
 
 public class LatexFilledAllMugItem extends FilledMug {
 
-    private static final String NBT_FORM_VARIANT = "form_variant";
+    public static final String NBT_FORM_VARIANT = "form_variant";
 
     public LatexFilledAllMugItem(Block block, Properties properties) {
         super(block, properties);
@@ -167,6 +167,9 @@ public class LatexFilledAllMugItem extends FilledMug {
             ItemStack filledMug = new ItemStack(ChangedCreatureModItems.LATEX_FILLED_ALL_MUG_ITEM.get());
             CompoundTag tag = filledMug.getOrCreateTag();
             tag.putString(NBT_FORM_VARIANT, variantId);
+            CompoundTag beTag = tag.getCompound("BlockEntityTag");
+            beTag.putString("TransfurVariantId", variantId);
+            tag.put("BlockEntityTag", beTag);
 
             // 消耗1个手中的空杯子
             stack.shrink(1);

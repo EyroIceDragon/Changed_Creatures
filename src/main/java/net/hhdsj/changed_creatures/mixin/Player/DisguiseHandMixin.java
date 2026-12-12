@@ -17,13 +17,13 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 @OnlyIn(Dist.CLIENT)
 @Mixin(FormRenderHandler.class)
 public abstract class DisguiseHandMixin {
-    @Inject(method = "maybeRenderHand", at = @At("HEAD"), cancellable = true,remap = false)
+    @Inject(method = "maybeRenderHand(Lnet/minecraft/client/renderer/entity/player/PlayerRenderer;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;ILnet/minecraft/client/player/AbstractClientPlayer;Lnet/minecraft/client/model/geom/ModelPart;Lnet/minecraft/client/model/geom/ModelPart;)Z", at = @At("HEAD"), cancellable = true, remap = false)
     private static void changedCreatures$renderDisguisedHand(
-            PlayerRenderer renderer, PoseStack poseStack, MultiBufferSource buffer, int packedLight,
+            PlayerRenderer playerRenderer, PoseStack stack, MultiBufferSource buffer, int light,
             AbstractClientPlayer player, ModelPart arm, ModelPart sleeve,
             CallbackInfoReturnable<Boolean> callback) {
         if (PlayerDisguiseClientHandler.renderDisguisedHand(
-                renderer, poseStack, buffer, packedLight, player, arm)) {
+                playerRenderer, stack, buffer, light, player, arm)) {
             callback.setReturnValue(true);
         }
     }

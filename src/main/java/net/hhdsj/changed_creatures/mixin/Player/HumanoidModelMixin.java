@@ -1,9 +1,12 @@
 package net.hhdsj.changed_creatures.mixin.Player;
 
 import net.hhdsj.changed_creatures.client.animation.WingFlightAnimation;
+import net.hhdsj.changed_creatures.client.appearance.AppearancePreview;
+import net.ltxprogrammer.changed.process.ProcessTransfur;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
@@ -48,11 +51,13 @@ public abstract class HumanoidModelMixin<T extends LivingEntity> {
                                           CallbackInfo ci) {
 
         if (!(entity instanceof Player player)) return;
-
+        if (ProcessTransfur.getPlayerTransfurVariant(player) == null) return;
+        AppearancePreview.Settings appearance = AppearancePreview.get((AbstractClientPlayer) player);
+        if (!appearance.humanDisguiseEnabled()) return;
         boolean shouldFlyPose = WingFlightAnimation.isPoweredFlightPose(player);
 
         float target = shouldFlyPose ? 1.0F : 0.0F;
-        this.changedcreatures$flyAmount = Mth.lerp(0.05F, this.changedcreatures$flyAmount, target);
+        this.changedcreatures$flyAmount = Mth.lerp(0.15F, this.changedcreatures$flyAmount, target);
 
         float f = this.changedcreatures$flyAmount;
         WingFlightAnimation.applyHumanoidPose(this.head, this.body, this.leftArm, this.rightArm,

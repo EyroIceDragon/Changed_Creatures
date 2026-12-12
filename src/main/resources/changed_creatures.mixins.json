@@ -11,6 +11,7 @@
     "changed.AbstractArmorStandMixin",
     "changed.EntityUtilMixin",
     "changed.ExoskeletonItemMixin",
+    "items.LatexSyringeMixin",
     "Player.FoodDataMixin",
     "Player.LivingEntityMixin",
     "Player.PlayerHurtMixin",
@@ -29,9 +30,11 @@
     "Player.HumanoidModelMixin",
     "Player.LatexArmorHumanModelAccessor",
     "Player.LatexHumanModelAccessor",
+    "Player.LivingEntityRendererMixin",
     "Player.LocalPlayerMixin",
     "Player.MixinPlayerRendererArm",
-    "Player.PlayerRendererWindMixin"
+    "Player.PlayerRendererWindMixin",
+    "Player.RendererOverrideMixin"
   ],
   "server": [
   ],
