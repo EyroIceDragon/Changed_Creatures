@@ -34,7 +34,6 @@ import java.util.List;
 import net.ltxprogrammer.changed.entity.HairStyle;
 import net.ltxprogrammer.changed.entity.TransfurMode;
 
-@Mod.EventBusSubscriber
 public class LatexiceDragonEntity extends ChangedEntity {
 
 	public LatexiceDragonEntity(EntityType<? extends LatexiceDragonEntity> p_19870_, Level p_19871_) {

@@ -7,7 +7,6 @@ import net.foxyas.changedaddon.entity.projectile.VoidFoxParticleProjectile;
 import net.foxyas.changedaddon.init.ChangedAddonEntities;
 import net.foxyas.changedaddon.init.ChangedAddonParticleTypes;
 import net.hhdsj.changed_creatures.init.ChangedCreatureModEntities;
-import net.hhdsj.changed_creatures.init.ChangedCreatureModSounds;
 import net.ltxprogrammer.changed.entity.ChangedEntity;
 import net.ltxprogrammer.changed.entity.TransfurMode;
 import net.ltxprogrammer.changed.init.ChangedAttributes;
@@ -41,6 +40,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeMap;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.Goal;
@@ -72,6 +72,15 @@ public class LatexIceFieldWolfDragonBossEntity extends ChangedEntity{
     private int obsidianBreakCooldown = 0;
     private int AttackInUse = 1;
     private int ticksInUse = 300;
+
+    public static AttributeSupplier.Builder createBossAttributes() {
+        AttributeSupplier.Builder builder = ChangedEntity.createLatexAttributes();
+        builder.add(Attributes.MAX_HEALTH, 500);
+        builder.add(Attributes.ARMOR, 35);
+        builder.add(Attributes.ATTACK_DAMAGE, 6.0);
+        builder.add(Attributes.KNOCKBACK_RESISTANCE, 1.0);
+        return builder;
+    }
 
     public LatexIceFieldWolfDragonBossEntity(PlayMessages.SpawnEntity packet, Level world) {
         this(ChangedCreatureModEntities.LATEX_ICE_FIELD_WOLF_DRAGON_BOSS.get(), world);

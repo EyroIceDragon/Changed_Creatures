@@ -25,7 +25,6 @@ import net.minecraftforge.common.ForgeMod;
 
 import java.util.Objects;
 
-@Mod.EventBusSubscriber
 public class LatexChengXiEntity extends ChangedEntity {
 
     @Override

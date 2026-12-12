@@ -29,8 +29,6 @@ import net.minecraftforge.network.PlayMessages;
 
 import java.util.Objects;
 
-
-@Mod.EventBusSubscriber
 public class DarkPurpleLatexDragonEntity extends AbstractFlyingCapableEntity implements WingedEntity {
 
 	@Override

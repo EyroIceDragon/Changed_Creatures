@@ -27,7 +27,6 @@ import net.minecraftforge.network.PlayMessages;
 
 import java.util.Objects;
 
-@Mod.EventBusSubscriber
 public class LatexPurplecoocwolfEntity extends ChangedEntity {
 	@Override
     protected void setAttributes(AttributeMap attributes) {

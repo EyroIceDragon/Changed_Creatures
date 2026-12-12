@@ -31,7 +31,6 @@ import net.minecraft.world.entity.ai.attributes.AttributeMap;
 
 import java.util.Objects;
 
-@Mod.EventBusSubscriber
 public class LatexKcahraSharkEntity extends ChangedEntity {
 	@Override
     protected void setAttributes(AttributeMap attributes) {

@@ -24,7 +24,6 @@ import net.ltxprogrammer.changed.entity.Gender;
 import net.ltxprogrammer.changed.entity.TransfurMode;
 import net.ltxprogrammer.changed.entity.beast.*;
 
-@Mod.EventBusSubscriber
 public class LatexpurplewswolfEntity extends AbstractSnowLeopard {
 	public LatexpurplewswolfEntity(EntityType<? extends LatexpurplewswolfEntity> p_19870_, Level p_19871_) {
         super(p_19870_, p_19871_);

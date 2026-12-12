@@ -32,6 +32,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.attributes.AttributeMap;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.control.FlyingMoveControl;
 import net.minecraft.world.entity.ai.control.MoveControl;
@@ -163,6 +164,12 @@ public class AbyssNightmareDragonBeastBossEntity extends AbstractFlyingCapableEn
 
         this.aggression = 0.4f + this.random.nextFloat() * 0.6f;
         this.caution = 0.2f + this.random.nextFloat() * 0.5f;
+    }
+
+    public static AttributeSupplier.Builder createBossAttributes() {
+        AttributeSupplier.Builder builder = ChangedEntity.createLatexAttributes();
+        builder.add(Attributes.FLYING_SPEED, 0.8D);
+        return builder;
     }
 
     @Override

@@ -38,7 +38,6 @@ import net.minecraftforge.common.ForgeMod;
 import java.util.Objects;
 
 
-@Mod.EventBusSubscriber
 public class LatexyunxqhotdragonEntity extends AbstractFlyingCapableEntity implements WingedEntity {
 
 	@Override

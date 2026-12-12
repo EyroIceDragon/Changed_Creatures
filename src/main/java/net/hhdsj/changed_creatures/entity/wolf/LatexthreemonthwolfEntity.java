@@ -37,7 +37,6 @@ import org.jetbrains.annotations.NotNull;
 
 import net.ltxprogrammer.changed.entity.TransfurMode;
 
-@Mod.EventBusSubscriber
 public class LatexthreemonthwolfEntity extends ChangedEntity implements RangedAttackMob {
     @Override
     public TransfurMode getTransfurMode() {
