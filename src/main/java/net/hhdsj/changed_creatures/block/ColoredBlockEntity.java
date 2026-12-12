@@ -82,6 +82,9 @@ public class ColoredBlockEntity extends BlockEntity {
         CompoundTag tag = pkt.getTag();
         if (tag != null) {
             load(tag);
+            if (this.level != null && this.level.isClientSide) {
+                this.level.setBlocksDirty(this.worldPosition, this.getBlockState(), this.getBlockState());
+            }
         }
     }
 }
