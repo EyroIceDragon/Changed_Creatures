@@ -1,16 +1,22 @@
 buildscript {
     repositories {
         maven { url = 'https://maven.minecraftforge.net' }
-        maven { url = 'https://repo.spongepowered.org/repository/maven-public/' }
+        maven { url = 'https://lss233.littleservice.cn/repositories/minecraft' }
+        maven { url = 'https://maven.enginehub.org/repo/' }
+        //maven { url = 'https://maven.parchmentmc.org' }
+        //maven { url = 'https://repo.spongepowered.org/repository/maven-public/' }
+
         mavenCentral()
     }
     dependencies {
-        classpath group: 'net.minecraftforge.gradle', name: 'ForgeGradle', version: '[6.0,6.2)', changing: true
-        classpath 'org.spongepowered:mixingradle:0.7-SNAPSHOT'
+        classpath "net.minecraftforge.gradle:ForgeGradle:[6.0,6.2)"
+        //classpath 'org.parchmentmc:librarian:1.+'
+        classpath 'org.spongepowered:mixingradle:0.7.38'
     }
 }
 
 apply plugin: 'net.minecraftforge.gradle'
+//apply plugin: 'org.parchmentmc.librarian.forgegradle'
 apply plugin: 'org.spongepowered.mixin'
 apply plugin: 'eclipse'
 apply plugin: 'maven-publish'
@@ -76,14 +82,11 @@ minecraft {
 
 repositories {
     mavenCentral()
-    maven { url = 'https://repo.spongepowered.org/repository/maven-public/' }
+    maven { url = 'https://lss233.littleservice.cn/repositories/minecraft' }
+    //maven { url = 'https://repo.spongepowered.org/repository/maven-public/' }
     maven { url = 'https://www.cursemaven.com' }
     maven { url = 'https://maven.blamejared.com' }
 
-    /*maven {
-        name = "Changed"
-        url = "https://ltxprogrammer.github.io/maven/"
-    }*/
     maven {
         name = "Changed_Local_file"
         url = uri("${rootProject.projectDir}/libs")
