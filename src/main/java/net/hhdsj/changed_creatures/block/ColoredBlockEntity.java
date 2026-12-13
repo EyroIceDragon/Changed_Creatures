@@ -17,7 +17,7 @@ import net.minecraft.world.phys.AABB;
 import java.util.List;
 
 public class ColoredBlockEntity extends BlockEntity {
-    // 【修复 1】去掉 static，变成每个方块独立的数据
+    //这是一个BlockEntity类
     private int time = 0;
     private String transfurVariantId = "";
     private int color = 0xFFFFFF;
@@ -49,8 +49,29 @@ public class ColoredBlockEntity extends BlockEntity {
         }
 
         this.setChanged();
-        if (this.level != null && !this.level.isClientSide) {
-            this.level.sendBlockUpdated(this.worldPosition, this.getBlockState(), this.getBlockState(), Block.UPDATE_ALL);
+
+        if (this.level != null) {
+            if (!this.level.isClientSide) {
+                this.level.sendBlockUpdated(this.worldPosition, this.getBlockState(), this.getBlockState(), Block.UPDATE_ALL);
+            }
+
+            this.level.updateNeighborsAt(this.worldPosition, this.getBlockState().getBlock());
+
+            if (this.level.isClientSide) {
+                this.level.setBlocksDirty(this.worldPosition, this.getBlockState(), this.getBlockState());
+            }
+            System.out.println("刷新Data");
+        }
+    }
+
+    @Override
+    public void onDataPacket(Connection net, ClientboundBlockEntityDataPacket pkt) {
+        CompoundTag tag = pkt.getTag();
+        if (tag != null) {
+            load(tag);
+            if (this.level != null && this.level.isClientSide) {
+                this.level.setBlocksDirty(this.worldPosition, this.getBlockState(), this.getBlockState());
+            }
         }
     }
 
@@ -85,17 +106,6 @@ public class ColoredBlockEntity extends BlockEntity {
         return ClientboundBlockEntityDataPacket.create(this);
     }
 
-    @Override
-    public void onDataPacket(Connection net, ClientboundBlockEntityDataPacket pkt) {
-        CompoundTag tag = pkt.getTag();
-        if (tag != null) {
-            load(tag);
-            if (this.level != null && this.level.isClientSide) {
-                this.level.setBlocksDirty(this.worldPosition, this.getBlockState(), this.getBlockState());
-            }
-        }
-    }
-
     public static void tick(Level level, BlockPos pos, BlockState state, ColoredBlockEntity be) {
         if (level.getGameTime() % 60 != 0) return;
 
@@ -113,6 +123,7 @@ public class ColoredBlockEntity extends BlockEntity {
 
         boolean foundValidlivingEntity = false;
         for (LivingEntity livingEntity : livingEntityOnTop) {
+            System.out.println(livingEntity.getName().getString() + " 正站在方块上");
             if (livingEntity.getY() >= pos.getY() + 0.9) {
                 TransfurVariant<?> instance = TransfurVariant.getEntityVariant(livingEntity);
                 if (instance != null) {
@@ -124,7 +135,6 @@ public class ColoredBlockEntity extends BlockEntity {
                         if (!variantId.equals(be.transfurVariantId)) {
                             be.setTransfurVariant(variantId);
                             System.out.println("变体: " + variantId);
-                            System.out.println(livingEntity.getName().getString() + " 正站在方块上");
                         }
                         be.time = 0;
                     }

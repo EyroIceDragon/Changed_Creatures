@@ -2,7 +2,7 @@ package net.hhdsj.changed_creatures.item;
 
 import net.hhdsj.changed_creatures.init.ChangedCreatureModItems;
 import net.ltxprogrammer.changed.entity.TransfurCause;
-import net.ltxprogrammer.changed.entity.TransfurContext;
+import net.ltxprogrammer.changed.entity.ai.ImmediateTransfurDecision;
 import net.ltxprogrammer.changed.entity.variant.TransfurVariant;
 import net.ltxprogrammer.changed.entity.variant.TransfurVariantInstance;
 import net.ltxprogrammer.changed.init.ChangedBlocks;
@@ -24,7 +24,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
-
 import net.minecraft.world.level.block.Block;
 import org.jetbrains.annotations.NotNull;
 
@@ -106,8 +105,7 @@ public class LatexFilledAllMugItem extends FilledMug {
 
         var variant = ChangedRegistry.TRANSFUR_VARIANT.get().getValue(variantLocation);
         if (variant != null) {
-            ProcessTransfur.progressTransfur(user, 20f, variant,
-                    TransfurContext.hazard(TransfurCause.FACE_HAZARD));
+            ProcessTransfur.transfur(user, ImmediateTransfurDecision.unsafe(variant, TransfurCause.FACE_HAZARD));
         }
     }
 

@@ -44,11 +44,15 @@ public class ClientSetupHandler {
             if (tintIndex == 1 && level != null && pos != null) {
                 BlockEntity be = level.getBlockEntity(pos);
                 if (be instanceof ColoredBlockEntity coloredBe) {
-                    System.out.println("现在修改颜色完成: " + coloredBe.getColor() + " / 变体 : " + coloredBe.getTransfurVariant());
+                    String variant = coloredBe.getTransfurVariant();
+                    if (variant == null || variant.isEmpty()) {
+                        return 0;
+                    }
+
                     return coloredBe.getColor();
                 }
             }
-            return 0xFFFFFF;
+            return -1;
         }, ChangedCreatureModBlocks.FILLED_LATEX_MUG_BLOCK.get());
     }
 }

@@ -22,7 +22,7 @@ public class ModelAbyssNightmareProjectile <T extends Entity> extends EntityMode
         MeshDefinition meshdefinition = new MeshDefinition();
         PartDefinition partdefinition = meshdefinition.getRoot();
 
-        PartDefinition main = partdefinition.addOrReplaceChild("main", CubeListBuilder.create().texOffs(32, 24).addBox(-2.0F, -4.0F, -2.0F, 4.0F, 4.0F, 4.0F, new CubeDeformation(-0.2F)), PartPose.offset(0.0F, 24.0F, 0.0F));
+        PartDefinition main = partdefinition.addOrReplaceChild("main", CubeListBuilder.create().texOffs(0, 16).addBox(-10.0F, 20.0F, 6.0F, 4.0F, 4.0F, 4.0F, new CubeDeformation(-0.2F)), PartPose.offset(8.0F, 0.0F, -8.0F));
 
         return LayerDefinition.create(meshdefinition, 64, 64);
     }

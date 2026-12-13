@@ -3,6 +3,7 @@ package net.hhdsj.changed_creatures.block;
 import net.hhdsj.changed_creatures.init.ChangedCreatureModItems;
 import net.hhdsj.changed_creatures.item.LatexFilledAllMugItem; // 引入物品类
 import net.ltxprogrammer.changed.block.FilledMugBlock;
+import net.ltxprogrammer.changed.init.ChangedBlocks;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.LivingEntity;
@@ -50,21 +51,25 @@ public class FilledLatexMugBlock extends FilledMugBlock implements EntityBlock {
 
     @Override
     public List<ItemStack> getDrops(BlockState state, LootParams.Builder params) {
-        ItemStack drop = new ItemStack(ChangedCreatureModItems.LATEX_FILLED_ALL_MUG_ITEM.get());
-        CompoundTag tag = drop.getOrCreateTag();
+        ItemStack drop = new ItemStack(ChangedBlocks.MUG.get().asItem());
 
         BlockEntity be = params.getOptionalParameter(LootContextParams.BLOCK_ENTITY);
         if (be instanceof ColoredBlockEntity coloredBe) {
             String variant = coloredBe.getTransfurVariant();
 
             if (variant != null && !variant.isEmpty()) {
+                drop = new ItemStack(ChangedCreatureModItems.LATEX_FILLED_ALL_MUG_ITEM.get());
+                CompoundTag tag = drop.getOrCreateTag();
+
                 tag.putString(LatexFilledAllMugItem.NBT_FORM_VARIANT, variant);
                 CompoundTag beTag = tag.getCompound("BlockEntityTag");
                 beTag.putString("TransfurVariantId", variant);
                 tag.put("BlockEntityTag", beTag);
-                System.out.println("已成功破坏方块,完成tag克隆 :"+ drop.getTag());
+
+                System.out.println("已成功破坏方块,完成tag克隆 :" + tag);
             }
         }
+
         return List.of(drop);
     }
 
