@@ -1,5 +1,5 @@
 {
-	"render_type": "minecraft:cutout",
+	"render_type": "minecraft:translucent",
 	"textures": {
 		"0": "changed_creatures:block/mug",
 		"1": "changed_creatures:block/mug_color",

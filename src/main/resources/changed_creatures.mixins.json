@@ -12,6 +12,7 @@
     "changed.EntityUtilMixin",
     "changed.ExoskeletonItemMixin",
     "items.LatexSyringeMixin",
+    "items.SyringeMixin",
     "Player.FoodDataMixin",
     "Player.LivingEntityMixin",
     "Player.PlayerHurtMixin",
