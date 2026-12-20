@@ -86,6 +86,12 @@ import java.util.stream.Stream;
 @SuppressWarnings("unused")
 public class ChangedCreatureModTransfurVariants {
     public static final DeferredRegister<TransfurVariant<?>> REGISTRY = ChangedRegistry.TRANSFUR_VARIANT.createDeferred("changed_creatures");
+	public static final RegistryObject<TransfurVariant<LatexCyanProtogenEntity>> LATEX_CYAN_PROTOGEN =
+			REGISTRY.register("form_latex_cyan_protogen", () -> TransfurVariant.Builder.of(ChangedCreatureModEntities.LATEX_CYAN_PROTOGEN)
+					.addAbility(ChangedAbilities.TOGGLE_NIGHT_VISION)
+					.addAbility(ChangedAbilities.GRAB_ENTITY_ABILITY)
+					.build());
+
 	public static final RegistryObject<TransfurVariant<AbyssNightmareDragonBeastEntity>> ABYSS_NIGHT_MARE_DRAGON_BEAST =
 			REGISTRY.register("form_abyss_night_mare_dragon_beast_boss", () -> TransfurVariant.Builder.of(ChangedCreatureModEntities.ABYSS_NIGHTMARE_DRAGON_BEAST)
 					.addAbility(ChangedAbilities.TOGGLE_NIGHT_VISION)

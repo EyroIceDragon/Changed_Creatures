@@ -57,6 +57,7 @@ public class ChangedCreaturesCompatibilityDataProvider implements DataProvider {
             ChangedCreatureModEntities.LATEX_XUAN_JIN_WOLF_DRAGON,
             ChangedCreatureModEntities.LATEX_EYRO_END_DRAGON,
             ChangedCreatureModEntities.LATEX_INGERTE_FOX
+
     );
 
     private static final List<RegistryObject<? extends EntityType<?>>> LATEX_ENTITIES = List.of(
@@ -104,7 +105,8 @@ public class ChangedCreaturesCompatibilityDataProvider implements DataProvider {
             ChangedCreatureModEntities.LATEX_EYRO_END_DRAGON,
             ChangedCreatureModEntities.LATEX_INGERTE_FOX,
             ChangedCreatureModEntities.ABYSS_NIGHTMARE_DRAGON_BEAST,
-            ChangedCreatureModEntities.ABYSS_NIGHT_MARE_DRAGON_BEAST_BOSS
+            ChangedCreatureModEntities.ABYSS_NIGHT_MARE_DRAGON_BEAST_BOSS,
+            ChangedCreatureModEntities.LATEX_CYAN_PROTOGEN
     );
 
     private static final List<RegistryObject<? extends EntityType<?>>> PARTIAL_LATEX_ENTITIES = List.of(

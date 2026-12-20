@@ -19,6 +19,7 @@ import net.hhdsj.changed_creatures.client.renderer.fox.*;
 import net.hhdsj.changed_creatures.client.renderer.owl.boss.LatexNightOwlBossRenderer;
 import net.hhdsj.changed_creatures.client.renderer.owl.boss.LatexNightOwlRenderer;
 import net.hhdsj.changed_creatures.client.renderer.projectile.*;
+import net.hhdsj.changed_creatures.client.renderer.protogen.LatexCyanProtogenRenderer;
 import net.hhdsj.changed_creatures.client.renderer.protogen.ProtogenNyxarixRenderer;
 import net.hhdsj.changed_creatures.client.renderer.pup.BlackPupMaleRenderer;
 import net.hhdsj.changed_creatures.client.renderer.pup.InkSugerRenderer;
@@ -95,6 +96,7 @@ public class ChangedCreatureModEntityRenderers {
 		event.registerEntityRenderer(ChangedCreatureModEntities.THROWN_CRYSTAL_JAVELIN.get(), ThrownCrystalJavelinTridentRenderer::new);
 
 		// protogen
+		event.registerEntityRenderer(ChangedCreatureModEntities.LATEX_CYAN_PROTOGEN.get(), LatexCyanProtogenRenderer::new);
 		event.registerEntityRenderer(ChangedCreatureModEntities.PROTOGEN_NYXARIX.get(), ProtogenNyxarixRenderer::new);
 
 		// pup

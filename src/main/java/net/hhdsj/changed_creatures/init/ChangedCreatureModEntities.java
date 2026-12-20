@@ -16,6 +16,7 @@ import net.hhdsj.changed_creatures.entity.fox.*;
 import net.hhdsj.changed_creatures.entity.owl.boss.LatexNightOwlBossEntity;
 import net.hhdsj.changed_creatures.entity.owl.boss.LatexNightOwlEntity;
 import net.hhdsj.changed_creatures.entity.projectile.*;
+import net.hhdsj.changed_creatures.entity.protogen.LatexCyanProtogenEntity;
 import net.hhdsj.changed_creatures.entity.protogen.ProtogenNyxarixEntity;
 import net.hhdsj.changed_creatures.entity.pup.BlackpupmaleEntity;
 import net.hhdsj.changed_creatures.entity.pup.InksugerEntity;
@@ -159,6 +160,7 @@ public class ChangedCreatureModEntities {
     public static final RegistryObject<EntityType<LatexBlueveCatEntity>> LATEX_BLUEVE_CAT;
 
     public static final RegistryObject<EntityType<ProtogenNyxarixEntity>> PROTOGEN_NYXARIX;
+    public static final RegistryObject<EntityType<LatexCyanProtogenEntity>> LATEX_CYAN_PROTOGEN;
 
     //龙狼变体
     public static final RegistryObject<EntityType<LatexXuanJinWolfDragonEntity>> LATEX_XUAN_JIN_WOLF_DRAGON;
@@ -170,6 +172,14 @@ public class ChangedCreatureModEntities {
     public static final RegistryObject<EntityType<NightmareCrystalEntity>> NIGHTMARE_CRYSTAL;
     public static final RegistryObject<EntityType<AbyssNightmareProjectile>> ABYSS_NIGHTMARE_PROJECTILE;
     static {
+        LATEX_CYAN_PROTOGEN = registerSpawning("latex_cyan_protogen",0xffffff,0xb4f9ff,
+                EntityType.Builder.of(LatexCyanProtogenEntity::new, MobCategory.MONSTER)
+                        .setShouldReceiveVelocityUpdates(true)
+                        .setTrackingRange(64)
+                        .setUpdateInterval(3)
+                        .sized(0.6f, 1.92f),
+                LatexCyanProtogenEntity::createLatexAttributes);
+
         ABYSS_NIGHTMARE_DRAGON_BEAST = registerSpawning("abyss_nightmare_dragon_beast", 0x141414, 0x00c1ff,
                 EntityType.Builder.of(AbyssNightmareDragonBeastEntity::new, MobCategory.MONSTER)
                         .setShouldReceiveVelocityUpdates(true)
@@ -314,7 +324,7 @@ public class ChangedCreatureModEntities {
                         .setTrackingRange(64)
                         .setUpdateInterval(3)
                         .sized(0.6f, 1.92f),
-                LatexDuskDawnDragonEntity::createLatexAttributes);
+                AbstractFlyingCapableEntity::createFlyingLatexAttributes);
 
         LATEX_ETAN_KIND = registerSpawning("latex_etan_kind", 0x3c6a7d, 0xe9e564,
                 EntityType.Builder.<LatexEtanKindEntity>of(LatexEtanKindEntity::new, MobCategory.MONSTER)
@@ -538,7 +548,7 @@ public class ChangedCreatureModEntities {
                         .setUpdateInterval(3)
                         .fireImmune()
                         .sized(0.45f, 1.425f),
-                LatexyunxqhotdragonEntity::createLatexAttributes);
+                LatexRadiaryDragonEntity::createFlyingLatexAttributes);
 
         LATEX_YUN_XQ_ICE_DRAGON = registerSpawning("latex_yun_xq_ice_dragon", 0x87CEFA, 0xB0E2FF,
                 EntityType.Builder.<LatexyunxqicedragonEntity>of(LatexyunxqicedragonEntity::new, MobCategory.MONSTER)

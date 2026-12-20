@@ -28,9 +28,9 @@ public class LatexNightOwlEntity extends AbstractFlyingCapableEntity implements 
     @Override
     protected void setAttributes(AttributeMap attributes) {
         super.setAttributes(attributes);
-        Objects.requireNonNull(attributes.getInstance(Attributes.MOVEMENT_SPEED)).setBaseValue(1.2);
+        Objects.requireNonNull(attributes.getInstance(Attributes.MOVEMENT_SPEED)).setBaseValue(1.05);
         Objects.requireNonNull(attributes.getInstance(ForgeMod.SWIM_SPEED.get())).setBaseValue(0.98);
-        Objects.requireNonNull(attributes.getInstance(Attributes.MAX_HEALTH)).setBaseValue(50.0);
+        Objects.requireNonNull(attributes.getInstance(Attributes.MAX_HEALTH)).setBaseValue(24.0);
     }
 
     @Override
