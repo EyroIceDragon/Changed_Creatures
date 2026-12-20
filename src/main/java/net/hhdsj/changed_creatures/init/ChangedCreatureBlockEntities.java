@@ -3,6 +3,7 @@ package net.hhdsj.changed_creatures.init;
 import net.hhdsj.changed_creatures.ChangedCreature;
 import net.hhdsj.changed_creatures.block.ColoredBlockEntity;
 import net.hhdsj.changed_creatures.block.CryoSubjectChamberBlockEntity;
+import net.hhdsj.changed_creatures.block.DNAWorkBenchEntityBlock;
 import net.hhdsj.changed_creatures.block.LatexDeepCrystalDragonDollBlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraftforge.registries.DeferredRegister;
@@ -24,6 +25,12 @@ public class ChangedCreatureBlockEntities {
             BLOCK_ENTITIES.register("colored_block_entity", () -> BlockEntityType.Builder.of(
                     ColoredBlockEntity::new,
                     ChangedCreatureModBlocks.FILLED_LATEX_MUG_BLOCK.get()
+            ).build(null));
+
+    public static final RegistryObject<BlockEntityType<DNAWorkBenchEntityBlock>> DNA_WORKBENCH_BLOCK_ENTITY =
+            BLOCK_ENTITIES.register("dna_workbench_block_entity", () -> BlockEntityType.Builder.of(
+                    DNAWorkBenchEntityBlock::new,
+                    ChangedCreatureModBlocks.DNA_WORKBENCH_BLOCK.get()
             ).build(null));
 
     public static final RegistryObject<BlockEntityType<LatexDeepCrystalDragonDollBlockEntity>> LATEX_DEEP_CRYSTAL_DRAGON_DOLL_BE

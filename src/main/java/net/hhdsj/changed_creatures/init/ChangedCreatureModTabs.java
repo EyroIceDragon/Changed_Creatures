@@ -77,6 +77,7 @@ public class ChangedCreatureModTabs {
 			tabData.accept(ChangedCreatureModBlocks.BLUE_CRYSTALORE.get().asItem()); // 修复：添加到标签页
 			tabData.accept(ChangedCreatureModBlocks.CATALYZER.get().asItem()); // 修复：添加到标签页
 			tabData.accept(ChangedCreatureModBlocks.LATEX_CRYSTAL_JELLY_GAS_CANISTER.get().asItem());
+			tabData.accept(ChangedCreatureModBlocks.DNA_WORKBENCH_BLOCK.get().asItem());
 			//tabData.accept(ChangedCreatureModBlocks.CRYO_SUBJECT_CHAMBER.get().asItem());
 			tabData.accept(ChangedCreatureModBlocks.LATEX_DAWN_FUZZ_WALL.get().asItem());
 			tabData.accept(ChangedCreatureModBlocks.LATEX_MOLTEN_CRYSTAL.get().asItem());
@@ -121,6 +122,7 @@ public class ChangedCreatureModTabs {
 			tabData.accept(ChangedCreatureModItems.IMPUREURANIUMINGOT.get());
 			tabData.accept(ChangedCreatureModItems.LATEX_LAVA_CRYSTAL.get());
 			tabData.accept(ChangedCreatureModItems.LatexCrystalJellyItem.get());
+			tabData.accept(ChangedCreatureModItems.LATEX_BASE_ITEM.get());
 			tabData.accept(ChangedCreatureModItems.PAINITE_ARMOR_HELMET.get());
 			tabData.accept(ChangedCreatureModItems.PAINITE_ARMOR_CHESTPLATE.get());
 			tabData.accept(ChangedCreatureModItems.PAINITE_ARMOR_LEGGINGS.get());

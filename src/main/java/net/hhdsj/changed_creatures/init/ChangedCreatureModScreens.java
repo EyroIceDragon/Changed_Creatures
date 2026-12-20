@@ -5,6 +5,7 @@
  */
 package net.hhdsj.changed_creatures.init;
 
+import net.hhdsj.changed_creatures.client.gui.DNAWorkbenchScreen;
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -21,6 +22,7 @@ public class ChangedCreatureModScreens {
 	public static void clientLoad(FMLClientSetupEvent event) {
 		event.enqueueWork(() -> {
 			MenuScreens.register(ChangedCreatureModMenus.FINDGUI.get(), FINDGUIScreen::new);
+			MenuScreens.register(ChangedCreatureModMenus.DNA_WORKBENCH.get(), DNAWorkbenchScreen::new);
 			//MenuScreens.register(ChangedCreatureModMenus.CATALYZERGUI.get(), CatalyzerguiScreen::new);
 		});
 	}

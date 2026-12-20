@@ -38,6 +38,7 @@ public class ChangedCreatureModItems {
 	public static RegistryObject<Item> LATEX_DAWN_FUZZ_WALL;
 	public static RegistryObject<Item> LATEX_MOLTEN_CRYSTAL;
 	public static RegistryObject<Item> ABYSS_CRYSTAL_BLOCK_ITEM;
+	public static RegistryObject<Item> DNA_WORKBENCH_BLOCK_ITEM;
 	// 矿物块
 	public static RegistryObject<Item> SULPHURBLOCK;
 	public static RegistryObject<Item> NITREBLOCK;
@@ -94,7 +95,7 @@ public class ChangedCreatureModItems {
 	public static RegistryObject<Item> ABYSS_BLADE;
 	public static RegistryObject<Item> NIGHTMARE_HORN_HELMET;
 	public static RegistryObject<Item> SHADOW_DRAGON_SCALE_CHESTPLATE;
-
+	public static RegistryObject<Item> LATEX_BASE_ITEM;
 	// 食物类
 	public static RegistryObject<Item> DRAGONFRUIT;
 	public static RegistryObject<Item> Frost_Condensed_Crystal_Cluster;
@@ -155,6 +156,7 @@ public class ChangedCreatureModItems {
 		LATEX_FILLED_ALL_MUG_ITEM = register("latex_mug", () -> new LatexFilledAllMugItem(ChangedCreatureModBlocks.FILLED_LATEX_MUG_BLOCK.get(),(new Item.Properties()).stacksTo(16)));
 
 		// -------------------- 方块物品初始化 --------------------
+		DNA_WORKBENCH_BLOCK_ITEM = blockItem("dna_workbench_block", ChangedCreatureModBlocks.DNA_WORKBENCH_BLOCK);
 		FLOOR_SIGN_ECOLOGICAL_AREA = blockItem("ecological_area_sign", ChangedCreatureModBlocks.FLOOR_SIGN_ECOLOGICAL_AREA);
 		FLOOR_SIGN_GAS_AREA_WARNING = blockItem("gas_area_warning_sign", ChangedCreatureModBlocks.FLOOR_SIGN_GAS_AREA_WARNING);
 		FLOOR_SIGN_IDENTIFICATION = blockItem("identification_sign", ChangedCreatureModBlocks.FLOOR_SIGN_IDENTIFICATION);
@@ -197,6 +199,7 @@ public class ChangedCreatureModItems {
 						ChangedCreatureModFluids.LATEX_CRYSTAL_JELLY_GAS));
 
 		// -------------------- 普通物品初始化 --------------------
+		LATEX_BASE_ITEM = ITEMS.register("latex_base", LatexBaseItem::new);
 		Latex_Night_Owl_Goo_Item = ITEMS.register("latex_night_owl_goo", LatexNghtOwlGooItem::new);
 		SULPHUR = ITEMS.register("sulphur", SulphurItem::new);
 		NITRICACID = ITEMS.register("nitricacid", NitricacidItem::new);
