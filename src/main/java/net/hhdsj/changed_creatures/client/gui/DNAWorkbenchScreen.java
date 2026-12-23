@@ -2,6 +2,7 @@ package net.hhdsj.changed_creatures.client.gui;
 
 import com.mojang.blaze3d.systems.RenderSystem;
 import net.hhdsj.changed_creatures.ChangedCreature;
+import net.hhdsj.changed_creatures.util.GuiUtil;
 import net.hhdsj.changed_creatures.world.inventory.DNAWorkbenchMenu;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -11,11 +12,16 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 
-import java.util.HashMap;
-
 public class DNAWorkbenchScreen extends AbstractContainerScreen<DNAWorkbenchMenu> {
-    private static final ResourceLocation texture = ChangedCreature.CCRL("textures/gui/dna_workbench.png");
-    private static final HashMap<String, Object> guistate = DNAWorkbenchMenu.guistate;
+    private static final ResourceLocation TEXTURE =
+            ChangedCreature.CCRL("textures/gui/dna_workbench.png");
+
+    // 进度条在 GUI 面板内的相对坐标
+    private static final int BAR_X = 40;
+    private static final int BAR_Y = 80;
+    private static final int BAR_W = 100;
+    private static final int BAR_H = 8;
+
     private final Level world;
     private final int x, y, z;
     private final Player entity;
@@ -33,10 +39,8 @@ public class DNAWorkbenchScreen extends AbstractContainerScreen<DNAWorkbenchMenu
 
     @Override
     public boolean isPauseScreen() {
-        return true;
+        return false;
     }
-
-
 
     @Override
     public void render(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTicks) {
@@ -50,17 +54,25 @@ public class DNAWorkbenchScreen extends AbstractContainerScreen<DNAWorkbenchMenu
         RenderSystem.setShaderColor(1, 1, 1, 1);
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
-        guiGraphics.blit(texture, this.leftPos, this.topPos, 0, 0, this.imageWidth, this.imageHeight, this.imageWidth, this.imageHeight);
+
+        guiGraphics.blit(TEXTURE, this.leftPos, this.topPos, 0, 0, this.imageWidth, this.imageHeight, this.imageWidth, this.imageHeight);
+
+        GuiUtil.drawProcess(guiGraphics,
+                this.leftPos + BAR_X, this.topPos + BAR_Y,
+                BAR_W, BAR_H,
+                this.menu.getProgress());
+
         RenderSystem.disableBlend();
     }
 
     @Override
+    protected void renderLabels(GuiGraphics guiGraphics, int mouseX, int mouseY) {}
+
+    @Override
     public boolean keyPressed(int key, int b, int c) {
         if (key == 256) {
-            if (this.minecraft != null) {
-                if (this.minecraft.player != null) {
-                    this.minecraft.player.closeContainer();
-                }
+            if (this.minecraft != null && this.minecraft.player != null) {
+                this.minecraft.player.closeContainer();
             }
             return true;
         }
@@ -70,10 +82,6 @@ public class DNAWorkbenchScreen extends AbstractContainerScreen<DNAWorkbenchMenu
     @Override
     public void containerTick() {
         super.containerTick();
-    }
-
-    @Override
-    protected void renderLabels(GuiGraphics guiGraphics, int mouseX, int mouseY) {
     }
 
     @Override

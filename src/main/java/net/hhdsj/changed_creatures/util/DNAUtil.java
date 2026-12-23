@@ -19,6 +19,18 @@ public class DNAUtil {
     private static final String DNA_KEY_PREFIX = "pair_";
     public  static final List<String> DNA_PAIRS = List.of("A-T", "T-A", "C-G", "G-C");
 
+    public static List<String> generateRandomDna(RandomSource random, float fillRatio) {
+        float ratio = net.minecraft.util.Mth.clamp(fillRatio, 0f, 1f);
+        List<String> result = new ArrayList<>(DNA_SLOT_COUNT);
+        for (int i = 0; i < DNA_SLOT_COUNT; i++) {
+            if (random.nextFloat() < ratio) {
+                result.add(DNA_PAIRS.get(random.nextInt(DNA_PAIRS.size())));
+            } else {
+                result.add("");
+            }
+        }
+        return result;
+    }
     // 单键写入
     public static void setDnaPair(ItemStack stack, int index, @Nullable String value) {
         if (index < 0 || index >= DNA_SLOT_COUNT) return;
@@ -143,6 +155,23 @@ public class DNAUtil {
         if (!any) {
             root.remove(NBT_FORM_DNA_PAIRS);
             if (root.isEmpty()) stack.setTag(null);
+        }
+    }
+
+    public static String getVariantId(ItemStack stack) {
+        CompoundTag tag = stack.getTag();
+        if (tag == null || !tag.contains(NBT_FORM_VARIANT)) return null;
+        String v = tag.getString(NBT_FORM_VARIANT);
+        return v.isEmpty() ? null : v;
+    }
+
+    public static void setVariant(ItemStack stack, @Nullable String variantId) {
+        CompoundTag tag = stack.getOrCreateTag();
+        if (variantId == null || variantId.isEmpty()) {
+            tag.remove(NBT_FORM_VARIANT);
+            if (tag.isEmpty()) stack.setTag(null);
+        } else {
+            tag.putString(NBT_FORM_VARIANT, variantId);
         }
     }
 }
